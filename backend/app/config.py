@@ -2,6 +2,7 @@
 
 from datetime import date
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -22,8 +23,8 @@ class Settings(BaseSettings):
     pan_encryption_secret: str = "dev-only-pan-encryption"
     pan_hash_secret: str = "dev-only-pan-hash"
     upload_dir: str = "data/uploads"
-    # Folder holding data/dataset, data/knowledge and data/seed (relative to the app folder).
-    data_dir: str = "data"
+    # Folder holding dataset, knowledge and seed: ./data in Docker, ../data when run from backend/.
+    data_dir: str = "data" if Path("data/dataset").is_dir() else "../data"
 
     # LLM settings (AGENTS.md 3c): provider is fake, anthropic or down.
     llm_provider: str = "fake"
