@@ -28,9 +28,24 @@ const GOALS = [
 function StepRow({ action }: { action: Action }) {
   return (
     <li>
-      {action.step}. {action.agent} · {action.tool} · <strong>{action.status}</strong>
-      {action.guardrailId && <> ({action.guardrailId})</>}
-      {action.reason && <> — {action.reason}</>}
+      <div className="step-head">
+        <strong>
+          {action.step}. {action.agent}
+        </strong>
+        <code className="tool">{action.tool}</code>
+        <span className={`badge s-${action.status}`}>
+          {action.status}
+          {action.guardrailId && <> · {action.guardrailId}</>}
+        </span>
+      </div>
+      {(action.confidence || action.requiredRole) && (
+        <div className="step-meta">
+          {action.confidence && <>confidence {action.confidence}</>}
+          {action.confidence && action.requiredRole && ' · '}
+          {action.requiredRole && <>needs {action.requiredRole}</>}
+        </div>
+      )}
+      {action.reason && <div className="step-meta">{action.reason}</div>}
     </li>
   )
 }
@@ -73,56 +88,89 @@ export function AgentsPage() {
 
   return (
     <section>
-      <h1>Agents console</h1>
+      <div className="page-head">
+        <h1>Agents console</h1>
+        <p>Run AI-C agents on a claim event, follow each step, and decide what they propose.</p>
+      </div>
       {error && <ErrorBanner message={error.message} />}
-      <h2>Start a run</h2>
-      <select value={goal} onChange={(event) => setGoal(event.target.value)}>
-        {GOALS.map(([value, label]) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </select>{' '}
-      <input value={claimNo} onChange={(event) => setClaimNo(event.target.value)} />{' '}
-      <button onClick={() => start.mutate()} disabled={start.isPending}>
-        Run
-      </button>
+      {/* Run form */}
+      <div className="card">
+        <h2>Start a run</h2>
+        <div className="row">
+          <select value={goal} onChange={(event) => setGoal(event.target.value)}>
+            {GOALS.map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <input
+            value={claimNo}
+            onChange={(event) => setClaimNo(event.target.value)}
+            placeholder="Claim number"
+          />
+          <button onClick={() => start.mutate()} disabled={start.isPending}>
+            Run
+          </button>
+        </div>
+      </div>
+      {/* Timeline of the last run */}
       {run && (
-        <>
+        <div className="card">
           <h2>
-            Timeline ({run.status}, {run.steps} steps)
+            Timeline <span className={`badge s-${run.status}`}>{run.status}</span>{' '}
+            <small>{run.steps} steps</small>
           </h2>
-          <ol>
+          <ol className="timeline">
             {run.actions.map((action) => (
               <StepRow key={action.id} action={action} />
             ))}
           </ol>
-        </>
+        </div>
       )}
-      <h2>Waiting for a decision</h2>
-      {pending.data?.items.length === 0 && <p>Nothing is waiting.</p>}
-      <ul>
-        {pending.data?.items.map((action) => (
-          <li key={action.id}>
-            {action.output?.proposal} {action.output?.amount ? formatInr(action.output.amount) : ''}{' '}
-            · confidence {action.confidence} · needs {action.requiredRole}
-            <p>{action.reason}</p>
-            <button onClick={() => decide.mutate({ id: action.id, decision: 'approve' })}>
+      {/* Approval queue */}
+      <h2 className="section-title">Waiting for a decision</h2>
+      {pending.data?.items.length === 0 && <p className="empty-state">Nothing is waiting.</p>}
+      {pending.data?.items.map((action) => (
+        <div className="card" key={action.id}>
+          <div className="step-head row">
+            <strong>{action.output?.proposal}</strong>
+            {action.output?.amount ? <strong>{formatInr(action.output.amount)}</strong> : null}
+            <span className="badge s-proposed">proposed</span>
+          </div>
+          <div className="muted">
+            {action.agent} · confidence {action.confidence} · needs{' '}
+            <span className="badge purple">{action.requiredRole}</span>
+          </div>
+          <p>{action.reason}</p>
+          <div className="row">
+            <button
+              className="success"
+              onClick={() => decide.mutate({ id: action.id, decision: 'approve' })}
+            >
               Approve
-            </button>{' '}
-            <button onClick={() => decide.mutate({ id: action.id, decision: 'reject' })}>
+            </button>
+            <button
+              className="danger"
+              onClick={() => decide.mutate({ id: action.id, decision: 'reject' })}
+            >
               Reject
             </button>
-          </li>
-        ))}
-      </ul>
-      <h2>Blocked attempts</h2>
-      {blocked.data?.items.length === 0 && <p>No blocked attempts.</p>}
-      <ul>
-        {blocked.data?.items.map((action) => (
-          <StepRow key={action.id} action={action} />
-        ))}
-      </ul>
+          </div>
+        </div>
+      ))}
+      {/* Blocked attempts */}
+      <h2 className="section-title">Blocked attempts</h2>
+      {blocked.data?.items.length === 0 && <p className="empty-state">No blocked attempts.</p>}
+      {blocked.data && blocked.data.items.length > 0 && (
+        <div className="card">
+          <ul className="timeline">
+            {blocked.data.items.map((action) => (
+              <StepRow key={action.id} action={action} />
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   )
 }

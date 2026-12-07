@@ -18,17 +18,20 @@ export function InboxPage() {
 
   return (
     <section>
-      <h1>Inbox</h1>
-      {items.length === 0 && <p>No messages yet.</p>}
-      <ul>
-        {items.map((email) => (
-          <li key={`${email.createdAt}-${email.subject}`}>
-            <strong>{email.subject}</strong>{' '}
+      <div className="page-head">
+        <h1>Inbox</h1>
+        <p>Simulated emails: quotes, policies, one-time codes and reminders, newest first.</p>
+      </div>
+      {items.length === 0 && <p className="empty-state">No messages yet.</p>}
+      {items.map((email) => (
+        <div className="card" key={`${email.createdAt}-${email.subject}`}>
+          <div className="row" style={{ justifyContent: 'space-between' }}>
+            <strong>{email.subject}</strong>
             <small>{new Date(email.createdAt).toLocaleString()}</small>
-            <p>{email.body}</p>
-          </li>
-        ))}
-      </ul>
+          </div>
+          <p style={{ margin: '6px 0 0', whiteSpace: 'pre-line' }}>{email.body}</p>
+        </div>
+      ))}
     </section>
   )
 }

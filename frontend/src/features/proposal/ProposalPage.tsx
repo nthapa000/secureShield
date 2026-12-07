@@ -88,76 +88,103 @@ function ProposalFormView({ quote }: { quote: SavedQuote }) {
   if (submit.data) return <UnderwritingPanel proposal={submit.data} onPay={navigate} />
   return (
     <form onSubmit={onSubmit}>
-      <h1>Proposal</h1>
-      <p>
-        Quote {quote.quoteRef}: {quote.planId}, cover {formatInr(quote.coverAmount)}, total{' '}
-        {formatInr(quote.totalPayable)}
-      </p>
+      <div className="page-head">
+        <h1>Proposal</h1>
+        <p>Tell us about each member, a nominee and your address. Then we check the proposal.</p>
+      </div>
+      <div className="summary-strip">
+        <div>
+          <span>Quote</span>
+          <strong>{quote.quoteRef}</strong>
+        </div>
+        <div>
+          <span>Plan</span>
+          <strong>{quote.planId}</strong>
+        </div>
+        <div>
+          <span>Cover</span>
+          <strong>{formatInr(quote.coverAmount)}</strong>
+        </div>
+        <div>
+          <span>Total</span>
+          <strong>{formatInr(quote.totalPayable)}</strong>
+        </div>
+      </div>
       {form.members.map((member, index) => (
         <MemberFields key={index} member={member} onChange={(m) => setMember(index, m)} />
       ))}
       <fieldset>
         <legend>Nominee (100%)</legend>
-        <input
-          aria-label="Nominee name"
-          value={form.nominee.name}
-          onChange={(e) => setForm({ ...form, nominee: { ...form.nominee, name: e.target.value } })}
-        />
-        <select
-          aria-label="Nominee relationship"
-          value={form.nominee.relationship}
-          onChange={(e) =>
-            setForm({ ...form, nominee: { ...form.nominee, relationship: e.target.value } })
-          }
-        >
-          {['SPOUSE', 'SON', 'DAUGHTER', 'FATHER', 'MOTHER', 'SIBLING', 'OTHER'].map((r) => (
-            <option key={r}>{r}</option>
-          ))}
-        </select>
+        <div className="field-row">
+          <input
+            aria-label="Nominee name"
+            value={form.nominee.name}
+            onChange={(e) =>
+              setForm({ ...form, nominee: { ...form.nominee, name: e.target.value } })
+            }
+          />
+          <select
+            aria-label="Nominee relationship"
+            value={form.nominee.relationship}
+            onChange={(e) =>
+              setForm({ ...form, nominee: { ...form.nominee, relationship: e.target.value } })
+            }
+          >
+            {['SPOUSE', 'SON', 'DAUGHTER', 'FATHER', 'MOTHER', 'SIBLING', 'OTHER'].map((r) => (
+              <option key={r}>{r}</option>
+            ))}
+          </select>
+        </div>
       </fieldset>
       <fieldset>
         <legend>Address</legend>
-        {(['line1', 'city', 'pinCode'] as const).map((field) => (
+        <div className="field-row">
+          {(['line1', 'city', 'pinCode'] as const).map((field) => (
+            <input
+              key={field}
+              aria-label={field}
+              placeholder={field}
+              value={form.address[field]}
+              onChange={(e) =>
+                setForm({ ...form, address: { ...form.address, [field]: e.target.value } })
+              }
+            />
+          ))}
+        </div>
+      </fieldset>
+      <div className="declarations">
+        <label>
           <input
-            key={field}
-            aria-label={field}
-            placeholder={field}
-            value={form.address[field]}
+            type="checkbox"
+            checked={form.declarations.infoTrue}
             onChange={(e) =>
-              setForm({ ...form, address: { ...form.address, [field]: e.target.value } })
+              setForm({
+                ...form,
+                declarations: { ...form.declarations, infoTrue: e.target.checked },
+              })
             }
           />
-        ))}
-      </fieldset>
-      <label>
-        <input
-          type="checkbox"
-          checked={form.declarations.infoTrue}
-          onChange={(e) =>
-            setForm({ ...form, declarations: { ...form.declarations, infoTrue: e.target.checked } })
-          }
-        />
-        The information I gave is true and complete.
-      </label>
-      <br />
-      <label>
-        <input
-          type="checkbox"
-          checked={form.declarations.wordingRead}
-          onChange={(e) =>
-            setForm({
-              ...form,
-              declarations: { ...form.declarations, wordingRead: e.target.checked },
-            })
-          }
-        />
-        I have read the policy wording, including exclusions and waiting periods.
-      </label>
+          The information I gave is true and complete.
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={form.declarations.wordingRead}
+            onChange={(e) =>
+              setForm({
+                ...form,
+                declarations: { ...form.declarations, wordingRead: e.target.checked },
+              })
+            }
+          />
+          I have read the policy wording, including exclusions and waiting periods.
+        </label>
+      </div>
       {problems.map((problem) => (
         <ErrorBanner key={problem} message={problem} />
       ))}
       {submit.isError && <ErrorBanner message={errorText(submit.error)} />}
-      <div>
+      <div className="form-actions">
         <button type="submit" disabled={submit.isPending}>
           Submit proposal
         </button>
@@ -178,28 +205,30 @@ function MemberFields({
   return (
     <fieldset>
       <legend>{member.relation}</legend>
-      {member.relation !== 'self' && member.relation !== 'spouse' && (
-        <select
-          aria-label="Child relation"
-          value={member.relation}
-          onChange={(e) => onChange({ ...member, relation: e.target.value })}
-        >
-          <option value="son">son</option>
-          <option value="daughter">daughter</option>
-        </select>
-      )}
-      <input
-        aria-label="Full name"
-        placeholder="Full name"
-        value={member.fullName}
-        onChange={(e) => onChange({ ...member, fullName: e.target.value })}
-      />
-      <input
-        aria-label="Date of birth"
-        type="date"
-        value={member.dob}
-        onChange={(e) => onChange({ ...member, dob: e.target.value })}
-      />
+      <div className="field-row">
+        {member.relation !== 'self' && member.relation !== 'spouse' && (
+          <select
+            aria-label="Child relation"
+            value={member.relation}
+            onChange={(e) => onChange({ ...member, relation: e.target.value })}
+          >
+            <option value="son">son</option>
+            <option value="daughter">daughter</option>
+          </select>
+        )}
+        <input
+          aria-label="Full name"
+          placeholder="Full name"
+          value={member.fullName}
+          onChange={(e) => onChange({ ...member, fullName: e.target.value })}
+        />
+        <input
+          aria-label="Date of birth"
+          type="date"
+          value={member.dob}
+          onChange={(e) => onChange({ ...member, dob: e.target.value })}
+        />
+      </div>
       <label>
         <input
           type="checkbox"
@@ -216,7 +245,7 @@ function MemberFields({
         Has a health condition
       </label>
       {condition && (
-        <>
+        <div className="field-row">
           <select
             aria-label="Condition"
             value={condition.code}
@@ -247,7 +276,7 @@ function MemberFields({
               onChange({ ...member, condition: { ...condition, details: e.target.value } })
             }
           />
-        </>
+        </div>
       )}
     </fieldset>
   )
@@ -263,17 +292,22 @@ function UnderwritingPanel({
 }) {
   return (
     <section>
-      <h1>Underwriting result: {proposal.status}</h1>
-      <ul>
+      <div className="page-head">
+        <h1>
+          Underwriting result{' '}
+          <span className={`badge s-${proposal.status}`}>{proposal.status}</span>
+        </h1>
+      </div>
+      <ul className="reason-list">
         {proposal.reasons.map((reason) => (
           <li key={reason.rule + reason.member}>{reason.message}</li>
         ))}
       </ul>
       <details>
         <summary>All checks</summary>
-        <ul>
+        <ul className="check-list">
           {proposal.checks.map((check) => (
-            <li key={check.rule + check.message}>
+            <li key={check.rule + check.message} className={check.passed ? 'pass' : 'fail'}>
               {check.passed ? 'Passed' : 'Not passed'}: {check.message}
             </li>
           ))}
@@ -284,7 +318,9 @@ function UnderwritingPanel({
           Go to payment ({formatInr(proposal.totalPayable)})
         </button>
       ) : (
-        <p>This proposal cannot be paid online. An underwriter may contact you.</p>
+        <p className="notice">
+          This proposal cannot be paid online. An underwriter may contact you.
+        </p>
       )}
     </section>
   )

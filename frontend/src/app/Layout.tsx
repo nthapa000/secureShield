@@ -1,4 +1,4 @@
-import { Link, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 import { AiPanel } from './AiPanel'
 import { useAuth } from './auth'
 
@@ -9,19 +9,31 @@ export function Layout() {
   return (
     <>
       <header className="site-header">
-        <Link to="/" className="brand">
-          SecureShield
-        </Link>
-        <Link to="/plans">Plans</Link>
-        {user?.role === 'CUSTOMER' && <Link to="/policies">My policies</Link>}
-        {user?.role === 'CUSTOMER' && <Link to="/claims">My claims</Link>}
-        {user && <Link to="/inbox">Inbox</Link>}
-        {isStaff && <Link to="/staff/claims">Claims queue</Link>}
-        {user?.role === 'ADMIN' && <Link to="/admin/ai">AI admin</Link>}
-        <span className="nav-right">
-          {user ? <button onClick={signOut}>Sign out</button> : <Link to="/login">Sign in</Link>}
-        </span>
-        <AiPanel />
+        {/* Inner row keeps the bar content at the page width; NavLink marks the active link */}
+        <div className="site-header-inner">
+          <Link to="/" className="brand">
+            <span className="brand-mark" aria-hidden="true">
+              S
+            </span>
+            Secure<span>Shield</span>
+          </Link>
+          <NavLink to="/plans">Plans</NavLink>
+          {user?.role === 'CUSTOMER' && <NavLink to="/policies">My policies</NavLink>}
+          {user?.role === 'CUSTOMER' && <NavLink to="/claims">My claims</NavLink>}
+          {user && <NavLink to="/inbox">Inbox</NavLink>}
+          {isStaff && <NavLink to="/staff/claims">Claims queue</NavLink>}
+          {user?.role === 'ADMIN' && <NavLink to="/admin/ai">AI admin</NavLink>}
+          <span className="nav-right">
+            {user ? (
+              <button className="secondary" onClick={signOut}>
+                Sign out
+              </button>
+            ) : (
+              <NavLink to="/login">Sign in</NavLink>
+            )}
+          </span>
+          <AiPanel />
+        </div>
       </header>
       <main>
         <Outlet />

@@ -35,7 +35,7 @@ export function AiPanel() {
         </button>
       </nav>
       {!user ? (
-        <p>
+        <p className="empty-state">
           Please <Link to="/login">sign in</Link> to use the assistant.
         </p>
       ) : tab === 'advisor' ? (

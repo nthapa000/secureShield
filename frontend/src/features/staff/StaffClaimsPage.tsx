@@ -6,6 +6,16 @@ import { Loader } from '../../app/Loader'
 import { formatInr } from '../../app/money'
 import { label, type StaffClaim } from '../claims/types'
 
+// Page title and one-line description shared by every state of the queue.
+function QueueHeader() {
+  return (
+    <div className="page-head">
+      <h1>Claims queue</h1>
+      <p>Claims waiting for review, oldest first. Open a claim to check eligibility and decide.</p>
+    </div>
+  )
+}
+
 // Claims queue for officers and managers, oldest first as the API returns it.
 export function StaffClaimsPage() {
   const queue = useQuery({
@@ -14,36 +24,58 @@ export function StaffClaimsPage() {
   })
   if (queue.isPending) return <Loader />
   if (queue.isError) return <ErrorBanner message={queue.error.message} />
-  if (queue.data.items.length === 0) return <p>The claims queue is empty.</p>
+  if (queue.data.items.length === 0)
+    return (
+      <section>
+        <QueueHeader />
+        <p className="empty-state">The claims queue is empty.</p>
+      </section>
+    )
   return (
     <section>
-      <h1>Claims queue</h1>
-      <table cellPadding={6}>
+      <QueueHeader />
+      <table className="data-table">
         <thead>
           <tr>
             <th>Claim</th>
             <th>Customer</th>
             <th>Plan</th>
-            <th>Estimate</th>
-            <th>Payable</th>
+            <th className="num">Estimate</th>
+            <th className="num">Payable</th>
             <th>Authority</th>
             <th>Status</th>
             <th>Waiting since</th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
           {queue.data.items.map((item) => (
             <tr key={item.claimNo}>
               <td>
-                <Link to={`/staff/claims/${item.claimNo}`}>{item.claimNo}</Link>
+                <strong>{item.claimNo}</strong>
               </td>
               <td>{item.customerName}</td>
               <td>{item.planName}</td>
-              <td>{formatInr(item.estimate)}</td>
-              <td>{item.eligibility ? formatInr(item.eligibility.payable) : '-'}</td>
-              <td>{label(item.requiredAuthority)}</td>
-              <td>{label(item.status)}</td>
-              <td>{item.waitingSince}</td>
+              <td className="num">{formatInr(item.estimate)}</td>
+              <td className="num">
+                {item.eligibility ? formatInr(item.eligibility.payable) : '-'}
+              </td>
+              <td>
+                <span
+                  className={`badge ${item.requiredAuthority === 'SENIOR_CLAIMS_MANAGER' ? 'purple' : ''}`}
+                >
+                  {label(item.requiredAuthority)}
+                </span>
+              </td>
+              <td>
+                <span className={`badge s-${item.status}`}>{label(item.status)}</span>
+              </td>
+              <td className="muted">{item.waitingSince}</td>
+              <td>
+                <Link className="open-link" to={`/staff/claims/${item.claimNo}`}>
+                  Open
+                </Link>
+              </td>
             </tr>
           ))}
         </tbody>

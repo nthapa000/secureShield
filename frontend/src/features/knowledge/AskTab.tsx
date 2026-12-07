@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useState } from 'react'
 import { api } from '../../app/api'
 import { ErrorBanner } from '../../app/ErrorBanner'
+import { Loader } from '../../app/Loader'
 
 type Source = { document: string; section: string; version: string }
 type Passage = Source & { text: string }
@@ -42,6 +43,7 @@ export function AskTab() {
       <button disabled={!question.trim() || ask.isPending} onClick={() => ask.mutate(question)}>
         {ask.isPending ? 'Looking it up...' : 'Ask'}
       </button>
+      {ask.isPending && <Loader />}
       {ask.isError && <ErrorBanner message={(ask.error as Error).message} />}
       {reply && <AskResult reply={reply} />}
     </section>
@@ -51,11 +53,13 @@ export function AskTab() {
 // Show the answer, its confidence and sources, any fallback passages and the disclaimer.
 function AskResult({ reply }: { reply: AskReply }) {
   return (
-    <div>
+    <div className="ai-answer">
       {reply.answer && <p>{reply.answer}</p>}
-      {reply.mode === 'ANSWER' && <small>Confidence: {reply.confidence}</small>}
+      {reply.mode === 'ANSWER' && (
+        <span className="badge blue">Confidence: {reply.confidence}</span>
+      )}
       {reply.sources.length > 0 && (
-        <ul>
+        <ul className="source-list">
           {reply.sources.map((source) => (
             <li key={`${source.document}-${source.section}-${source.version}`}>
               {source.document}, {source.section} (version {source.version})
@@ -68,8 +72,10 @@ function AskResult({ reply }: { reply: AskReply }) {
           {passage.document}, {passage.section}: {passage.text}
         </blockquote>
       ))}
-      {reply.followUpRequired && <p>Need more help? Please contact customer care.</p>}
-      <small>{reply.disclaimer}</small>
+      {reply.followUpRequired && (
+        <p className="notice">Need more help? Please contact customer care.</p>
+      )}
+      <small className="disclaimer">{reply.disclaimer}</small>
     </div>
   )
 }

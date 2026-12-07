@@ -25,25 +25,54 @@ export function StaffClaimDetailPage() {
   const item = queue.data.items.find((entry) => entry.claimNo === claimNo)
   return (
     <section>
-      <h1>Claim {claim.data.claimNo}</h1>
       <p>
-        <strong>{label(claim.data.status)}</strong>
-        {item &&
-          ` · ${item.customerName} · ${item.planName} · estimate ${formatInr(item.estimate)}`}
+        <Link to="/staff/claims">&larr; Back to the queue</Link>
       </p>
-      <h2>Documents</h2>
-      <ul>
-        {claim.data.documents.map((doc) => (
-          <li key={doc.type}>
-            {label(doc.type)}: {label(doc.status)}
-          </li>
-        ))}
-      </ul>
-      {item ? <EligibilityBox item={item} /> : <p>This claim is not in the queue.</p>}
-      {item && <DecisionForm claimNo={claimNo} suggested={item.eligibility?.payable ?? 0} />}
-      <p>
-        <Link to="/staff/claims">Back to the queue</Link>
-      </p>
+      <div className="page-head">
+        <h1>
+          Claim {claim.data.claimNo}{' '}
+          <span className={`badge s-${claim.data.status}`}>{label(claim.data.status)}</span>
+        </h1>
+        <p>Check the documents and eligibility, then record the decision.</p>
+      </div>
+      <div className="two-col">
+        {/* Left column: claim facts and documents */}
+        <div>
+          <div className="card">
+            <h2>Claim facts</h2>
+            {item ? (
+              <dl className="facts">
+                <dt>Customer</dt>
+                <dd>{item.customerName}</dd>
+                <dt>Plan</dt>
+                <dd>{item.planName}</dd>
+                <dt>Estimate</dt>
+                <dd>{formatInr(item.estimate)}</dd>
+                <dt>Waiting since</dt>
+                <dd>{item.waitingSince}</dd>
+              </dl>
+            ) : (
+              <p className="muted">This claim is not in the queue.</p>
+            )}
+          </div>
+          <div className="card">
+            <h2>Documents</h2>
+            <ul className="doc-list">
+              {claim.data.documents.map((doc) => (
+                <li key={doc.type}>
+                  <span>{label(doc.type)}</span>
+                  <span className={`badge s-${doc.status}`}>{label(doc.status)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        {/* Right column: eligibility and the decision form */}
+        <div>
+          {item && <EligibilityBox item={item} />}
+          {item && <DecisionForm claimNo={claimNo} suggested={item.eligibility?.payable ?? 0} />}
+        </div>
+      </div>
     </section>
   )
 }
@@ -51,25 +80,35 @@ export function StaffClaimDetailPage() {
 // Eligibility result and the authority needed to decide.
 function EligibilityBox({ item }: { item: StaffClaim }) {
   return (
-    <>
+    <div className="card">
       <h2>Eligibility</h2>
       {item.eligibility ? (
         <>
-          <p>
-            {item.eligibility.eligible ? 'Eligible' : 'Not eligible'} · payable{' '}
-            {formatInr(item.eligibility.payable)}
-          </p>
-          <ul>
+          <span className={`badge ${item.eligibility.eligible ? 'green' : 'red'}`}>
+            {item.eligibility.eligible ? 'Eligible' : 'Not eligible'}
+          </span>
+          <div className="muted" style={{ marginTop: 8 }}>
+            Payable
+          </div>
+          <div className="big-amount">{formatInr(item.eligibility.payable)}</div>
+          <ul className="reason-list">
             {item.eligibility.reasons.map((reason) => (
               <li key={reason}>{reason}</li>
             ))}
           </ul>
         </>
       ) : (
-        <p>The eligibility check has not run yet (documents pending).</p>
+        <p className="muted">The eligibility check has not run yet (documents pending).</p>
       )}
-      <p>Required authority: {label(item.requiredAuthority)}</p>
-    </>
+      <p>
+        Required authority:{' '}
+        <span
+          className={`badge ${item.requiredAuthority === 'SENIOR_CLAIMS_MANAGER' ? 'purple' : ''}`}
+        >
+          {label(item.requiredAuthority)}
+        </span>
+      </p>
+    </div>
   )
 }
 
@@ -97,7 +136,7 @@ function DecisionForm({ claimNo, suggested }: { claimNo: string; suggested: numb
     decide.mutate({ decision, amount: finalAmount, reason })
   }
   return (
-    <form onSubmit={submit} style={{ display: 'grid', gap: 8, maxWidth: 420 }}>
+    <form onSubmit={submit} className="card">
       <h2>Decision</h2>
       <label>
         Decision{' '}
@@ -122,10 +161,18 @@ function DecisionForm({ claimNo, suggested }: { claimNo: string; suggested: numb
       <label>
         Note <textarea value={reason} onChange={(e) => setReason(e.target.value)} required />
       </label>
-      <button type="submit" disabled={decide.isPending}>
+      <button
+        type="submit"
+        className={decision === 'REJECT' ? 'danger' : 'success'}
+        disabled={decide.isPending}
+      >
         Save decision
       </button>
-      {decide.isSuccess && <p role="status">Decision saved: {label(decide.data.status)}.</p>}
+      {decide.isSuccess && (
+        <p role="status" className="success-note">
+          Decision saved: {label(decide.data.status)}.
+        </p>
+      )}
       {decide.isError && <ErrorBanner message={decide.error.message} />}
     </form>
   )

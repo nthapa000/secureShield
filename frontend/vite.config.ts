@@ -9,6 +9,8 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5173,
       proxy: { '/api': env.API_PROXY_TARGET || 'http://localhost:8000' },
+      // Docker on Windows does not send file-change events, so poll for edits.
+      watch: { usePolling: true, interval: 300 },
     },
   }
 })

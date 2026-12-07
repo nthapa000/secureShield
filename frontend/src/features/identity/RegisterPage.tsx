@@ -25,6 +25,16 @@ const schema = z.object({
   consentKyc: z.literal(true, { error: 'Please consent to the KYC check' }),
 })
 const FIELDS = ['fullName', 'dob', 'mobile', 'email', 'pan', 'pinCode', 'password'] as const
+// Friendly label shown above each field (display only; the field names sent stay the same).
+const FIELD_LABELS: Record<(typeof FIELDS)[number], string> = {
+  fullName: 'Full name',
+  dob: 'Date of birth (YYYY-MM-DD)',
+  mobile: 'Mobile',
+  email: 'Email',
+  pan: 'PAN',
+  pinCode: 'PIN code',
+  password: 'Password',
+}
 
 // Register, then run the simulated KYC and show its status.
 export function RegisterPage() {
@@ -67,24 +77,29 @@ export function RegisterPage() {
 
   if (kyc) {
     return (
-      <section>
+      <section className="result-card ok">
+        <span className="result-icon" aria-hidden="true">
+          &#10003;
+        </span>
         <h1>You are registered</h1>
         <p>
           KYC status: <strong>{kyc}</strong>. Your PAN is stored encrypted and shown masked.
         </p>
         <button onClick={() => navigate('/plans')}>Choose a plan</button>{' '}
-        <Link to="/">Get a quote</Link>
+        <Link className="button-link secondary" to="/">
+          Get a quote
+        </Link>
       </section>
     )
   }
   return (
-    <form onSubmit={submit}>
+    <form className="auth-form" onSubmit={submit}>
       <h1>Create your account</h1>
-      <p>Step 1 of 3: Account and KYC. Then choose a plan, then buy.</p>
+      <p className="lead">Step 1 of 3: Account and KYC. Then choose a plan, then buy.</p>
       {FIELDS.map((name) => (
         <div key={name}>
           <label>
-            {name}{' '}
+            {FIELD_LABELS[name]}{' '}
             <input
               type={name === 'password' ? 'password' : 'text'}
               value={values[name] ?? ''}
@@ -92,8 +107,7 @@ export function RegisterPage() {
             />
           </label>
           {errors[name] && (
-            <span role="alert" style={{ color: '#b00020' }}>
-              {' '}
+            <span role="alert" className="field-error">
               {errors[name]}
             </span>
           )}
@@ -110,8 +124,7 @@ export function RegisterPage() {
             {name === 'consentTerms' ? 'I accept the terms' : 'I consent to the KYC check'}
           </label>
           {errors[name] && (
-            <span role="alert" style={{ color: '#b00020' }}>
-              {' '}
+            <span role="alert" className="field-error">
               {errors[name]}
             </span>
           )}

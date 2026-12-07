@@ -15,19 +15,46 @@ export function ClaimsPage() {
   if (claims.isError) return <ErrorBanner message={claims.error.message} />
   return (
     <section>
-      <h1>My claims</h1>
-      <p>
-        <Link to="/claims/new">Raise a new claim</Link>
-      </p>
-      {claims.data.items.length === 0 && <p>You have no claims yet.</p>}
-      <ul>
-        {claims.data.items.map((claim) => (
-          <li key={claim.claimNo}>
-            <Link to={`/claims/${claim.claimNo}`}>{claim.claimNo}</Link> · {label(claim.status)}
-            {claim.hospital && ` · ${claim.hospital}`}
-          </li>
-        ))}
-      </ul>
+      <div className="page-head card-head">
+        <div>
+          <h1>My claims</h1>
+          <p>Track each claim and upload the documents it still needs.</p>
+        </div>
+        <Link className="button-link" to="/claims/new">
+          Raise a new claim
+        </Link>
+      </div>
+      {claims.data.items.length === 0 && <p className="empty-state">You have no claims yet.</p>}
+      {claims.data.items.length > 0 && (
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Claim</th>
+              <th>Hospital</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {claims.data.items.map((claim) => (
+              <tr key={claim.claimNo}>
+                <td>
+                  <strong>{claim.claimNo}</strong>
+                </td>
+                <td>{claim.hospital ?? '-'}</td>
+                <td>
+                  <span className={`badge s-${claim.status}`}>{label(claim.status)}</span>
+                </td>
+                <td className="num">
+                  <Link className="open-link" to={`/claims/${claim.claimNo}`}>
+                    Track
+                  </Link>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </section>
   )
 }

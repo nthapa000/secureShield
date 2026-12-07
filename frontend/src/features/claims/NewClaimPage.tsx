@@ -30,7 +30,8 @@ export function NewClaimPage() {
 
   if (policies.isPending) return <Loader />
   if (policies.isError) return <ErrorBanner message={policies.error.message} />
-  if (policies.data.items.length === 0) return <p>You need a policy before raising a claim.</p>
+  if (policies.data.items.length === 0)
+    return <p className="empty-state">You need a policy before raising a claim.</p>
   const selected = policies.data.items.find((policy) => policy.policyNo === policyNo)
 
   // Send the claim with whole-rupee amounts.
@@ -50,8 +51,11 @@ export function NewClaimPage() {
   }
   return (
     <section>
-      <h1>Raise a claim</h1>
-      <form onSubmit={submit} style={{ display: 'grid', gap: 8, maxWidth: 420 }}>
+      <div className="page-head">
+        <h1>Raise a claim</h1>
+        <p>Pick the policy and member, then give the admission details.</p>
+      </div>
+      <form onSubmit={submit} className="form-narrow">
         <label>
           Policy{' '}
           <select value={policyNo} onChange={(e) => setPolicyNo(e.target.value)} required>
@@ -121,9 +125,11 @@ export function NewClaimPage() {
             onChange={(e) => setConsumables(e.target.value)}
           />
         </label>
-        <button type="submit" disabled={raise.isPending}>
-          Raise claim
-        </button>
+        <div className="form-actions">
+          <button type="submit" disabled={raise.isPending}>
+            Raise claim
+          </button>
+        </div>
       </form>
       {raise.isError && <ErrorBanner message={raise.error.message} />}
     </section>

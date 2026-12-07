@@ -58,49 +58,66 @@ export function PaymentPage() {
   if (!proposal.data.canPay)
     return <ErrorBanner message="Only an accepted proposal can be paid for." />
   return (
-    <section>
-      <h1>Payment</h1>
-      <p role="note" style={{ background: '#fff4d6', padding: 8 }}>
+    <section className="pay-panel">
+      <div className="page-head">
+        <h1>Payment</h1>
+        <p>Review your order, choose a method and pay once.</p>
+      </div>
+      <p role="note" className="notice">
         Sandbox payment: no real money moves. Test UPI id: neha.kulkarni@okbank (use declined@okbank
         to see a failure).
       </p>
-      <p>
-        Plan {proposal.data.planId}, cover {formatInr(proposal.data.coverAmount)}, quote{' '}
-        {proposal.data.quoteRef}. <strong>Total {formatInr(proposal.data.totalPayable)}</strong> for
-        one year.
-      </p>
+      <div className="card">
+        <div className="muted">Total for one year</div>
+        <div className="premium">{formatInr(proposal.data.totalPayable)}</div>
+        <div className="policy-meta">
+          <div>
+            <span>Plan</span> <strong>{proposal.data.planId}</strong>
+          </div>
+          <div>
+            <span>Cover</span> <strong>{formatInr(proposal.data.coverAmount)}</strong>
+          </div>
+          <div>
+            <span>Quote</span> <strong>{proposal.data.quoteRef}</strong>
+          </div>
+        </div>
+      </div>
       <fieldset>
         <legend>Method</legend>
-        {(['UPI', 'CARD', 'NETBANKING'] as Method[]).map((option) => (
-          <label key={option} style={{ marginRight: 12 }}>
-            <input
-              type="radio"
-              checked={method === option}
-              onChange={() => {
-                setMethod(option)
-                setDetail(TEST_DETAIL[option])
-              }}
-            />
-            {option}
-          </label>
-        ))}
+        <div className="method-options">
+          {(['UPI', 'CARD', 'NETBANKING'] as Method[]).map((option) => (
+            <label key={option}>
+              <input
+                type="radio"
+                checked={method === option}
+                onChange={() => {
+                  setMethod(option)
+                  setDetail(TEST_DETAIL[option])
+                }}
+              />
+              {option}
+            </label>
+          ))}
+        </div>
         <input
           aria-label="Payment detail"
           value={detail}
           onChange={(e) => setDetail(e.target.value)}
         />
       </fieldset>
-      <label>
-        <input
-          type="checkbox"
-          checked={freeLookSeen}
-          onChange={(e) => setFreeLookSeen(e.target.checked)}
-        />
-        I understand I can cancel within 30 days of issue (free-look) for a refund less the days of
-        cover used.
-      </label>
+      <div className="declarations">
+        <label>
+          <input
+            type="checkbox"
+            checked={freeLookSeen}
+            onChange={(e) => setFreeLookSeen(e.target.checked)}
+          />
+          I understand I can cancel within 30 days of issue (free-look) for a refund less the days
+          of cover used.
+        </label>
+      </div>
       {pay.isError && <ErrorBanner message={pay.error.message} />}
-      <div>
+      <div className="form-actions">
         <button onClick={() => pay.mutate()} disabled={pay.isPending || !freeLookSeen || !detail}>
           {pay.isPending ? 'Paying...' : `Pay ${formatInr(proposal.data.totalPayable)}`}
         </button>

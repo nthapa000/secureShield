@@ -8,21 +8,29 @@ export function PaymentResultPage() {
   const result = state?.result
   if (!result)
     return (
-      <p>
+      <p className="empty-state">
         No payment to show. See <Link to="/policies">My policies</Link>.
       </p>
     )
   if (result.status === 'FAILED' || !result.policy)
     return (
-      <section>
+      <section className="result-card fail">
+        <span className="result-icon" aria-hidden="true">
+          !
+        </span>
         <h1>Payment failed</h1>
         <p role="alert">{result.failureReason}</p>
-        <Link to={`/payment/${state?.proposalId}`}>Retry payment</Link>
+        <Link className="button-link" to={`/payment/${state?.proposalId}`}>
+          Retry payment
+        </Link>
       </section>
     )
   const policy = result.policy
   return (
-    <section>
+    <section className="result-card ok">
+      <span className="result-icon" aria-hidden="true">
+        &#10003;
+      </span>
       <h1>Your policy is issued</h1>
       <p>
         Policy number <strong>{policy.policyNo}</strong>. Paid {formatInr(result.amount)} (
@@ -32,7 +40,9 @@ export function PaymentResultPage() {
         Cover from {showDate(policy.startDate)} to {showDate(policy.endDate)}. Free-look ends on{' '}
         {showDate(policy.freeLookEnd)}.
       </p>
-      <Link to={`/policies/${policy.policyNo}`}>View policy</Link>
+      <Link className="button-link" to={`/policies/${policy.policyNo}`}>
+        View policy
+      </Link>
     </section>
   )
 }

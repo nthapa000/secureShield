@@ -48,16 +48,19 @@ export function PlansPage() {
 
   if (members === '')
     return (
-      <p>
+      <p className="empty-state">
         Start with a quick quote on the <Link to="/">home page</Link>.
       </p>
     )
   return (
     <section>
-      <h1>Plans for your family</h1>
-      <div>
+      <div className="page-head">
+        <h1>Plans for your family</h1>
+        <p>Premiums come from one rating engine. Pick 2 or 3 plans to compare them side by side.</p>
+      </div>
+      <div className="toolbar">
         {FILTERS.map(([name, label]) => (
-          <label key={name} style={{ marginRight: 12 }}>
+          <label key={name} className="chip">
             <input
               type="checkbox"
               checked={filters.includes(name)}
@@ -66,6 +69,7 @@ export function PlansPage() {
             {label}
           </label>
         ))}
+        <span className="spacer" />
         <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort plans">
           {SORTS.map(([value, label]) => (
             <option key={value} value={value}>
@@ -76,46 +80,61 @@ export function PlansPage() {
       </div>
       {plans.isLoading && <Loader />}
       {plans.error && <ErrorBanner message={plans.error.message} />}
-      {plans.data?.items.length === 0 && <p>No plans match these filters. Try removing one.</p>}
-      {plans.data?.items.map((plan) => (
-        <article
-          key={plan.planId}
-          style={{ border: '1px solid #ddd', margin: '12px 0', padding: 12 }}
-        >
-          <h2>
-            {plan.planName} <small>{plan.insurer}</small>
-            {plan.popular && <mark> Popular</mark>}
-          </h2>
-          {plan.rated ? (
-            <strong>{formatInr(plan.annualPremium!)} a year</strong>
-          ) : (
-            <em>{plan.notRatedReason}</em>
-          )}
-          <ul>
-            <li>Room: {plan.features.roomRent}</li>
-            <li>Co-pay: {plan.features.copayPct}%</li>
-            <li>Waiting period: {plan.features.pedWaitMonths} months</li>
-            <li>{plan.features.cashlessHospitals.toLocaleString('en-IN')} cashless hospitals</li>
-          </ul>
-          <label>
-            <input
-              type="checkbox"
-              checked={selected.includes(plan.planId)}
-              onChange={() => toggle(plan.planId)}
-            />
-            Compare
-          </label>{' '}
-          {plan.rated && (
-            <Link to={`/quote/${plan.planId}?members=${members}&cover=${cover}`}>
-              See breakdown
-            </Link>
-          )}
-        </article>
-      ))}
+      {plans.data?.items.length === 0 && (
+        <p className="empty-state">No plans match these filters. Try removing one.</p>
+      )}
+      <div className="plan-grid">
+        {plans.data?.items.map((plan) => (
+          <article key={plan.planId} className="plan-card">
+            <h2>
+              {plan.planName} {plan.popular && <mark>Popular</mark>}
+            </h2>
+            <div className="insurer">{plan.insurer}</div>
+            {plan.rated ? (
+              <div className="premium">
+                {formatInr(plan.annualPremium!)} <small>a year</small>
+              </div>
+            ) : (
+              <p className="muted">
+                <em>{plan.notRatedReason}</em>
+              </p>
+            )}
+            <ul className="feature-list">
+              <li>Room: {plan.features.roomRent}</li>
+              <li>Co-pay: {plan.features.copayPct}%</li>
+              <li>Waiting period: {plan.features.pedWaitMonths} months</li>
+              <li>{plan.features.cashlessHospitals.toLocaleString('en-IN')} cashless hospitals</li>
+            </ul>
+            <div className="card-actions">
+              <label className="chip">
+                <input
+                  type="checkbox"
+                  checked={selected.includes(plan.planId)}
+                  onChange={() => toggle(plan.planId)}
+                />
+                Compare
+              </label>
+              {plan.rated && (
+                <Link
+                  className="button-link"
+                  to={`/quote/${plan.planId}?members=${members}&cover=${cover}`}
+                >
+                  See breakdown
+                </Link>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
       {selected.length >= 2 && (
-        <Link to={`/compare?ids=${selected.join(',')}&members=${members}&cover=${cover}`}>
-          Compare {selected.length} plans
-        </Link>
+        <div className="compare-bar">
+          <Link
+            className="button-link"
+            to={`/compare?ids=${selected.join(',')}&members=${members}&cover=${cover}`}
+          >
+            Compare {selected.length} plans
+          </Link>
+        </div>
       )}
     </section>
   )

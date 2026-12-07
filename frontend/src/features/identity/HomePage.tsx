@@ -47,55 +47,60 @@ export function HomePage() {
   }
   return (
     <form onSubmit={submit}>
-      <h1>Health insurance for your family</h1>
-      <label>
-        Your age <input value={selfAge} onChange={(e) => setSelfAge(e.target.value)} />
-      </label>
-      <label>
-        {' '}
-        Spouse age (optional){' '}
-        <input value={spouseAge} onChange={(e) => setSpouseAge(e.target.value)} />
-      </label>
-      {[0, 1].map((i) => (
-        <label key={i}>
-          {' '}
-          Child {i + 1} age (optional)
-          <input
-            value={children[i] ?? ''}
-            onChange={(e) => {
-              const next = [...children]
-              next[i] = e.target.value
-              setChildren(next)
-            }}
-          />
+      <div className="hero">
+        <h1>Health insurance for your family</h1>
+        <p>Tell us who to cover and see plans with clear, engine-priced premiums.</p>
+      </div>
+      <div className="form-grid">
+        <label>
+          Your age <input value={selfAge} onChange={(e) => setSelfAge(e.target.value)} />
         </label>
-      ))}
-      <label>
-        {' '}
-        PIN code <input value={pin} onChange={(e) => setPin(e.target.value)} />
-      </label>
-      <label>
-        {' '}
-        Mobile <input value={mobile} onChange={(e) => setMobile(e.target.value)} />
-      </label>
-      <label>
-        {' '}
-        Cover
-        <select value={cover} onChange={(e) => setCover(Number(e.target.value))}>
-          {COVERS.map((c) => (
-            <option key={c} value={c}>
-              {formatInr(c)}
-            </option>
-          ))}
-        </select>
-      </label>
+        <label>
+          {' '}
+          Spouse age (optional){' '}
+          <input value={spouseAge} onChange={(e) => setSpouseAge(e.target.value)} />
+        </label>
+        {[0, 1].map((i) => (
+          <label key={i}>
+            {' '}
+            Child {i + 1} age (optional)
+            <input
+              value={children[i] ?? ''}
+              onChange={(e) => {
+                const next = [...children]
+                next[i] = e.target.value
+                setChildren(next)
+              }}
+            />
+          </label>
+        ))}
+        <label>
+          {' '}
+          PIN code <input value={pin} onChange={(e) => setPin(e.target.value)} />
+        </label>
+        <label>
+          {' '}
+          Mobile <input value={mobile} onChange={(e) => setMobile(e.target.value)} />
+        </label>
+        <label>
+          {' '}
+          Cover
+          <select value={cover} onChange={(e) => setCover(Number(e.target.value))}>
+            {COVERS.map((c) => (
+              <option key={c} value={c}>
+                {formatInr(c)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       {errors.map((e) => (
-        <p key={e} role="alert" style={{ color: '#b00020' }}>
+        <p key={e} role="alert" className="field-error">
           {e}
         </p>
       ))}
       <button type="submit">See plans</button>
-      <ul>
+      <ul className="benefits">
         <li>Premiums come from one rating engine, the same on every page.</li>
         <li>No hidden charges: the full breakdown is shown before you buy.</li>
         <li>Simulated KYC and payments in this demo.</li>

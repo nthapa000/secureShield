@@ -18,43 +18,48 @@ export function PolicyPrintPage() {
   const data = policy.data
   return (
     <section>
-      <button onClick={() => window.print()}>Print</button>
-      <h1>Policy schedule</h1>
-      <table>
-        <tbody>
-          {[
-            ['Policy number', data.policyNo],
-            ['Plan', `${data.planName} (${data.insurer})`],
-            ['Sum insured', formatInr(data.coverAmount)],
-            ['Period', `${showDate(data.startDate)} to ${showDate(data.endDate)}`],
-            ['Covered since', showDate(data.coverSince)],
-            ['Premium paid', formatInr(data.premiumPaid)],
-            ['Policy wording version', data.wordingVersion],
-            ['Status', data.statusLabel],
-          ].map(([label, value]) => (
-            <tr key={label}>
-              <th style={{ textAlign: 'left', paddingRight: 16 }}>{label}</th>
-              <td>{value}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="page-head card-head">
+        <h1>Policy schedule</h1>
+        <button className="no-print" onClick={() => window.print()}>
+          Print
+        </button>
+      </div>
+      <div className="table-wrap">
+        <table>
+          <tbody>
+            {[
+              ['Policy number', data.policyNo],
+              ['Plan', `${data.planName} (${data.insurer})`],
+              ['Sum insured', formatInr(data.coverAmount)],
+              ['Period', `${showDate(data.startDate)} to ${showDate(data.endDate)}`],
+              ['Covered since', showDate(data.coverSince)],
+              ['Premium paid', formatInr(data.premiumPaid)],
+              ['Policy wording version', data.wordingVersion],
+              ['Status', data.statusLabel],
+            ].map(([label, value]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td>{value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <h2>Health cards</h2>
-      {data.members.map((member) => (
-        <div
-          key={member.fullName}
-          style={{ border: '1px solid #333', borderRadius: 8, padding: 12, width: 320, margin: 8 }}
-        >
-          <strong>SecureShield health card (demo)</strong>
-          <div>{member.fullName}</div>
-          <div>
-            {data.planName} · {data.policyNo}
+      <div className="health-cards">
+        {data.members.map((member) => (
+          <div key={member.fullName} className="health-card">
+            <strong>SecureShield health card (demo)</strong>
+            <div className="holder">{member.fullName}</div>
+            <div>
+              {data.planName} · {data.policyNo}
+            </div>
+            <div>
+              Valid {showDate(data.startDate)} to {showDate(data.endDate)}
+            </div>
           </div>
-          <div>
-            Valid {showDate(data.startDate)} to {showDate(data.endDate)}
-          </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </section>
   )
 }

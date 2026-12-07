@@ -15,7 +15,8 @@ export function ComparePage() {
     queryFn: () => api<{ items: PlanItem[] }>(`/plans/compare?${query}`),
     enabled: params.get('ids') !== null,
   })
-  if (params.get('ids') === null) return <p>Pick 2 or 3 plans on the plans page first.</p>
+  if (params.get('ids') === null)
+    return <p className="empty-state">Pick 2 or 3 plans on the plans page first.</p>
   if (compare.isLoading) return <Loader />
   if (compare.error) return <ErrorBanner message={compare.error.message} />
   const plans = compare.data!.items
@@ -30,32 +31,43 @@ export function ComparePage() {
     ['Claim settlement', (p) => `${p.features.claimSettlementPct}%`],
   ]
   return (
-    <table>
-      <thead>
-        <tr>
-          <th />
-          {plans.map((p) => (
-            <th key={p.planId}>{p.planName}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(([label, value]) => (
-          <tr key={label}>
-            <th scope="row">{label}</th>
-            {plans.map((p) => (
-              <td
-                key={p.planId}
-                style={
-                  label === 'Co-pay' && p.features.copayPct > 0 ? { background: '#fde8e8' } : {}
-                }
-              >
-                {value(p)}
-              </td>
+    <section>
+      <div className="page-head">
+        <h1>Compare plans</h1>
+        <p>
+          Seven key features side by side. A co-pay is highlighted because you pay part of every
+          claim.
+        </p>
+      </div>
+      <div className="table-wrap">
+        <table className="compare-table">
+          <thead>
+            <tr>
+              <th />
+              {plans.map((p) => (
+                <th key={p.planId}>{p.planName}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([label, value]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                {plans.map((p) => (
+                  <td
+                    key={p.planId}
+                    className={
+                      label === 'Co-pay' && p.features.copayPct > 0 ? 'warn-cell' : undefined
+                    }
+                  >
+                    {value(p)}
+                  </td>
+                ))}
+              </tr>
             ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+          </tbody>
+        </table>
+      </div>
+    </section>
   )
 }

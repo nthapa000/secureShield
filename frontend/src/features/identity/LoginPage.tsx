@@ -32,12 +32,14 @@ export function LoginPage() {
   })
   return (
     <form
+      className="auth-form"
       onSubmit={(e) => {
         e.preventDefault()
         submit.mutate()
       }}
     >
       <h1>Sign in</h1>
+      <p className="lead">Welcome back. Sign in to see your policies and claims.</p>
       <label>
         Email or mobile <input value={login} onChange={(e) => setLogin(e.target.value)} />
       </label>
@@ -50,7 +52,7 @@ export function LoginPage() {
       <button type="submit" disabled={submit.isPending}>
         Sign in
       </button>
-      <p>
+      <p className="auth-switch">
         New here? <Link to="/register">Create an account</Link>
       </p>
     </form>

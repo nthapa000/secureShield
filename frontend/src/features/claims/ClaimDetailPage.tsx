@@ -44,29 +44,47 @@ export function ClaimDetailPage() {
   const data = claim.data
   return (
     <section>
-      <h1>Claim {data.claimNo}</h1>
-      <p>
-        <strong>{label(data.status)}</strong>
-        {data.hospital && ` · ${data.hospital}`}
-        {data.memberName && ` · ${data.memberName}`}
-      </p>
-      <h2>Tracker</h2>
-      <ol>
-        {data.tracker.map((step) => (
-          <li key={step.step}>
-            {label(step.step)}: {step.status === 'DONE' ? `done ${step.date ?? ''}` : 'pending'}
-          </li>
-        ))}
-      </ol>
-      <h2>Documents</h2>
-      <ul>
-        {data.documents.map((doc) => (
-          <li key={doc.type}>
-            {label(doc.type)}: {label(doc.status)}
-            {doc.status === 'DUE' && <UploadControl claimNo={data.claimNo} type={doc.type} />}
-          </li>
-        ))}
-      </ul>
+      <div className="page-head card-head">
+        <div>
+          <h1>Claim {data.claimNo}</h1>
+          <p>
+            {data.hospital}
+            {data.hospital && data.memberName && ' · '}
+            {data.memberName}
+          </p>
+        </div>
+        <span className={`badge s-${data.status}`}>{label(data.status)}</span>
+      </div>
+      <div className="two-col">
+        <div className="card">
+          <h3>Tracker</h3>
+          <ol className="timeline">
+            {data.tracker.map((step) => (
+              <li key={step.step} className={step.status === 'DONE' ? 'done' : 'pending'}>
+                <div className="step-head">
+                  <strong>{label(step.step)}</strong>
+                </div>
+                <div className="step-meta">
+                  {step.status === 'DONE' ? `done ${step.date ?? ''}` : 'pending'}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="card">
+          <h3>Documents</h3>
+          {data.documents.length === 0 && <p className="muted">No documents needed yet.</p>}
+          <ul className="doc-list">
+            {data.documents.map((doc) => (
+              <li key={doc.type} className="wrap">
+                <span>{label(doc.type)}</span>
+                <span className={`badge s-${doc.status}`}>{label(doc.status)}</span>
+                {doc.status === 'DUE' && <UploadControl claimNo={data.claimNo} type={doc.type} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
       <p>
         <Link to="/claims">Back to my claims</Link>
       </p>
@@ -83,7 +101,7 @@ function UploadControl({ claimNo, type }: { claimNo: string; type: string }) {
     onSuccess: (claim) => queryClient.setQueryData(['claim', claimNo], claim),
   })
   return (
-    <span style={{ marginLeft: 8 }}>
+    <span className="upload-control">
       <input
         type="file"
         accept=".pdf,.jpg,.jpeg,.png"

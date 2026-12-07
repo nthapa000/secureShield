@@ -60,7 +60,6 @@ export function AdvisorTab() {
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           placeholder="I'm 35, wife 33, son 6, Pune, 10 lakh, under 25,000, short waiting period"
-          style={{ width: '100%' }}
         />
         <small>
           {message.length}/{MAX_CHARS}
@@ -86,19 +85,19 @@ export function AdvisorTab() {
 function AdvisorResult({ result }: { result: AdvisorResponse }) {
   if (result.mode === 'FALLBACK') {
     return (
-      <div role="status">
+      <div role="status" className="ai-answer">
         <p>{result.message}</p>
-        <Link to={result.fallback?.compareUrl ?? '/plans'}>Compare plans</Link>
-        <p>
-          <small>{result.disclaimer}</small>
-        </p>
+        <Link className="button-link" to={result.fallback?.compareUrl ?? '/plans'}>
+          Compare plans
+        </Link>
+        <small className="disclaimer">{result.disclaimer}</small>
       </div>
     )
   }
   return (
     <div>
       {result.interpretedRequirement && (
-        <p>
+        <p className="ai-answer">
           <strong>You asked for:</strong> {result.interpretedRequirement}
         </p>
       )}
@@ -128,9 +127,7 @@ function AdvisorResult({ result }: { result: AdvisorResponse }) {
           <em>{note}</em>
         </p>
       ))}
-      <p>
-        <small>{result.disclaimer}</small>
-      </p>
+      <small className="disclaimer">{result.disclaimer}</small>
     </div>
   )
 }
@@ -138,20 +135,17 @@ function AdvisorResult({ result }: { result: AdvisorResponse }) {
 // A ranked plan card; the premium is the engine's, shown only through formatInr.
 function PlanCard({ plan, rank }: { plan: Recommendation; rank: number }) {
   return (
-    <article style={{ border: '1px solid #ddd', padding: 8, marginBottom: 8 }}>
-      <h3 style={{ margin: 0 }}>
+    <article className="ai-plan-card">
+      <h3>
         {rank}. {plan.planName} <small>({plan.insurer})</small>
       </h3>
-      <p style={{ margin: '4px 0' }}>
-        {formatInr(plan.annualPremium)} a year
-        {!plan.withinBudget && (
-          <strong style={{ color: '#b00020' }}>
-            {' '}
-            Above budget by {formatInr(plan.aboveBudgetBy)}
-          </strong>
-        )}
-      </p>
-      <p style={{ margin: '4px 0' }}>{plan.reason}</p>
+      <div className="premium">
+        {formatInr(plan.annualPremium)} <small>a year</small>
+      </div>
+      {!plan.withinBudget && (
+        <div className="over-budget">Above budget by {formatInr(plan.aboveBudgetBy)}</div>
+      )}
+      <p className="policy-note">{plan.reason}</p>
     </article>
   )
 }
