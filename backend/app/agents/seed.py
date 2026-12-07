@@ -1,8 +1,12 @@
-"""Seed data loader for the agents module (called by scripts/seed.py)."""
+"""Seed data for the agents module: the 'all' pause switch, not paused."""
 
 from sqlalchemy.orm import Session
 
+from app.agents.models import AgentSwitch
 
-# Nothing to seed yet; the module owner fills this in.
+
+# Insert the 'all' switch (running) when it is missing.
 def seed(session: Session) -> None:
-    """Load this module's seed rows."""
+    """Make sure agents are running by default."""
+    if session.get(AgentSwitch, "all") is None:
+        session.add(AgentSwitch(agent="all", paused=False))

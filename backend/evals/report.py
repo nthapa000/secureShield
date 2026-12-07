@@ -51,12 +51,19 @@ def failures(results: list[dict], limit: int = 10) -> list[dict]:
 
 
 # Each gate: metric, score, threshold and whether the score meets it.
+# A metric no case produced is skipped (for example renewal cases when the big CSVs are absent).
 def check_gates(overall: dict[str, float], thresholds: dict[str, float]) -> list[dict]:
     """Compare overall means with the thresholds file."""
-    return [
-        {"metric": m, "score": overall.get(m, 0.0), "gate": gate, "ok": overall.get(m, 0.0) >= gate}
-        for m, gate in thresholds.items()
-    ]
+    gates = []
+    for metric, gate in thresholds.items():
+        if metric not in overall:
+            gates.append(
+                {"metric": metric, "score": None, "gate": gate, "ok": True, "skipped": True}
+            )
+        else:
+            score = overall[metric]
+            gates.append({"metric": metric, "score": score, "gate": gate, "ok": score >= gate})
+    return gates
 
 
 # Change of each metric against a previous run (regression check in a PR).
@@ -71,8 +78,9 @@ def render_markdown(feature: str, summary: dict) -> str:
     lines = [f"# Eval {feature}: {summary['cases']} cases (split {summary['split']})", ""]
     lines += ["| metric | score | gate | result |", "|---|---|---|---|"]
     for gate in summary["gates"]:
-        verdict = "PASS" if gate["ok"] else "FAIL"
-        lines.append(f"| {gate['metric']} | {gate['score']:.3f} | {gate['gate']} | {verdict} |")
+        verdict = "SKIP" if gate.get("skipped") else "PASS" if gate["ok"] else "FAIL"
+        score = "-" if gate["score"] is None else f"{gate['score']:.3f}"
+        lines.append(f"| {gate['metric']} | {score} | {gate['gate']} | {verdict} |")
     metrics = sorted(summary["overall"])
     lines += ["", "## By category", "", "| category | " + " | ".join(metrics) + " |"]
     lines.append("|---|" + "---|" * len(metrics))
