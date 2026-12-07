@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 
 from app.ai_gateway import guards, prompts, rules, service
 from app.ai_gateway.models import AiInteraction, AiSwitch
-from app.ai_gateway.providers import anthropic_provider, down, fake
+from app.ai_gateway.providers import anthropic_provider, down, fake, openai_compatible_provider
 from app.config import get_settings
 from app.shared.errors import AppError
 from app.shared.masking import mask_pii
@@ -137,6 +137,20 @@ def call_provider(
                 client,
                 validation_error=variables.get("validation_error"),
             )
+        if settings.llm_provider in openai_compatible_provider.BASE_URLS:
+            client = openai_compatible_provider.make_client(
+                openai_compatible_provider.BASE_URLS[settings.llm_provider],
+                settings.llm_api_key,
+                settings.llm_timeout_seconds,
+            )
+            return openai_compatible_provider.call(
+                prompt,
+                output_model,
+                model,
+                settings.llm_max_tokens,
+                client,
+                validation_error=variables.get("validation_error"),
+            )
     except TimeoutError:
         raise AiUnavailable("timeout") from None
     except anthropic_provider.ProviderError:
@@ -171,7 +185,9 @@ def complete(
     settings = get_settings()
     model = settings.llm_model_small if tier == "small" else settings.llm_model
     trace.models.append(
-        model if settings.llm_provider == "anthropic" else f"{tier}:{settings.llm_provider}"
+        model
+        if settings.llm_provider not in ("fake", "down")
+        else f"{tier}:{settings.llm_provider}"
     )
     for attempt in range(2):
         prompt = prompts.load_prompt(prompt_name, variables)
