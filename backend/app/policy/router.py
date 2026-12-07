@@ -1,111 +1,84 @@
-"""Policy and payment routes (Phase 0 stubs in MAIN_PLAN 9.2 shapes; owner: Track B)."""
+"""Payment and policy routes (MAIN_PLAN 9.1, 9.2). Thin: auth and validation, then services."""
 
-from typing import Any
+from uuid import UUID
 
-from fastapi import APIRouter, Body, Depends, Header
+from fastapi import APIRouter, Body, Depends, Header, Query
+from sqlalchemy.orm import Session
 
-from app.policy.public import get_policy_context
+from app.policy import service, views
+from app.policy.schemas import CancelOut, CancelRequest, PaymentRequest, PolicyOut, RenewalQuoteOut
 from app.shared.auth import CurrentUser, require_roles
 from app.shared.db import get_session
 from app.shared.errors import AppError
 
 router = APIRouter()
-
-STUB_POLICY = {
-    "policyNo": "POL-HF-26-004581",
-    "planId": "BG-FS",
-    "planName": "Family Shield",
-    "insurer": "Bluecrest General",
-    "coverAmount": 1000000,
-    "startDate": "2026-11-26",
-    "endDate": "2027-11-25",
-    "coverSince": "2026-11-26",
-    "premiumPaid": 23296,
-    "members": [{"relation": "self", "fullName": "Neha Kulkarni"}],
-    "status": "STARTS_ON",
-    "statusLabel": "Starts on 26 Nov 2026",
-    "freeLookEnd": "2026-12-25",
-    "canCancel": True,
-    "wordingVersion": "2026.1",
-    "renewal": {
-        "daysToRenewal": 365,
-        "reminderDate": "2027-10-26",
-        "renewNowAvailable": False,
-        "graceEnd": "2027-12-25",
-    },
-}
+MAX_PAGE_SIZE = 50
 
 
-# Stub for POST /api/payments (task B3 adds idempotency and the transaction).
+# The Idempotency-Key header must be a UUID (the browser makes one per Pay session).
+def checked_key(idempotency_key: str | None) -> str:
+    """Return the key or raise 400 IDEMPOTENCY_KEY_REQUIRED."""
+    try:
+        return str(UUID(idempotency_key or ""))
+    except ValueError:
+        raise AppError(
+            "IDEMPOTENCY_KEY_REQUIRED", "A valid Idempotency-Key header is required.", 400
+        ) from None
+
+
+# POST /api/payments: pay once, issue once.
 @router.post("/payments")
 def pay(
-    body: dict[str, Any] = Body(...),
+    body: PaymentRequest,
     idempotency_key: str | None = Header(default=None),
-    _user: CurrentUser = Depends(require_roles("CUSTOMER")),
+    user: CurrentUser = Depends(require_roles("CUSTOMER")),
+    session: Session = Depends(get_session),
 ) -> dict:
-    """Return a successful payment with the brief's policy number."""
-    if not idempotency_key:
-        raise AppError("IDEMPOTENCY_KEY_REQUIRED", "Missing Idempotency-Key header.", 400)
-    return {
-        "paymentId": "00000000-0000-4000-8000-0000000000c1",
-        "status": "SUCCEEDED",
-        "amount": 23296,
-        "method": body.get("method", "UPI"),
-        "gatewayRef": "SBX-UPI-000123",
-        "policy": {
-            "policyNo": "POL-HF-26-004581",
-            "startDate": "2026-11-26",
-            "endDate": "2027-11-25",
-            "freeLookEnd": "2026-12-25",
-        },
-    }
+    """Charge the sandbox and issue the policy on success."""
+    return service.pay(session, user, checked_key(idempotency_key), body)
 
 
-# Stub for GET /api/policies.
+# GET /api/policies: the caller's policies.
 @router.get("/policies")
-def list_policies(_user: CurrentUser = Depends(require_roles("CUSTOMER"))) -> dict:
-    """Return the caller's policies."""
-    return {"items": [STUB_POLICY], "page": 1, "size": 20, "total": 1}
+def list_policies(
+    page: int = Query(default=1, ge=1),
+    size: int = Query(default=20, ge=1, le=MAX_PAGE_SIZE),
+    user: CurrentUser = Depends(require_roles("CUSTOMER")),
+    session: Session = Depends(get_session),
+) -> dict:
+    """Return a page of the caller's policies."""
+    return views.list_own(session, user, page, size)
 
 
-# Stub for GET /api/policies/{policyNo}; another customer's policy is 404.
-@router.get("/policies/{policy_no}")
+# GET /api/policies/{policyNo}: owner only (404 otherwise).
+@router.get("/policies/{policy_no}", response_model=PolicyOut)
 def policy_detail(
     policy_no: str,
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session=Depends(get_session),
-) -> dict:
-    """Return one policy if it belongs to the caller."""
-    if policy_no == STUB_POLICY["policyNo"]:
-        return STUB_POLICY
-    ctx = get_policy_context(session, policy_no)
-    if ctx is None or ctx.customer_id != user.id:
-        raise AppError("NOT_FOUND", "That policy was not found.", 404)
-    return {**STUB_POLICY, "policyNo": ctx.policy_no, "planId": ctx.plan_id}
+    session: Session = Depends(get_session),
+) -> PolicyOut:
+    """Return one of the caller's policies."""
+    return views.to_out(session, service.own_policy(session, user, policy_no))
 
 
-# Stub for POST /api/policies/{policyNo}/cancel (brief refund example).
-@router.post("/policies/{policy_no}/cancel")
+# POST /api/policies/{policyNo}/cancel: free-look cancellation.
+@router.post("/policies/{policy_no}/cancel", response_model=CancelOut)
 def cancel_policy(
     policy_no: str,
-    body: dict[str, Any] = Body(default={}),
-    _user: CurrentUser = Depends(require_roles("CUSTOMER")),
-) -> dict:
-    """Return the free-look cancellation result."""
-    return {
-        "policyNo": policy_no,
-        "status": "CANCELLED",
-        "cancelledOn": "2026-12-05",
-        "daysInForce": 10,
-        "premiumPaid": 23296,
-        "riskPremium": 638,
-        "refund": 22658,
-        "refundReason": "Free-look cancellation, no claim: premium minus 10 days of cover.",
-    }
+    body: CancelRequest = Body(default_factory=CancelRequest),
+    user: CurrentUser = Depends(require_roles("CUSTOMER")),
+    session: Session = Depends(get_session),
+) -> CancelOut:
+    """Cancel within free-look and return the refund."""
+    return service.cancel(session, user, policy_no, body.reason)
 
 
-# Stub for POST /api/policies/{policyNo}/renewal-quote.
-@router.post("/policies/{policy_no}/renewal-quote")
-def renewal_quote(policy_no: str, _user: CurrentUser = Depends(require_roles("CUSTOMER"))) -> dict:
+# POST /api/policies/{policyNo}/renewal-quote.
+@router.post("/policies/{policy_no}/renewal-quote", response_model=RenewalQuoteOut)
+def renewal_quote(
+    policy_no: str,
+    user: CurrentUser = Depends(require_roles("CUSTOMER")),
+    session: Session = Depends(get_session),
+) -> RenewalQuoteOut:
     """Return a renewal quote reference."""
-    return {"policyNo": policy_no, "quoteRef": "BG-FS-10L-2026-0001", "totalPayable": 23296}
+    return service.renewal_quote(session, user, policy_no)

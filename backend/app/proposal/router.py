@@ -1,66 +1,58 @@
-"""Proposal routes (Phase 0 stubs in MAIN_PLAN 9.2 shapes; owner: Track B)."""
+"""Proposal routes (MAIN_PLAN 9.1, 9.2). Thin: auth and validation, then the service."""
 
-from typing import Any
+from uuid import UUID
 
-from fastapi import APIRouter, Body, Depends
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
 
+from app.proposal import service
+from app.proposal.schemas import ProposalOut, ProposalRequest, UnderwriterDecisionIn
 from app.shared.auth import CurrentUser, require_roles
+from app.shared.db import get_session
 
 router = APIRouter()
 
-STUB_PROPOSAL = {
-    "proposalId": "00000000-0000-4000-8000-0000000000a1",
-    "status": "ACCEPTED",
-    "reasons": [
-        {
-            "rule": "OTHER_CONDITION",
-            "member": "Aditya Kulkarni",
-            "message": (
-                "Hypertension accepted with the plan's standard waiting period, no extra premium."
-            ),
-        }
-    ],
-    "checks": [
-        {
-            "rule": "ADULT_ENTRY_AGE",
-            "passed": True,
-            "message": "Eldest adult 35 is within 18 to 65.",
-        }
-    ],
-    "canPay": True,
-    "totalPayable": 23296,
-}
 
-
-# Stub for POST /api/proposals.
-@router.post("/proposals", status_code=201)
+# POST /api/proposals: create a proposal and run underwriting.
+@router.post("/proposals", status_code=201, response_model=ProposalOut)
 def submit_proposal(
-    body: dict[str, Any] = Body(...), _user: CurrentUser = Depends(require_roles("CUSTOMER"))
-) -> dict:
-    """Return an accepted proposal."""
-    return STUB_PROPOSAL
+    body: ProposalRequest,
+    user: CurrentUser = Depends(require_roles("CUSTOMER")),
+    session: Session = Depends(get_session),
+) -> ProposalOut:
+    """Return the stored proposal with its underwriting result."""
+    return service.submit(session, user, body)
 
 
-# Stub for GET /api/proposals/{id}.
-@router.get("/proposals/{proposal_id}")
-def get_proposal(proposal_id: str, _user: CurrentUser = Depends(require_roles("CUSTOMER"))) -> dict:
-    """Return the accepted proposal."""
-    return {**STUB_PROPOSAL, "proposalId": proposal_id}
+# GET /api/proposals/{id}: owner only.
+@router.get("/proposals/{proposal_id}", response_model=ProposalOut)
+def get_proposal(
+    proposal_id: UUID,
+    user: CurrentUser = Depends(require_roles("CUSTOMER")),
+    session: Session = Depends(get_session),
+) -> ProposalOut:
+    """Return the caller's proposal."""
+    return service.get_own(session, user, proposal_id)
 
 
-# COULD stub for GET /api/staff/proposals.
+# COULD: GET /api/staff/proposals (underwriters).
 @router.get("/staff/proposals")
-def referred_proposals(_user: CurrentUser = Depends(require_roles("UNDERWRITER"))) -> dict:
-    """Return the referred proposals (empty for now)."""
-    return {"items": [], "page": 1, "size": 20, "total": 0}
+def referred_proposals(
+    _user: CurrentUser = Depends(require_roles("UNDERWRITER")),
+    session: Session = Depends(get_session),
+) -> dict:
+    """Return the referred proposals."""
+    items = [p.model_dump(by_alias=True, mode="json") for p in service.list_referred(session)]
+    return {"items": items, "page": 1, "size": len(items), "total": len(items)}
 
 
-# COULD stub for POST /api/proposals/{id}/underwriter-decision.
+# COULD: POST /api/proposals/{id}/underwriter-decision.
 @router.post("/proposals/{proposal_id}/underwriter-decision")
 def underwriter_decision(
-    proposal_id: str,
-    body: dict[str, Any] = Body(...),
-    _user: CurrentUser = Depends(require_roles("UNDERWRITER")),
+    proposal_id: UUID,
+    body: UnderwriterDecisionIn,
+    user: CurrentUser = Depends(require_roles("UNDERWRITER")),
+    session: Session = Depends(get_session),
 ) -> dict:
-    """Pretend the decision was saved."""
-    return {"proposalId": proposal_id, "status": body.get("decision", "ACCEPTED")}
+    """Accept or decline a referred proposal."""
+    return service.decide(session, user, proposal_id, body.decision, body.note)
