@@ -32,6 +32,11 @@ class Settings(BaseSettings):
     llm_model_small: str = "claude-haiku-5-5"
     llm_max_tokens: int = 400
     llm_timeout_seconds: float = 8.0
+    # Model prices in USD per million tokens (set from the provider's price list).
+    llm_price_in_small_per_mtok: float = 1.0
+    llm_price_out_small_per_mtok: float = 5.0
+    llm_price_in_mid_per_mtok: float = 5.0
+    llm_price_out_mid_per_mtok: float = 25.0
     llm_daily_budget_usd: float = 2.0
     ai_rate_limit_per_min: int = 10
     ai_daily_tokens_per_user: int = 20000

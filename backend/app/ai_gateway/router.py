@@ -1,9 +1,12 @@
 """AI admin routes: kill switches and today's stats."""
 
+from datetime import UTC, datetime
+
 from fastapi import APIRouter, Depends
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.ai_gateway import service
 from app.ai_gateway.models import AiSwitch
 from app.ai_gateway.schemas import SwitchUpdate
 from app.platform.public import write_audit
@@ -51,15 +54,11 @@ def set_switch(
     return {"module": module, "enabled": body.enabled}
 
 
-# Today's AI numbers (Phase 0 stub; real SQL in task A9).
+# Today's AI numbers: counts by module and outcome, guard hits, tokens, cost, latency.
 @router.get("/admin/ai-stats")
-def ai_stats(_admin: CurrentUser = Depends(require_roles("ADMIN"))) -> dict:
-    """Return empty stats in the final shape."""
-    return {
-        "date": clock.today().isoformat(),
-        "byModule": [],
-        "guardHits": {},
-        "tokens": 0,
-        "costUsd": "0",
-        "p95LatencyMs": 0,
-    }
+def ai_stats(
+    _admin: CurrentUser = Depends(require_roles("ADMIN")),
+    session: Session = Depends(get_session),
+) -> dict:
+    """Return today's (UTC) AI stats from ai_interactions."""
+    return service.ai_stats(session, datetime.now(UTC).date())
