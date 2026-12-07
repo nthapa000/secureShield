@@ -15,6 +15,7 @@ from app.main import app
 from app.shared.auth import create_access_token
 from app.shared.db import Base, get_session
 from scripts.reset_db import load_models
+from scripts.seed import seed_all
 
 TEST_DB_NAME = "secureshield_test"
 # Demo accounts (AGENTS.md section 6) and their roles; real lookup arrives with task A2.
@@ -50,6 +51,8 @@ def test_engine():
     load_models()
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
+    with Session(engine) as seed_session:
+        seed_all(seed_session)  # rating tables and demo accounts, committed once
     yield engine
     engine.dispose()
 

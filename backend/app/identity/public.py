@@ -1,4 +1,4 @@
-"""What other modules may use from identity (Phase 0 stub returns Neha, MAIN_PLAN 18.3)."""
+"""What other modules may use from identity: a masked snapshot of a customer."""
 
 from dataclasses import dataclass
 from datetime import date
@@ -6,7 +6,11 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
-NEHA_ID = UUID("00000000-0000-4000-8000-000000000001")
+from app.identity import rules
+from app.identity.models import CustomerProfile, User
+from app.shared import clock
+from app.shared.errors import AppError
+from app.shared.masking import mask_email
 
 
 @dataclass
@@ -23,16 +27,20 @@ class CustomerSnapshot:
     email_masked: str
 
 
-# Stub: always Neha, 35, Pune, KYC verified, until task A2.
+# Read a customer's facts; unknown ids are a 404.
 def get_customer(session: Session, user_id: UUID) -> CustomerSnapshot:
-    """Return a snapshot of the customer."""
+    """Return the snapshot of a customer."""
+    profile = session.get(CustomerProfile, user_id)
+    user = session.get(User, user_id)
+    if profile is None or user is None:
+        raise AppError("NOT_FOUND", "Customer not found.", 404)
     return CustomerSnapshot(
         user_id=user_id,
-        full_name="Neha Kulkarni",
-        dob=date(1991, 3, 14),
-        age=35,
-        city="Pune",
-        pin_code="411013",
-        kyc_status="VERIFIED",
-        email_masked="n***@example.com",
+        full_name=profile.full_name,
+        dob=profile.dob,
+        age=rules.age_on(profile.dob, clock.today()),
+        city=profile.city,
+        pin_code=profile.pin_code,
+        kyc_status=profile.kyc_status,
+        email_masked=mask_email(user.email),
     )
