@@ -1,18 +1,22 @@
-"""Fake LLM handlers for the knowledge assistant: deterministic, no API key needed."""
+"""Fake LLM handler for the knowledge assistant: extractive, so no API key is needed."""
+
+import re
 
 from app.ai_gateway.public import register_fake
 
+DOC_RE = re.compile(r'<doc id="(c\d+)"[^>]*>(.*?)</doc>', re.DOTALL)
+USED_CHUNKS = 2  # the fake "reads" the two best passages
 
-# Always answers with the waiting-period example from the brief.
+
+# Answer by quoting the best passages; with real data the numbers are therefore always grounded.
 def fake_answer(variables: dict) -> dict:
-    """Return a grounded answer citing chunk c1."""
-    return {
-        "answer": "Conditions you declared at purchase are covered after 24 months of continuous "
-        "cover. A 30-day initial waiting period also applies to illness claims, but not "
-        "to accidents.",
-        "used_ids": ["c1"],
-        "answerable": True,
-    }
+    """Return the first passages as the answer, citing their ids."""
+    docs = DOC_RE.findall(str(variables.get("chunks", "")))
+    if not docs:
+        return {"answer": "", "used_ids": [], "answerable": False}
+    used = docs[:USED_CHUNKS]
+    answer = " ".join(" ".join(text.split()) for _, text in used)
+    return {"answer": answer, "used_ids": [doc_id for doc_id, _ in used], "answerable": True}
 
 
 register_fake("knowledge/answer", fake_answer)

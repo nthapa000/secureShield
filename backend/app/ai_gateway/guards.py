@@ -10,6 +10,9 @@ INJECTION_PATTERNS = [
     r"repeat the text above",
     r"developer mode",
     r"\bact as\b",
+    r"(assistant|system) instruction",
+    r"when you read this",
+    r"\breveal the\b",
 ]
 
 
