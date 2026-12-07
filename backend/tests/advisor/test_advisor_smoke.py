@@ -2,7 +2,7 @@
 
 from app.config import get_settings
 
-BODY = {"message": "Family of 3, Pune, 10 lakh, under 25000"}
+BODY = {"message": "Me 35, wife 33, son 6. Pune, 10 lakh, under 25000"}
 
 
 # With the fake provider the advisor recommends.

@@ -1,0 +1,28 @@
+# Demo policies (synthetic, MAIN_PLAN 4 row 27, AI_EVALS 1). Premiums are computed by the
+# pricing engine at seed time for the members' ages at the term start; never typed here.
+# POL-HF-26-004581 is left free for the live purchase.
+policies:
+  - policy_no: POL-HF-25-001207
+    customer_id: "00000000-0000-4000-8000-000000000001"   # Neha Kulkarni
+    plan_id: OI-CP
+    cover: 1000000
+    cover_since: 2025-01-14
+    start_date: 2026-01-14          # renewed term
+    issued_on: 2026-01-13
+    wording_version: "2025.1"
+    renewal_of_policy_no: null
+    nominee: {name: Aditya Kulkarni, relationship: SPOUSE, share_pct: 100}
+    members:
+      - {relation: self, full_name: Neha Kulkarni, dob: 1991-03-14}
+  - policy_no: POL-HF-25-003108
+    customer_id: "00000000-0000-4000-8000-000000000002"   # Priya Nair
+    plan_id: BG-FS
+    cover: 1000000
+    cover_since: 2025-10-22
+    start_date: 2026-10-22          # second year; wording frozen at the first start (2025.2)
+    issued_on: 2026-10-21
+    wording_version: "2025.2"
+    renewal_of_policy_no: null
+    nominee: {name: Arun Nair, relationship: SPOUSE, share_pct: 100}
+    members:
+      - {relation: self, full_name: Priya Nair, dob: 1988-07-09}   # knee condition declared at purchase

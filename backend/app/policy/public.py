@@ -1,13 +1,18 @@
-"""What other modules may use from policy (Phase 0 stub, owner: Track B).
+"""What other modules may use from policy (signatures frozen in Phase 0; owner: Track B).
 
-Stub contexts follow MAIN_PLAN 18.3: Neha's Care Plus and Priya's Family Shield.
+Used by claims (Track C) and AI-B "my plan", and by agents (Track A).
 """
 
 from dataclasses import dataclass, field
 from datetime import date
 from uuid import UUID
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
+
+from app.policy import rules
+from app.policy.models import Policy, PolicyMember
+from app.shared import clock
 
 
 @dataclass
@@ -35,48 +40,40 @@ class PolicyContext:
     members: list[PolicyMemberView] = field(default_factory=list)
 
 
-NEHA_ID = UUID("00000000-0000-4000-8000-000000000001")
-PRIYA_ID = UUID("00000000-0000-4000-8000-000000000002")
-STUB_CONTEXTS = [
-    PolicyContext(
-        UUID("00000000-0000-4000-8000-0000000000b1"),
-        "POL-HF-25-001207",
-        NEHA_ID,
-        "OR-CP",
-        1000000,
-        date(2026, 1, 14),
-        date(2027, 1, 13),
-        date(2025, 1, 14),
-        "2025.1",
-        "ACTIVE",
-        [PolicyMemberView("self", "Neha Kulkarni")],
-    ),
-    PolicyContext(
-        UUID("00000000-0000-4000-8000-0000000000b2"),
-        "POL-HF-25-001300",
-        PRIYA_ID,
-        "BG-FS",
-        1000000,
-        date(2026, 10, 22),
-        date(2027, 10, 21),
-        date(2025, 10, 22),
-        "2025.2",
-        "ACTIVE",
-        [PolicyMemberView("self", "Priya Nair")],
-    ),
-]
+# Policy row to the shared context, with today's display status.
+def to_context(session: Session, policy: Policy) -> PolicyContext:
+    """Build the PolicyContext for a policy row."""
+    members = session.scalars(select(PolicyMember).where(PolicyMember.policy_id == policy.id))
+    status = rules.policy_status(policy.state, policy.start_date, policy.end_date, clock.today())
+    return PolicyContext(
+        policy_id=policy.id,
+        policy_no=policy.policy_no,
+        customer_id=policy.customer_id,
+        plan_id=policy.plan_id,
+        cover=policy.sum_insured,
+        start_date=policy.start_date,
+        end_date=policy.end_date,
+        cover_since=policy.cover_since,
+        wording_version=policy.wording_version,
+        status=status,
+        members=[PolicyMemberView(m.relation, m.full_name) for m in members],
+    )
 
 
-# Stub: find one of the two demo policies.
+# One policy by number (no owner check here: callers check customer_id).
 def get_policy_context(session: Session, policy_no: str) -> PolicyContext | None:
-    """Return the policy facts or None (no owner check; callers check)."""
-    return next((ctx for ctx in STUB_CONTEXTS if ctx.policy_no == policy_no), None)
+    """Return the policy facts or None."""
+    policy = session.scalar(select(Policy).where(Policy.policy_no == policy_no))
+    return to_context(session, policy) if policy else None
 
 
-# Stub: the customer's demo policies.
+# Every policy of a customer, newest first.
 def list_customer_policy_contexts(session: Session, customer_id: UUID) -> list[PolicyContext]:
     """Return every policy of the customer."""
-    return [ctx for ctx in STUB_CONTEXTS if ctx.customer_id == customer_id]
+    rows = session.scalars(
+        select(Policy).where(Policy.customer_id == customer_id).order_by(Policy.start_date.desc())
+    )
+    return [to_context(session, row) for row in rows]
 
 
 # Pure: covered when the date is inside the term and the policy is not cancelled.
