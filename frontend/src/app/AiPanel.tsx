@@ -12,25 +12,27 @@ export function AiPanel() {
   const [open, setOpen] = useState(false)
   const [tab, setTab] = useState<Tab>('advisor')
 
-  if (!open) return <button onClick={() => setOpen(true)}>Ask AI</button>
+  if (!open)
+    return (
+      <button className="ai-toggle" onClick={() => setOpen(true)}>
+        Ask AI
+      </button>
+    )
   return (
-    <aside
-      aria-label="AI assistant"
-      style={{
-        position: 'fixed',
-        right: 0,
-        top: 0,
-        width: 380,
-        height: '100%',
-        background: '#fff',
-        borderLeft: '1px solid #ccc',
-        padding: 16,
-      }}
-    >
-      <button onClick={() => setOpen(false)}>Close</button>
-      <nav>
-        <button onClick={() => setTab('advisor')}>Plan advisor</button>
-        <button onClick={() => setTab('ask')}>Ask SecureShield</button>
+    <aside aria-label="AI assistant" className="ai-panel">
+      <div className="ai-panel-head">
+        <h2>AI assistant</h2>
+        <button className="ai-close" onClick={() => setOpen(false)}>
+          Close
+        </button>
+      </div>
+      <nav className="ai-tabs" role="tablist">
+        <button role="tab" aria-selected={tab === 'advisor'} onClick={() => setTab('advisor')}>
+          Plan advisor
+        </button>
+        <button role="tab" aria-selected={tab === 'ask'} onClick={() => setTab('ask')}>
+          Ask SecureShield
+        </button>
       </nav>
       {!user ? (
         <p>

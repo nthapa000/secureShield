@@ -8,20 +8,22 @@ export function Layout() {
   const isStaff = user?.role === 'CLAIMS_OFFICER' || user?.role === 'SENIOR_CLAIMS_MANAGER'
   return (
     <>
-      <header style={{ display: 'flex', gap: 16, padding: 12, borderBottom: '1px solid #ddd' }}>
-        <Link to="/">SecureShield</Link>
+      <header className="site-header">
+        <Link to="/" className="brand">
+          SecureShield
+        </Link>
         <Link to="/plans">Plans</Link>
         {user?.role === 'CUSTOMER' && <Link to="/policies">My policies</Link>}
         {user?.role === 'CUSTOMER' && <Link to="/claims">My claims</Link>}
         {user && <Link to="/inbox">Inbox</Link>}
         {isStaff && <Link to="/staff/claims">Claims queue</Link>}
         {user?.role === 'ADMIN' && <Link to="/admin/ai">AI admin</Link>}
-        <span style={{ marginLeft: 'auto' }}>
+        <span className="nav-right">
           {user ? <button onClick={signOut}>Sign out</button> : <Link to="/login">Sign in</Link>}
         </span>
         <AiPanel />
       </header>
-      <main style={{ padding: 16 }}>
+      <main>
         <Outlet />
       </main>
     </>
