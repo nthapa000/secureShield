@@ -29,6 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
+      # The app and tests read data/ next to the code, as docker-compose mounts it.
+      - run: ln -s ../data data
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
@@ -39,6 +41,8 @@ jobs:
           for feature in advisor knowledge agents; do
             uv run python -m evals.runner $feature
           done
+      # AI-A on a ~10% stratified sample of the dataset with the fake client (AI_EVALS 5).
+      - run: uv run python -m evals.advisor.dataset_eval --n 150
       - run: uv run pip-audit
 
   frontend:
