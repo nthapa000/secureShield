@@ -80,3 +80,9 @@ test-results/
 
 # Raw dataset archive; the needed subset is unpacked in data/dataset
 SecureShield_Dataset.zip
+
+# Large dataset tables used only by the full AI-C eval (extract from SecureShield_Dataset.zip)
+data/dataset/master/claims.csv
+data/dataset/master/policies.csv
+data/dataset/master/policy_terms.csv
+data/dataset/master/claim_documents.csv

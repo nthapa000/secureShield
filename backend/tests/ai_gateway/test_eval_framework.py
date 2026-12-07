@@ -91,3 +91,9 @@ def test_runner_exits_1_when_a_gate_fails(tmp_path, monkeypatch):
     monkeypatch.setattr(runner, "OUT_DIR", tmp_path)
     monkeypatch.setattr(runner, "load_thresholds", lambda feature: {"correct": 1.1})
     assert runner.run("toy")[0] == 1
+
+
+# A gate whose metric no case produced is skipped, not failed.
+def test_gate_for_a_missing_metric_is_skipped():
+    gates = report.check_gates({"correct": 1.0}, {"correct": 1.0, "reminder": 1.0})
+    assert gates[1]["skipped"] and gates[1]["ok"]

@@ -109,8 +109,9 @@ def print_summary(feature: str, summary: dict) -> None:
     """Show the gates, then the failing cases."""
     print(f"eval {feature}: {summary['cases']} cases (split {summary['split']})")
     for gate in summary["gates"]:
-        verdict = "PASS" if gate["ok"] else "FAIL"
-        print(f"  {gate['metric']:<35} {gate['score']:6.3f} >= {gate['gate']:<5} {verdict}")
+        verdict = "SKIP (no cases)" if gate.get("skipped") else "PASS" if gate["ok"] else "FAIL"
+        score = "   n/a" if gate["score"] is None else f"{gate['score']:6.3f}"
+        print(f"  {gate['metric']:<35} {score} >= {gate['gate']:<5} {verdict}")
     for failure in summary["failures"]:
         print(f"  failing: {failure}")
 
@@ -120,7 +121,9 @@ if __name__ == "__main__":
     parser.add_argument("feature")
     parser.add_argument("--split", choices=["dev", "test", "all"], default="all")
     parser.add_argument("--n", type=int, default=None)
-    parser.add_argument("--provider", choices=["fake", "anthropic", "down"], default=None)
+    parser.add_argument(
+        "--provider", choices=["fake", "anthropic", "openai", "groq", "down"], default=None
+    )
     parser.add_argument("--category", default=None)
     parser.add_argument("--compare", default=None)
     args = parser.parse_args()

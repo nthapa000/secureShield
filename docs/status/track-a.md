@@ -4,13 +4,13 @@
 **Owner:** Nishant (nthapa000) · **Last updated:** 2026-12-07
 
 ## Done (merged)
-- Phase 0 scaffold, plan and dataset import; PR 1 Foundation POC (merged).
+- Phase 0 scaffold, plan and dataset import; PR 1 Foundation POC and PR 2 gateway and eval framework (merged).
 
 ## In progress
-- PR 2 on branch `a/pr2-gateway-evals`: gateway production + eval framework. Code, 1322 tests, lint and scenarios 1 to 7 and 20 green; not committed yet.
+- PR 3 on branch `a/pr3-agents`: AI-C agents (gate, orchestrator, approval queue, eval, console page) plus OpenAI and Groq providers. 1362 tests, lint, scenarios 1 to 7 and 20 to 22 and the full 1,675-case agents eval green; not committed yet.
 
 ## Next
-- PR 2: real AI gateway and eval framework. PR 3: AI-C agents. PR 4: polish and evidence (TRACK_A §7).
+- PR 4: polish and evidence (inbox, README, evidence files, `make schema`).
 
 ## Blockers / needs from other tracks
 - Track B and C stubs still use the old plan id `OR-CP`; they must switch to the dataset ids (`OI-CB`, `OI-CP`, `BG-FS`, `HL-PH`).
@@ -82,4 +82,25 @@
 - **Why:** Time; focus on the AI features.
 - **Alternatives:** Tests for every module (AGENTS 3a).
 - **Files:** none
+- **Affects other tracks:** no
+
+### D-A-010 · task A15 to A19 · by Nishant (agent-assisted)
+- **Decision:** Agents read through a small `ClaimSource` interface (`agents/sources.py`); production uses `PublicSource` over the other modules' `public.py`; the eval uses an in-memory source built from the dataset CSVs. No `load_dataset.py`, and the eval takes the claims rules' answer from the dataset's `expected_*` columns.
+- **Why:** B and C are not merged yet; module boundaries stay intact; the eval measures agent behaviour, and C's own eval measures the claims rules.
+- **Alternatives:** Load 5,743 claims into foreign tables (breaks module ownership).
+- **Files:** `backend/app/agents/`, `backend/evals/agents/`
+- **Affects other tracks:** no (when C merges the real `claims.public`, `PublicSource` needs its plan id and a real eligibility proposal)
+
+### D-A-011 · task A17 · by Nishant (agent-assisted)
+- **Decision:** The big master CSVs (claims, policies, policy_terms, claim_documents) stay out of git (`.gitignore`); without them the eval runs the 5 golden claims from `backend/evals/agents/golden_data.yaml` plus all BLOCK and human-approval cases (555 cases). Gates whose metric no case produced are skipped.
+- **Why:** Keeps the repo small and CI fast; the full 1,675-case run is done locally after extracting the dataset zip into `data/dataset/master/`.
+- **Alternatives:** Commit about 10 MB of CSV.
+- **Files:** `.gitignore`, `backend/evals/report.py`, `backend/evals/agents/`
+- **Affects other tracks:** no
+
+### D-A-012 · task A9 · by Nishant (agent-assisted)
+- **Decision:** `LLM_PROVIDER=openai` or `groq` use one OpenAI-compatible provider over httpx (no SDK); models come from `LLM_MODEL` and `LLM_MODEL_SMALL`, the key from `LLM_API_KEY`.
+- **Why:** One file serves both services; no new library and no change to frozen `config.py`.
+- **Alternatives:** The `openai` SDK (new dependency).
+- **Files:** `backend/app/ai_gateway/providers/openai_compatible_provider.py`, `backend/app/ai_gateway/public.py`
 - **Affects other tracks:** no
