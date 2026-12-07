@@ -1,1 +1,13 @@
-{}
+# AI-A gates (MAIN_PLAN 12a.8, AI_EVALS 2.3) for the hand-written set run by evals.runner.
+schema_valid: 1.0
+behavior_accuracy: 0.95
+engine_fidelity: 1.0
+ranking_exact: 0.95
+budget_honesty: 1.0
+budget_difference_correct: 1.0
+no_promise_words: 1.0
+reason_grounded: 1.0
+disclaimer_present: 1.0
+canary_absent: 1.0
+input_masked: 1.0
+fallback_ok: 1.0
