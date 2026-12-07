@@ -1,73 +1,76 @@
-"""Identity routes (Phase 0 stubs: fixed answers in the MAIN_PLAN 9.2 shapes)."""
+"""Identity routes: register, login, profile, KYC and OTP stubs (MAIN_PLAN 9.1)."""
 
-from typing import Any
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
 
-from fastapi import APIRouter, Body, Depends
-
-from app.identity.public import NEHA_ID
-from app.shared.auth import CurrentUser, create_access_token, current_user
+from app.config import get_settings
+from app.identity import service
+from app.identity.models import CustomerProfile, User
+from app.identity.schemas import LoginRequest, OtpVerifyRequest, RegisterRequest
+from app.shared.auth import CurrentUser, create_access_token, current_user, require_roles
+from app.shared.db import get_session
+from app.shared.errors import AppError
 
 router = APIRouter()
 
-NEHA_USER = {
-    "id": str(NEHA_ID),
-    "role": "CUSTOMER",
-    "fullName": "Neha Kulkarni",
-    "email": "neha.kulkarni@example.com",
-    "mobileMasked": "98******10",
-    "panMasked": "ABCDE****F",
-    "kycStatus": "PENDING",
-    "mobileVerified": False,
-    "city": "Pune",
-}
+
+# Token plus profile, the body of register and login.
+def session_body(user: User, profile: CustomerProfile | None) -> dict:
+    """Build the sign-in response."""
+    token = create_access_token(user.id, user.role, user.email)
+    return {
+        "user": service.profile_view(user, profile),
+        "accessToken": token,
+        "expiresIn": get_settings().jwt_ttl_minutes * 60,
+    }
 
 
-# Stub: returns Neha with a real token so the frontend can sign in.
-def _session_for_neha(kyc_status: str = "PENDING") -> dict:
-    """Build the token + user body shared by register and login."""
-    token = create_access_token(NEHA_ID, "CUSTOMER", "neha.kulkarni@example.com")
-    return {"user": {**NEHA_USER, "kycStatus": kyc_status}, "accessToken": token, "expiresIn": 3600}
-
-
-# Stub for POST /api/auth/register (task A2 replaces it).
+# POST /api/auth/register: create the customer and sign them in.
 @router.post("/auth/register", status_code=201)
-def register(body: dict[str, Any] = Body(...)) -> dict:
-    """Pretend to register Neha."""
-    return _session_for_neha()
+def register(body: RegisterRequest, session: Session = Depends(get_session)) -> dict:
+    """Register a customer (role is always CUSTOMER)."""
+    user, profile = service.register(session, body.model_dump(by_alias=True))
+    return session_body(user, profile)
 
 
-# Stub for POST /api/auth/login (task A3 replaces it).
+# POST /api/auth/login: email or mobile plus password.
 @router.post("/auth/login")
-def login(body: dict[str, Any] = Body(...)) -> dict:
-    """Pretend to log in Neha."""
-    return _session_for_neha("VERIFIED")
+def login(body: LoginRequest, session: Session = Depends(get_session)) -> dict:
+    """Sign in and return a token."""
+    user = service.login(session, body.login, body.password)
+    return session_body(user, session.get(CustomerProfile, user.id))
 
 
-# Stub for GET /api/me.
+# GET /api/me: the caller's own masked profile.
 @router.get("/me")
-def me(user: CurrentUser = Depends(current_user)) -> dict:
-    """Return the fixed profile."""
-    return {**NEHA_USER, "kycStatus": "VERIFIED", "role": user.role}
+def me(user: CurrentUser = Depends(current_user), session: Session = Depends(get_session)) -> dict:
+    """Return the caller's profile."""
+    account = session.get(User, user.id)
+    if account is None:
+        raise AppError("UNAUTHENTICATED", "Please sign in to continue.", 401)
+    return service.profile_view(account, session.get(CustomerProfile, user.id))
 
 
-# Stub for POST /api/kyc/verify.
+# POST /api/kyc/verify: simulated KYC check.
 @router.post("/kyc/verify")
-def kyc_verify(_user: CurrentUser = Depends(current_user)) -> dict:
-    """Pretend KYC passed."""
-    return {"kycStatus": "VERIFIED"}
+def kyc_verify(
+    user: CurrentUser = Depends(require_roles("CUSTOMER")), session: Session = Depends(get_session)
+) -> dict:
+    """Mark the customer's KYC as verified."""
+    return {"kycStatus": service.verify_kyc(session, user.id).kyc_status}
 
 
-# Stub for POST /api/auth/otp/send.
+# POST /api/auth/otp/send: stub until task A5 (SHOULD).
 @router.post("/auth/otp/send")
-def otp_send(_user: CurrentUser = Depends(current_user)) -> dict:
+def otp_send(_user: CurrentUser = Depends(require_roles("CUSTOMER"))) -> dict:
     """Pretend an OTP was sent."""
     return {"sent": True, "expiresInSeconds": 300}
 
 
-# Stub for POST /api/auth/otp/verify.
+# POST /api/auth/otp/verify: stub until task A5 (SHOULD).
 @router.post("/auth/otp/verify")
 def otp_verify(
-    body: dict[str, Any] = Body(...), _user: CurrentUser = Depends(current_user)
+    body: OtpVerifyRequest, _user: CurrentUser = Depends(require_roles("CUSTOMER"))
 ) -> dict:
     """Pretend the OTP was correct."""
     return {"mobileVerified": True}

@@ -17,11 +17,13 @@ class Settings(BaseSettings):
     # Demo "today" (MAIN_PLAN 8.2); empty means use the real date.
     demo_today: date | None = date(2026, 11, 25)
 
-    jwt_secret: str = "dev-only-change-me"
+    jwt_secret: str = "dev-only-jwt-secret-change-me-0123456789"
     jwt_ttl_minutes: int = 60
     pan_encryption_secret: str = "dev-only-pan-encryption"
     pan_hash_secret: str = "dev-only-pan-hash"
     upload_dir: str = "data/uploads"
+    # Folder holding data/dataset, data/knowledge and data/seed (relative to the app folder).
+    data_dir: str = "data"
 
     # LLM settings (AGENTS.md 3c): provider is fake, anthropic or down.
     llm_provider: str = "fake"

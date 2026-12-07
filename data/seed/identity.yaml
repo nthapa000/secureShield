@@ -1,0 +1,37 @@
+# Demo accounts (synthetic). Every password is the demo password below (AGENTS.md section 6).
+demo_password: "Demo@1234"
+accounts:
+  - id: "00000000-0000-4000-8000-000000000001"
+    role: CUSTOMER
+    email: neha.kulkarni@example.com
+    mobile: "9800012345"
+    full_name: Neha Kulkarni
+    dob: 1991-03-14
+    pan: AKZPK4821M
+    pin_code: "411013"
+    kyc_status: VERIFIED
+    mobile_verified: false      # left unverified so the OTP demo works
+    renewal_reminders: true
+  - id: "00000000-0000-4000-8000-000000000002"
+    role: CUSTOMER
+    email: priya.nair@example.com
+    mobile: "9800023456"
+    full_name: Priya Nair
+    dob: 1988-07-09
+    pan: BQNPN6203K
+    pin_code: "682020"
+    kyc_status: VERIFIED
+    mobile_verified: true
+    renewal_reminders: true
+  - id: "00000000-0000-4000-8000-000000000003"
+    role: CLAIMS_OFFICER
+    email: sunil.pawar@secureshield.example
+  - id: "00000000-0000-4000-8000-000000000004"
+    role: SENIOR_CLAIMS_MANAGER
+    email: rahul.verma@secureshield.example
+  - id: "00000000-0000-4000-8000-000000000005"
+    role: UNDERWRITER
+    email: meena.iyer@secureshield.example
+  - id: "00000000-0000-4000-8000-000000000006"
+    role: ADMIN
+    email: admin@secureshield.example
