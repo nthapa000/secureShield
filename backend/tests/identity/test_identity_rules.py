@@ -7,9 +7,10 @@ from pathlib import Path
 
 import pytest
 
+from app.config import get_settings
 from app.identity.rules import age_on, city_for_pin, password_is_strong, validate_registration
 
-CASES_FILE = Path("data/dataset/test_cases/registration_cases.csv")
+CASES_FILE = Path(get_settings().data_dir) / "dataset/test_cases/registration_cases.csv"
 TODAY = date(2026, 11, 25)
 CAMEL = {
     "full_name": "fullName",

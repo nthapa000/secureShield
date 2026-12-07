@@ -2,6 +2,7 @@
 
 from datetime import date
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -22,8 +23,8 @@ class Settings(BaseSettings):
     pan_encryption_secret: str = "dev-only-pan-encryption"
     pan_hash_secret: str = "dev-only-pan-hash"
     upload_dir: str = "data/uploads"
-    # Folder holding data/dataset, data/knowledge and data/seed (relative to the app folder).
-    data_dir: str = "data"
+    # Folder holding dataset, knowledge and seed: ./data in Docker, ../data when run from backend/.
+    data_dir: str = "data" if Path("data/dataset").is_dir() else "../data"
 
     # LLM settings (AGENTS.md 3c): provider is fake, anthropic or down.
     llm_provider: str = "fake"
@@ -32,6 +33,11 @@ class Settings(BaseSettings):
     llm_model_small: str = "claude-haiku-5-5"
     llm_max_tokens: int = 400
     llm_timeout_seconds: float = 8.0
+    # Model prices in USD per million tokens (set from the provider's price list).
+    llm_price_in_small_per_mtok: float = 1.0
+    llm_price_out_small_per_mtok: float = 5.0
+    llm_price_in_mid_per_mtok: float = 5.0
+    llm_price_out_mid_per_mtok: float = 25.0
     llm_daily_budget_usd: float = 2.0
     ai_rate_limit_per_min: int = 10
     ai_daily_tokens_per_user: int = 20000

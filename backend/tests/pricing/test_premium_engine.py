@@ -6,10 +6,11 @@ from pathlib import Path
 
 import pytest
 
+from app.config import get_settings
 from app.pricing.public import MemberAge, NotRated, price, price_all
 from app.pricing.rules import quote_ref
 
-EDGE_FILE = Path("data/dataset/test_cases/premium_edge_cases.csv")
+EDGE_FILE = Path(get_settings().data_dir) / "dataset/test_cases/premium_edge_cases.csv"
 CASES = list(csv.DictReader(EDGE_FILE.open(encoding="utf-8")))
 LAKH = 100000
 ADDON_CODES = {"CRITICAL_ILLNESS", "PERSONAL_ACCIDENT", "OPD"}

@@ -4,10 +4,10 @@
 **Owner:** Nishant (nthapa000) · **Last updated:** 2026-12-07
 
 ## Done (merged)
-- Phase 0 scaffold, plan and dataset import (on `main`).
+- Phase 0 scaffold, plan and dataset import; PR 1 Foundation POC (merged).
 
 ## In progress
-- PR 1 Foundation POC on branch `a/pr1-foundation`: identity, premium engine, plans, compare, quotes, minimal pages, scenarios 1 to 7. Code, 1295 tests, lint and scenarios are green; waiting for commit, rebase, push and review by Track C.
+- PR 2 on branch `a/pr2-gateway-evals`: gateway production + eval framework. Code, 1322 tests, lint and scenarios 1 to 7 and 20 green; not committed yet.
 
 ## Next
 - PR 2: real AI gateway and eval framework. PR 3: AI-C agents. PR 4: polish and evidence (TRACK_A §7).
@@ -54,4 +54,32 @@
 - **Why:** Gap-free-enough human refs without a counter table.
 - **Alternatives:** Random refs; max(id)+1 (racy).
 - **Files:** `backend/app/pricing/models.py`
+- **Affects other tracks:** no
+
+### D-A-006 · task A9 · by Nishant (agent-assisted)
+- **Decision:** Gateway limits (RATE-1, BUDGET-1) count `ai_interactions` rows by real UTC time; refused requests are not logged (the request rolls back). Admin stats use the UTC day.
+- **Why:** `DEMO_TODAY` is fixed, so it cannot bound real request counts.
+- **Alternatives:** In-memory counters (lost on restart, wrong with several workers).
+- **Files:** `backend/app/ai_gateway/{service,public,router}.py`
+- **Affects other tracks:** no (public.py signatures unchanged)
+
+### D-A-007 · task A9 · by Nishant (agent-assisted)
+- **Decision:** Added model price settings `llm_price_{in,out}_{small,mid}_per_mtok` to `config.py` (placeholder values; set real prices in `.env`). `.env.example` not updated yet (read blocked in this session).
+- **Why:** Cost per call must come from config, not code (AGENTS 3c).
+- **Alternatives:** Hard-coded prices.
+- **Files:** `backend/app/config.py`
+- **Affects other tracks:** yes, frozen file: needs `contract-change` label on the PR.
+
+### D-A-008 · task A14 · by Nishant (agent-assisted)
+- **Decision:** Eval framework lives in `backend/evals/{runner,metrics,splits,report}.py` with a `toy` feature; adapters may define `load_cases()` and return `case_id`, `category`, `expected`, `actual` next to metrics.
+- **Why:** Per-category reports, dev/test split, compare (docs/AI_EVALS.md section 5).
+- **Alternatives:** One big runner file.
+- **Files:** `backend/evals/`
+- **Affects other tracks:** yes (B and C write adapters); new files are not in CODEOWNERS yet.
+
+### D-A-009 · by Nishant
+- **Decision:** From now on write new tests only for AI-A, AI-B, AI-C and their infra (gateway, eval framework, agents).
+- **Why:** Time; focus on the AI features.
+- **Alternatives:** Tests for every module (AGENTS 3a).
+- **Files:** none
 - **Affects other tracks:** no

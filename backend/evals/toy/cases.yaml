@@ -1,0 +1,13 @@
+# Toy feature used to test the eval framework itself.
+- {id: t01, category: easy, value: 1}
+- {id: t02, category: easy, value: 2}
+- {id: t03, category: easy, value: 3}
+- {id: t04, category: easy, value: 4}
+- {id: t05, category: easy, value: 5}
+- {id: t06, category: hard, value: 6}
+- {id: t07, category: hard, value: 7}
+- {id: t08, category: hard, value: 8}
+- {id: t09, category: hard, value: 9}
+- {id: t10, category: hard, value: 10}
+- {id: t11, category: hard, value: 11}
+- {id: t12, category: hard, value: 12}
