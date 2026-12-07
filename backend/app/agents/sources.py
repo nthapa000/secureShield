@@ -92,9 +92,12 @@ class PublicSource:
         found = file.eligibility
         eligibility = None
         if found is not None:
-            proposal = "APPROVE_PARTIAL" if found.eligible else "REJECT"
+            fallback = "APPROVE_PARTIAL" if found.eligible else "REJECT"
+            proposal = found.proposal or fallback
             eligibility = Eligibility(proposal, found.payable, file.estimate, found.reasons)
-        return ClaimView(file.claim_no, file.policy_no, "", eligibility, "", file.customer_id)
+        return ClaimView(
+            file.claim_no, file.policy_no, file.plan_id, eligibility, "", file.customer_id
+        )
 
     def documents_of(self, claim_no: str) -> list[DocumentView]:
         file = claims.get_claim_file(self.session, claim_no)
@@ -129,4 +132,11 @@ class PublicSource:
     def apply_decision(
         self, claim_no: str, decision: str, amount: int, reason: str, decided_by: UUID, role: str
     ) -> None:
+        # Agents propose PAY; claims records APPROVE (full estimate) or PARTIAL.
+        if decision == "REFER_MEDICAL_REVIEW":
+            return  # stays in the staff queue for a medical review
+        if decision == "PAY":
+            file = claims.get_claim_file(self.session, claim_no)
+            full = file is not None and amount >= file.estimate
+            decision = "APPROVE" if full else "PARTIAL"
         claims.apply_decision(self.session, claim_no, decision, amount, reason, decided_by, role)

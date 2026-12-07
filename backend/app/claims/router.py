@@ -1,96 +1,86 @@
-"""Claims routes (Phase 0 stubs in MAIN_PLAN 9.2 shapes; owner: Track C)."""
+"""Claims routes (MAIN_PLAN 9.1, 9.2). Thin: auth and validation, then services."""
 
-from typing import Any
+from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
+from sqlalchemy.orm import Session
 
-from fastapi import APIRouter, Body, Depends, File, Form, UploadFile
-
+from app.claims import service
+from app.claims.schemas import DecisionRequest, RaiseClaimRequest
 from app.shared.auth import CurrentUser, require_roles
+from app.shared.db import get_session
 
 router = APIRouter()
 STAFF_ROLES = ("CLAIMS_OFFICER", "SENIOR_CLAIMS_MANAGER")
-
-STUB_CLAIM = {
-    "claimNo": "CL-26-0388",
-    "status": "INTIMATED",
-    "tracker": [
-        {"step": "INTIMATED", "status": "DONE", "date": "2026-11-24"},
-        {"step": "DOCUMENTS_COMPLETE", "status": "PENDING", "date": None},
-        {"step": "ELIGIBILITY_CHECK", "status": "PENDING", "date": None},
-        {"step": "DECISION", "status": "PENDING", "date": None},
-    ],
-    "documents": [
-        {"type": "ID_OR_HEALTH_CARD", "status": "DUE"},
-        {"type": "DOCTOR_ADVICE", "status": "DUE"},
-        {"type": "COST_ESTIMATE", "status": "DUE"},
-        {"type": "DISCHARGE_SUMMARY", "status": "DUE_AFTER_DISCHARGE"},
-    ],
-}
+MAX_PAGE_SIZE = 50
 
 
-# Stub for POST /api/claims.
+# POST /api/claims: a customer raises a claim on their own policy.
 @router.post("/claims", status_code=201)
 def raise_claim(
-    body: dict[str, Any] = Body(...), _user: CurrentUser = Depends(require_roles("CUSTOMER"))
+    body: RaiseClaimRequest,
+    user: CurrentUser = Depends(require_roles("CUSTOMER")),
+    session: Session = Depends(get_session),
 ) -> dict:
-    """Return the brief's first claim."""
-    return STUB_CLAIM
+    """Register the claim and return it with the documents due."""
+    return service.raise_claim(session, user, body)
 
 
-# Stub for GET /api/claims.
+# GET /api/claims: the caller's claims.
 @router.get("/claims")
-def my_claims(_user: CurrentUser = Depends(require_roles("CUSTOMER"))) -> dict:
-    """Return the caller's claims."""
-    return {"items": [STUB_CLAIM], "page": 1, "size": 20, "total": 1}
+def my_claims(
+    page: int = Query(default=1, ge=1),
+    size: int = Query(default=20, ge=1, le=MAX_PAGE_SIZE),
+    user: CurrentUser = Depends(require_roles("CUSTOMER")),
+    session: Session = Depends(get_session),
+) -> dict:
+    """Return a page of the caller's claims."""
+    return service.list_own(session, user, page, size)
 
 
-# Stub for GET /api/claims/{claimNo}.
+# GET /api/claims/{claimNo}: the owner or claims staff (404 otherwise).
 @router.get("/claims/{claim_no}")
 def claim_detail(
-    claim_no: str, _user: CurrentUser = Depends(require_roles("CUSTOMER", *STAFF_ROLES))
+    claim_no: str,
+    user: CurrentUser = Depends(require_roles("CUSTOMER", *STAFF_ROLES)),
+    session: Session = Depends(get_session),
 ) -> dict:
     """Return one claim with tracker and documents."""
-    return {**STUB_CLAIM, "claimNo": claim_no}
+    return service.get_claim(session, user, claim_no)
 
 
-# Stub for POST /api/claims/{claimNo}/documents (multipart).
+# POST /api/claims/{claimNo}/documents (multipart): only the file name is kept.
 @router.post("/claims/{claim_no}/documents")
 def upload_document(
     claim_no: str,
     type: str = Form(...),
     file: UploadFile = File(...),
-    _user: CurrentUser = Depends(require_roles("CUSTOMER")),
+    user: CurrentUser = Depends(require_roles("CUSTOMER")),
+    session: Session = Depends(get_session),
 ) -> dict:
-    """Pretend the document was stored."""
-    return {**STUB_CLAIM, "claimNo": claim_no}
+    """Mark the document received and return the claim."""
+    return service.upload_document(
+        session, user, claim_no, type, file.filename or "", file.size or 0
+    )
 
 
-# Stub for GET /api/staff/claims.
+# GET /api/staff/claims: the claims queue for staff.
 @router.get("/staff/claims")
-def staff_queue(_user: CurrentUser = Depends(require_roles(*STAFF_ROLES))) -> dict:
-    """Return the claims queue."""
-    item = {
-        "claimNo": "CL-26-0388",
-        "customerName": "Neha Kulkarni",
-        "planName": "Care Plus",
-        "estimate": 125000,
-        "eligibility": {
-            "eligible": True,
-            "payable": 112500,
-            "reasons": ["Consumables not payable"],
-        },
-        "requiredAuthority": "SENIOR_CLAIMS_MANAGER",
-        "status": "ELIGIBILITY_CHECK",
-        "waitingSince": "2026-11-24",
-    }
-    return {"items": [item], "page": 1, "size": 20, "total": 1}
+def staff_queue(
+    page: int = Query(default=1, ge=1),
+    size: int = Query(default=20, ge=1, le=MAX_PAGE_SIZE),
+    _user: CurrentUser = Depends(require_roles(*STAFF_ROLES)),
+    session: Session = Depends(get_session),
+) -> dict:
+    """Return the open claims."""
+    return service.staff_queue(session, page, size)
 
 
-# Stub for POST /api/claims/{claimNo}/decision.
+# POST /api/claims/{claimNo}/decision: a person decides, within their authority.
 @router.post("/claims/{claim_no}/decision")
 def decide(
     claim_no: str,
-    body: dict[str, Any] = Body(...),
-    _user: CurrentUser = Depends(require_roles(*STAFF_ROLES)),
+    body: DecisionRequest,
+    user: CurrentUser = Depends(require_roles(*STAFF_ROLES)),
+    session: Session = Depends(get_session),
 ) -> dict:
-    """Pretend the decision was saved."""
-    return {"claimNo": claim_no, "status": "DECIDED", "decision": body.get("decision")}
+    """Record the decision and return the claim."""
+    return service.decide(session, user, claim_no, body)
