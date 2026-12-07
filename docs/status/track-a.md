@@ -7,7 +7,8 @@
 - Phase 0 scaffold, plan and dataset import; PR 1 Foundation POC and PR 2 gateway and eval framework (merged).
 
 ## In progress
-- PR 3 on branch `a/pr3-agents`: AI-C agents (gate, orchestrator, approval queue, eval, console page) plus OpenAI and Groq providers. 1362 tests, lint, scenarios 1 to 7 and 20 to 22 and the full 1,675-case agents eval green; not committed yet.
+- PR 3 pushed on `a/pr3-agents` (AI-C agents, OpenAI and Groq providers), waiting for review.
+- PR 4 on `a/pr4-polish`: inbox page, README, evidence files (safety notes, tests proof, demo script, agent audit log). Still to do after Kushal and Gautam merge: `make schema`, full scenario run, re-generate the audit log from real claims data.
 
 ## Next
 - PR 4: polish and evidence (inbox, README, evidence files, `make schema`).
