@@ -27,7 +27,7 @@ def session_body(user: User, profile: CustomerProfile | None) -> dict:
 
 # POST /api/auth/register: create the customer and sign them in.
 @router.post("/auth/register", status_code=201)
-def register(body: RegisterRequest, session: Session = Depends(get_session)) -> dict:
+def register(body: RegisterRequest, session: Session = Depends(get_session, scope="function")) -> dict:
     """Register a customer (role is always CUSTOMER)."""
     user, profile = service.register(session, body.model_dump(by_alias=True))
     return session_body(user, profile)
@@ -35,7 +35,7 @@ def register(body: RegisterRequest, session: Session = Depends(get_session)) -> 
 
 # POST /api/auth/login: email or mobile plus password.
 @router.post("/auth/login")
-def login(body: LoginRequest, session: Session = Depends(get_session)) -> dict:
+def login(body: LoginRequest, session: Session = Depends(get_session, scope="function")) -> dict:
     """Sign in and return a token."""
     user = service.login(session, body.login, body.password)
     return session_body(user, session.get(CustomerProfile, user.id))
@@ -43,7 +43,7 @@ def login(body: LoginRequest, session: Session = Depends(get_session)) -> dict:
 
 # GET /api/me: the caller's own masked profile.
 @router.get("/me")
-def me(user: CurrentUser = Depends(current_user), session: Session = Depends(get_session)) -> dict:
+def me(user: CurrentUser = Depends(current_user), session: Session = Depends(get_session, scope="function")) -> dict:
     """Return the caller's profile."""
     account = session.get(User, user.id)
     if account is None:
@@ -54,7 +54,7 @@ def me(user: CurrentUser = Depends(current_user), session: Session = Depends(get
 # POST /api/kyc/verify: simulated KYC check.
 @router.post("/kyc/verify")
 def kyc_verify(
-    user: CurrentUser = Depends(require_roles("CUSTOMER")), session: Session = Depends(get_session)
+    user: CurrentUser = Depends(require_roles("CUSTOMER")), session: Session = Depends(get_session, scope="function")
 ) -> dict:
     """Mark the customer's KYC as verified."""
     return {"kycStatus": service.verify_kyc(session, user.id).kyc_status}

@@ -30,7 +30,7 @@ OUTCOMES = {
 def ask(
     body: dict[str, Any] = Body(...),
     user: CurrentUser = Depends(current_user),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return a grounded answer, NOT_FOUND, NO_ACCESS, CLARIFY or the fallback."""
     trace = start_trace(
@@ -60,7 +60,7 @@ def ask(
 @router.get("/knowledge/documents")
 def list_documents(
     _admin: CurrentUser = Depends(require_roles("ADMIN")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return every document with version, audience and state."""
     rows = session.scalars(select(KnowledgeDocument).order_by(KnowledgeDocument.title)).all()

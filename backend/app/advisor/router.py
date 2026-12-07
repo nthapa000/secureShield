@@ -18,7 +18,7 @@ router = APIRouter()
 def advisor(
     body: AdvisorRequest,
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return the advisor response; FALLBACK when the model is unavailable."""
     customer = get_customer(session, user.id)

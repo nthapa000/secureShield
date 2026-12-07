@@ -57,7 +57,7 @@ def run_out(session: Session, run: AgentRun) -> dict:
 def start_run(
     body: RunRequest,
     user: CurrentUser = Depends(require_roles("ADMIN", *APPROVERS)),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Run the agent for the goal and return the timeline."""
     goal = DEMO_GOALS.get(body.goal, body.goal)
@@ -76,7 +76,7 @@ def start_run(
 def get_run(
     run_id: UUID,
     _user: CurrentUser = Depends(require_roles("ADMIN", *APPROVERS)),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return one run and its steps."""
     run = session.get(AgentRun, run_id)
@@ -90,7 +90,7 @@ def get_run(
 def list_actions(
     status: str | None = None,
     _user: CurrentUser = Depends(require_roles("ADMIN", *APPROVERS)),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return recent agent actions, optionally filtered by status."""
     query = select(AgentAction).order_by(AgentAction.created_at.desc()).limit(100)
@@ -106,7 +106,7 @@ def decide_action(
     action_id: UUID,
     body: DecisionRequest,
     user: CurrentUser = Depends(require_roles(*APPROVERS)),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Decide a proposed action."""
     if body.decision not in ("approve", "reject"):
@@ -121,7 +121,7 @@ def set_agent_switch(
     agent: str,
     body: SwitchRequest,
     admin: CurrentUser = Depends(require_roles("ADMIN")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Write the pause switch."""
     service.set_paused(session, agent, body.paused, admin)

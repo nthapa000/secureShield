@@ -13,7 +13,7 @@ router = APIRouter()
 
 # Liveness plus a database round trip.
 @router.get("/health")
-def health(session: Session = Depends(get_session)) -> dict:
+def health(session: Session = Depends(get_session, scope="function")) -> dict:
     """Return ok when the database answers."""
     session.execute(text("select 1"))
     return {"status": "ok", "database": "ok"}
@@ -25,7 +25,7 @@ def inbox(
     page: int = 1,
     size: int = 20,
     user: CurrentUser = Depends(current_user),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """List the caller's inbox (Phase 0: first page only, no total count query)."""
     query = (

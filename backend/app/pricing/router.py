@@ -83,7 +83,7 @@ def plans(
     pin: str | None = None,
     sort: str = Query("premium", pattern="^(premium|wait|csr)$"),
     filter: str | None = None,
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> Page[PlanItemOut]:
     """List plans with the engine premium."""
     check_cover(cover)
@@ -105,7 +105,7 @@ def compare(
     ids: str,
     members: str | None = None,
     cover: int | None = None,
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return the compare table for the given plan ids."""
     plan_ids = ids.split(",")
@@ -129,7 +129,7 @@ def compare(
 
 # POST /api/quotes/preview: full breakdown, no login.
 @router.post("/quotes/preview")
-def preview(body: QuoteRequest, session: Session = Depends(get_session)) -> dict:
+def preview(body: QuoteRequest, session: Session = Depends(get_session, scope="function")) -> dict:
     """Return the premium breakdown for a request."""
     check_cover(body.cover_amount)
     members = [MemberAge(m.relation, m.age) for m in body.members]
@@ -145,7 +145,7 @@ def preview(body: QuoteRequest, session: Session = Depends(get_session)) -> dict
 def save_quote(
     body: QuoteRequest,
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Store the quote and return it with its reference."""
     check_cover(body.cover_amount)
@@ -174,7 +174,7 @@ def save_quote(
 def get_saved_quote(
     quote_ref: str,
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return the caller's saved quote."""
     quote = service.get_quote(session, quote_ref, user.id)

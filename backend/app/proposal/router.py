@@ -18,7 +18,7 @@ router = APIRouter()
 def submit_proposal(
     body: ProposalRequest,
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> ProposalOut:
     """Return the stored proposal with its underwriting result."""
     return service.submit(session, user, body)
@@ -29,7 +29,7 @@ def submit_proposal(
 def get_proposal(
     proposal_id: UUID,
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> ProposalOut:
     """Return the caller's proposal."""
     return service.get_own(session, user, proposal_id)
@@ -39,7 +39,7 @@ def get_proposal(
 @router.get("/staff/proposals")
 def referred_proposals(
     _user: CurrentUser = Depends(require_roles("UNDERWRITER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return the referred proposals."""
     items = [p.model_dump(by_alias=True, mode="json") for p in service.list_referred(session)]
@@ -52,7 +52,7 @@ def underwriter_decision(
     proposal_id: UUID,
     body: UnderwriterDecisionIn,
     user: CurrentUser = Depends(require_roles("UNDERWRITER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Accept or decline a referred proposal."""
     return service.decide(session, user, proposal_id, body.decision, body.note)

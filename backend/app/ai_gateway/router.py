@@ -22,7 +22,7 @@ router = APIRouter()
 @router.get("/admin/ai-switches")
 def list_switches(
     _admin: CurrentUser = Depends(require_roles("ADMIN")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return each AI module and whether it is on."""
     rows = session.scalars(select(AiSwitch).order_by(AiSwitch.module)).all()
@@ -35,7 +35,7 @@ def set_switch(
     module: str,
     body: SwitchUpdate,
     admin: CurrentUser = Depends(require_roles("ADMIN")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Flip the kill switch for a module."""
     switch = session.get(AiSwitch, module)
@@ -58,7 +58,7 @@ def set_switch(
 @router.get("/admin/ai-stats")
 def ai_stats(
     _admin: CurrentUser = Depends(require_roles("ADMIN")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return today's (UTC) AI stats from ai_interactions."""
     return service.ai_stats(session, datetime.now(UTC).date())

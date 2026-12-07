@@ -18,7 +18,7 @@ MAX_PAGE_SIZE = 50
 def raise_claim(
     body: RaiseClaimRequest,
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Register the claim and return it with the documents due."""
     return service.raise_claim(session, user, body)
@@ -30,7 +30,7 @@ def my_claims(
     page: int = Query(default=1, ge=1),
     size: int = Query(default=20, ge=1, le=MAX_PAGE_SIZE),
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return a page of the caller's claims."""
     return service.list_own(session, user, page, size)
@@ -41,7 +41,7 @@ def my_claims(
 def claim_detail(
     claim_no: str,
     user: CurrentUser = Depends(require_roles("CUSTOMER", *STAFF_ROLES)),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return one claim with tracker and documents."""
     return service.get_claim(session, user, claim_no)
@@ -54,7 +54,7 @@ def upload_document(
     type: str = Form(...),
     file: UploadFile = File(...),
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Mark the document received and return the claim."""
     return service.upload_document(
@@ -68,7 +68,7 @@ def staff_queue(
     page: int = Query(default=1, ge=1),
     size: int = Query(default=20, ge=1, le=MAX_PAGE_SIZE),
     _user: CurrentUser = Depends(require_roles(*STAFF_ROLES)),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return the open claims."""
     return service.staff_queue(session, page, size)
@@ -80,7 +80,7 @@ def decide(
     claim_no: str,
     body: DecisionRequest,
     user: CurrentUser = Depends(require_roles(*STAFF_ROLES)),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Record the decision and return the claim."""
     return service.decide(session, user, claim_no, body)

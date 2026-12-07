@@ -32,7 +32,7 @@ def pay(
     body: PaymentRequest,
     idempotency_key: str | None = Header(default=None),
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Charge the sandbox and issue the policy on success."""
     return service.pay(session, user, checked_key(idempotency_key), body)
@@ -44,7 +44,7 @@ def list_policies(
     page: int = Query(default=1, ge=1),
     size: int = Query(default=20, ge=1, le=MAX_PAGE_SIZE),
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> dict:
     """Return a page of the caller's policies."""
     return views.list_own(session, user, page, size)
@@ -55,7 +55,7 @@ def list_policies(
 def policy_detail(
     policy_no: str,
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> PolicyOut:
     """Return one of the caller's policies."""
     return views.to_out(session, service.own_policy(session, user, policy_no))
@@ -67,7 +67,7 @@ def cancel_policy(
     policy_no: str,
     body: CancelRequest = Body(default_factory=CancelRequest),
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> CancelOut:
     """Cancel within free-look and return the refund."""
     return service.cancel(session, user, policy_no, body.reason)
@@ -78,7 +78,7 @@ def cancel_policy(
 def renewal_quote(
     policy_no: str,
     user: CurrentUser = Depends(require_roles("CUSTOMER")),
-    session: Session = Depends(get_session),
+    session: Session = Depends(get_session, scope="function"),
 ) -> RenewalQuoteOut:
     """Return a renewal quote reference."""
     return service.renewal_quote(session, user, policy_no)
