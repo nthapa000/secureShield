@@ -24,5 +24,11 @@ make reset                  # create tables and seed
 | `make schema` | write `db/schema.sql` |
 | `make logs` | follow api logs (simulated OTP codes appear here) |
 
+## Choose the AI model
+`LLM_PROVIDER` in `.env`: `fake` (default, no key, used by tests and CI), `anthropic`, `openai` or `groq`. For a real model also set `LLM_API_KEY`, `LLM_MODEL` and `LLM_MODEL_SMALL` (for example `gpt-4o-mini` for both with `openai`), then `docker compose up -d --force-recreate api`. Never commit `.env`.
+
+## Evals
+`make eval f=agents` (AI-C), `make eval f=advisor`, `make eval f=knowledge`. For options use `python -m evals.runner <feature> --split dev|test|all --n 100 --provider fake|openai|groq|anthropic --compare <old json>`. Reports are written to `backend/evals/out/` (ignored by git). The full AI-C run (1,675 cases) needs four large dataset tables extracted into `data/dataset/master/` (see `docs/evidence/tests-proof.md`).
+
 ## Status
-Phase 0 skeleton: every route returns stub data in its final shape, every page is a placeholder. Track owners replace their stubs task by task (see `docs/plan/TRACK_*.md`).
+Track A is built: identity, pricing and quotes, the AI gateway (guards, limits, kill switches, stats, real providers), the eval framework, the AI-C agents with their gate and approval queue, the admin and inbox pages. Evidence is in `docs/evidence/` (safety notes, tests proof, demo script, agent audit log). AI-A (Track B) and AI-B (Track C) are built on the same gateway and eval framework; until their modules merge, their routes return stub data.
