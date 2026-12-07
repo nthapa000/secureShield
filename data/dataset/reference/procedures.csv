@@ -1,0 +1,25 @@
+procedure_code,name,cause,typical_room_days,related_conditions
+APPENDECTOMY,Appendix removal (appendectomy),ILLNESS,3,[]
+LAP_CHOLECYSTECTOMY,Laparoscopic gallbladder removal,ILLNESS,3,[]
+CATARACT_SURGERY,Cataract surgery,ILLNESS,1,[]
+TOTAL_KNEE_REPLACEMENT,Total knee replacement,ILLNESS,5,"[""OSTEOARTHRITIS_KNEE""]"
+CORONARY_ANGIOPLASTY,Coronary angioplasty,ILLNESS,4,"[""HEART_DISEASE"", ""HYPERTENSION"", ""HIGH_CHOLESTEROL""]"
+DENGUE_ADMISSION,Dengue fever admission,ILLNESS,4,[]
+TYPHOID_ADMISSION,Typhoid admission,ILLNESS,4,[]
+MALARIA_ADMISSION,Malaria admission,ILLNESS,3,[]
+PNEUMONIA_ADMISSION,Pneumonia admission,ILLNESS,5,"[""ASTHMA""]"
+GASTROENTERITIS_ADMISSION,Acute gastroenteritis admission,ILLNESS,2,[]
+HERNIA_REPAIR,Hernia repair,ILLNESS,2,[]
+KIDNEY_STONE_URSL,Kidney stone removal (URSL),ILLNESS,2,"[""KIDNEY_DISEASE""]"
+DIALYSIS_ADMISSION,Dialysis admission,ILLNESS,3,"[""KIDNEY_DISEASE"", ""DIABETES_TYPE2""]"
+CHEMOTHERAPY_ADMISSION,Chemotherapy admission,ILLNESS,3,"[""CANCER""]"
+DIABETES_COMPLICATION_ADMISSION,Diabetic complication admission,ILLNESS,4,"[""DIABETES_TYPE2""]"
+HYPERTENSIVE_CRISIS_ADMISSION,Hypertensive crisis admission,ILLNESS,3,"[""HYPERTENSION""]"
+ASTHMA_EXACERBATION,Severe asthma attack admission,ILLNESS,3,"[""ASTHMA""]"
+THYROIDECTOMY,Thyroid surgery (thyroidectomy),ILLNESS,3,"[""THYROID_DISORDER""]"
+TONSILLECTOMY,Tonsil removal,ILLNESS,2,[]
+SPINE_SURGERY,Lumbar spine surgery,ILLNESS,6,[]
+FRACTURE_FIXATION,Fracture fixation surgery,ACCIDENT,4,[]
+ROAD_ACCIDENT_TRAUMA,Road accident trauma care,ACCIDENT,6,[]
+NORMAL_DELIVERY,Normal delivery,MATERNITY,2,[]
+C_SECTION_DELIVERY,Caesarean delivery,MATERNITY,4,[]

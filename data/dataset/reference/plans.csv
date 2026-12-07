@@ -1,0 +1,5 @@
+plan_id,plan_code,name,insurer_id,insurer_name,product_line,room_rent_rule,room_rent_cap_per_day,copay_pct,ped_waiting_months_current,restoration,maternity_cover,maternity_cap,maternity_waiting_months,cashless_hospitals,claim_settlement_ratio,popular,consumables_payable,consumables_payable_source,status
+OI-CB,CB,Care Basic,INS-ORION,Orion Insurance,HEALTH,"Up to INR 5,000 a day",5000,10,36,None,Not covered,0,,6200,94,false,false,EXT,ACTIVE
+OI-CP,CP,Care Plus,INS-ORION,Orion Insurance,HEALTH,Single private room,,0,36,Once a year,Not covered,0,,6200,94,false,false,DOC,ACTIVE
+BG-FS,FS,Family Shield,INS-BLUECREST,Bluecrest General,HEALTH,Any room,,0,24,Once a year,Not covered,0,,9800,96,true,false,EXT,ACTIVE
+HL-PH,PH,Premier Health,INS-HARBOR,Harbor Life,HEALTH,Any room,,0,12,Unlimited,"After 2 years, up to INR 50,000",50000,24,11500,97,false,true,EXT,ACTIVE

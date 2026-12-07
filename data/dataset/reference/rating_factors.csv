@@ -1,0 +1,15 @@
+factor_type,factor_key,label,min_age,max_age,value,version,source
+FAMILY,1A,1 adult,,,1.00,2026.1,DOC
+FAMILY,2A,2 adults,,,1.55,2026.1,DOC
+FAMILY,2A1C,2 adults and 1 child,,,1.65,2026.1,DOC
+FAMILY,2A2C,2 adults and 2 children,,,1.75,2026.1,DOC
+FAMILY,1A1C,1 adult and 1 child (EXT),,,1.35,2026.1-ext,EXT
+FAMILY,1A2C,1 adult and 2 children (EXT),,,1.50,2026.1-ext,EXT
+AGE_BAND,0-30,Up to 30,0,30,1.00,2026.1,DOC
+AGE_BAND,31-35,31 to 35,31,35,1.10,2026.1,DOC
+AGE_BAND,36-40,36 to 40,36,40,1.25,2026.1,DOC
+AGE_BAND,41-45,41 to 45,41,45,1.45,2026.1,DOC
+AGE_BAND,46-50,46 to 50,46,50,1.75,2026.1,DOC
+AGE_BAND,51-55,51 to 55,51,55,2.10,2026.1-ext,EXT
+AGE_BAND,56-60,56 to 60,56,60,2.50,2026.1-ext,EXT
+AGE_BAND,61-65,61 to 65,61,65,3.00,2026.1-ext,EXT

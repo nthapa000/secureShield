@@ -1,0 +1,27 @@
+config_key,config_value,source
+online_discount_pct,5,DOC
+tax_rate_pct,0,DOC
+rounding,HALF_UP to whole rupee,DOC
+free_look_days,30,DOC
+grace_period_days,30,DOC
+quote_valid_days,7,DOC
+renewal_reminder_days_before_expiry,30,DOC
+claims_officer_authority_limit,100000,DOC
+medical_tests_cover_threshold,2000000,DOC
+adult_entry_age_min,18,DOC
+adult_entry_age_max,65,DOC
+child_entry_age_min_days,91,DOC
+child_entry_age_max_years,25,DOC
+serious_condition_lookback_years,5,DOC
+initial_waiting_days_illness,30,DOC
+agent_max_steps_per_run,6,DOC
+min_customer_age,18,DOC
+max_children_covered,2,DOC
+unusual_bill_ratio_threshold,2.5,EXT
+rag_high_confidence_score,0.80,DOC
+rag_medium_confidence_score,0.65,DOC
+demo_as_of_date,2026-11-25,EXT
+next_policy_no_2026,POL-HF-26-004581,DOC
+sandbox_upi_success,neha.kulkarni@okbank,DOC
+sandbox_upi_failure,fail@okbank,EXT
+password_policy,"min 8 chars, 1 upper, 1 lower, 1 digit, 1 special",EXT

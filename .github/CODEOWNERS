@@ -1,0 +1,86 @@
+# Every path has exactly one owner track. Paths from MAIN_PLAN §7 and §18.1.
+# GitHub uses the LAST matching line, so broad Track A lines come first and narrower B and C lines after.
+# Replace TRACK_B_USER and TRACK_C_USER with real GitHub usernames.
+
+# Track A: Nishant (platform, identity, pricing, AI gateway, agents COULD, Phase 0 infra)
+/backend/                                   @nthapa000
+/frontend/                                  @nthapa000
+/data/seed/identity.yaml                    @nthapa000
+/data/seed/pricing.yaml                     @nthapa000
+/db/                                        @nthapa000
+/README.md                                  @nthapa000
+/.gitignore                                 @nthapa000
+/.gitattributes                             @nthapa000
+/.editorconfig                              @nthapa000
+/.pre-commit-config.yaml                    @nthapa000
+/docs/plan/TRACK_A.md                       @nthapa000
+/docs/status/track-a.md                     @nthapa000
+/docs/evidence/safety-notes.md              @nthapa000
+/docs/evidence/tests-proof.md               @nthapa000
+/docs/evidence/demo-script.md               @nthapa000
+/docs/evidence/agent-audit-log.md           @nthapa000
+
+# Track B: Kushal (proposal, payment, policies, AI-A advisor, CI)
+/backend/app/proposal/                      @TRACK_B_USER
+/backend/app/policy/                        @TRACK_B_USER
+/backend/app/advisor/                       @TRACK_B_USER
+/backend/prompts/advisor/                   @TRACK_B_USER
+/backend/tests/proposal/                    @TRACK_B_USER
+/backend/tests/policy/                      @TRACK_B_USER
+/backend/tests/advisor/                     @TRACK_B_USER
+/backend/tests/fixtures/llm/advisor/        @TRACK_B_USER
+/backend/evals/advisor/                     @TRACK_B_USER
+/backend/scripts/scenarios/b/               @TRACK_B_USER
+/data/seed/policies.yaml                    @TRACK_B_USER
+/frontend/src/features/proposal/            @TRACK_B_USER
+/frontend/src/features/payment/             @TRACK_B_USER
+/frontend/src/features/policies/            @TRACK_B_USER
+/frontend/src/features/advisor/             @TRACK_B_USER
+/.github/workflows/                         @TRACK_B_USER
+/docs/plan/TRACK_B.md                       @TRACK_B_USER
+/docs/status/track-b.md                     @TRACK_B_USER
+/docs/evidence/ai-a-advisor.md              @TRACK_B_USER
+
+# Track C: Gautam (claims, AI-B knowledge)
+/backend/app/claims/                        @TRACK_C_USER
+/backend/app/knowledge/                     @TRACK_C_USER
+/backend/prompts/knowledge/                 @TRACK_C_USER
+/backend/tests/claims/                      @TRACK_C_USER
+/backend/tests/knowledge/                   @TRACK_C_USER
+/backend/tests/fixtures/llm/knowledge/      @TRACK_C_USER
+/backend/evals/knowledge/                   @TRACK_C_USER
+/backend/scripts/scenarios/c/               @TRACK_C_USER
+/data/seed/claims.yaml                      @TRACK_C_USER
+/data/seed/wording_rules.yaml               @TRACK_C_USER
+/data/knowledge/                            @TRACK_C_USER
+/frontend/src/features/claims/              @TRACK_C_USER
+/frontend/src/features/knowledge/           @TRACK_C_USER
+/frontend/src/features/staff/               @TRACK_C_USER
+/docs/plan/TRACK_C.md                       @TRACK_C_USER
+/docs/status/track-c.md                     @TRACK_C_USER
+/docs/evidence/ai-b-knowledge.md            @TRACK_C_USER
+
+# Frozen shared files (owned by one track, changed only by contract-change PRs)
+/docker-compose.yml                         @nthapa000
+/Makefile                                   @nthapa000
+/.env.example                               @nthapa000
+/backend/app/main.py                        @nthapa000
+/backend/app/config.py                      @nthapa000
+/backend/app/shared/                        @nthapa000
+/backend/pyproject.toml                     @nthapa000
+/backend/tests/conftest.py                  @nthapa000
+/backend/evals/runner.py                    @nthapa000
+/frontend/src/app/                          @nthapa000
+/.github/workflows/                         @TRACK_B_USER
+
+# Shared docs and agent rules: every change needs all three
+/AGENTS.md                                  @nthapa000 @TRACK_B_USER @TRACK_C_USER
+/CLAUDE.md                                  @nthapa000 @TRACK_B_USER @TRACK_C_USER
+/.claude/                                   @nthapa000 @TRACK_B_USER @TRACK_C_USER
+/.github/CODEOWNERS                         @nthapa000 @TRACK_B_USER @TRACK_C_USER
+/.github/pull_request_template.md           @nthapa000 @TRACK_B_USER @TRACK_C_USER
+/.github/ISSUE_TEMPLATE/                    @nthapa000 @TRACK_B_USER @TRACK_C_USER
+/docs/MAIN_PLAN.md                          @nthapa000 @TRACK_B_USER @TRACK_C_USER
+/docs/ARCHITECTURE.md                       @nthapa000 @TRACK_B_USER @TRACK_C_USER
+/docs/AI_USAGE.md                           @nthapa000 @TRACK_B_USER @TRACK_C_USER
+/docs/input/                                @nthapa000 @TRACK_B_USER @TRACK_C_USER

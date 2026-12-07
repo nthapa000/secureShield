@@ -1,0 +1,21 @@
+city_id,city,state,pin_from,pin_to,cost_factor
+1,Pune,Maharashtra,411001,411062,1.0
+2,Mumbai,Maharashtra,400001,400104,1.25
+3,Delhi,Delhi,110001,110096,1.2
+4,Bengaluru,Karnataka,560001,560103,1.15
+5,Chennai,Tamil Nadu,600001,600119,1.05
+6,Hyderabad,Telangana,500001,500098,1.05
+7,Kolkata,West Bengal,700001,700156,1.0
+8,Ahmedabad,Gujarat,380001,380061,0.95
+9,Jaipur,Rajasthan,302001,302039,0.9
+10,Jodhpur,Rajasthan,342001,342037,0.8
+11,Lucknow,Uttar Pradesh,226001,226031,0.9
+12,Kochi,Kerala,682001,682041,0.95
+13,Chandigarh,Chandigarh,160001,160036,1.0
+14,Indore,Madhya Pradesh,452001,452020,0.85
+15,Nagpur,Maharashtra,440001,440037,0.85
+16,Bhubaneswar,Odisha,751001,751031,0.8
+17,Guwahati,Assam,781001,781040,0.85
+18,Coimbatore,Tamil Nadu,641001,641050,0.85
+19,Surat,Gujarat,395001,395023,0.9
+20,Dehradun,Uttarakhand,248001,248016,0.85

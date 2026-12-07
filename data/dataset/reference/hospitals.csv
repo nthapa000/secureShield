@@ -1,0 +1,238 @@
+hospital_id,name,city,state,pin_code,network_orion,network_bluecrest,network_harbor
+1,Sunrise Superspeciality Hospital,Pune,Maharashtra,411029,true,false,true
+2,Harmony Health City,Pune,Maharashtra,411049,false,true,true
+3,Lotus Heart and Ortho Institute,Pune,Maharashtra,411056,false,true,true
+4,Northstar Medical Centre,Pune,Maharashtra,411040,true,true,true
+5,Riverbend General Hospital,Pune,Maharashtra,411024,true,true,true
+6,Riverbend Care Hospital,Pune,Maharashtra,411052,false,true,true
+7,Aarogya Nursing Home,Pune,Maharashtra,411030,true,true,true
+8,Aarogya General Hospital,Pune,Maharashtra,411039,true,true,false
+9,Silverline Heart and Ortho Institute,Pune,Maharashtra,411032,true,true,true
+10,Orchid Medical Centre,Pune,Maharashtra,411038,false,false,true
+11,Aarogya Heart and Ortho Institute,Pune,Maharashtra,411002,false,true,false
+12,Lifeline Heart and Ortho Institute,Pune,Maharashtra,411055,true,true,true
+13,Shanti Multispeciality Hospital,Pune,Maharashtra,411016,false,true,true
+14,Medilink Care Hospital,Pune,Maharashtra,411004,false,true,true
+15,Harmony General Hospital,Pune,Maharashtra,411031,true,true,true
+16,CityCare General Hospital,Pune,Maharashtra,411016,true,true,true
+17,Lotus Care Hospital,Pune,Maharashtra,411001,true,true,true
+18,Northstar General Hospital,Pune,Maharashtra,411018,true,true,false
+19,Lifeline Care Hospital,Pune,Maharashtra,411045,false,true,true
+20,Silverline Superspeciality Hospital,Pune,Maharashtra,411047,true,false,true
+21,Shanti Health City,Pune,Maharashtra,411032,true,false,true
+22,CityCare Multispeciality Hospital,Pune,Maharashtra,411047,true,false,true
+23,Crescent Care Hospital,Pune,Maharashtra,411026,true,true,true
+24,Shanti Medical Centre,Pune,Maharashtra,411036,true,true,true
+25,Pinnacle Medical Centre,Pune,Maharashtra,411016,true,true,true
+26,Lotus Nursing Home,Pune,Maharashtra,411038,true,false,true
+27,Evergreen Superspeciality Hospital,Pune,Maharashtra,411029,false,true,false
+28,Riverbend Health City,Pune,Maharashtra,411002,true,true,true
+29,Unity Health City,Mumbai,Maharashtra,400095,false,false,true
+30,Lotus Medical Centre,Mumbai,Maharashtra,400002,true,true,false
+31,Riverbend Care Hospital,Mumbai,Maharashtra,400076,true,true,true
+32,Riverbend General Hospital,Mumbai,Maharashtra,400034,true,true,true
+33,Apex Nursing Home,Mumbai,Maharashtra,400085,false,true,true
+34,CityCare Health City,Mumbai,Maharashtra,400027,true,false,true
+35,Sanjeevani General Hospital,Mumbai,Maharashtra,400029,true,false,true
+36,Riverbend Health City,Mumbai,Maharashtra,400036,true,true,true
+37,Lifeline Heart and Ortho Institute,Mumbai,Maharashtra,400095,true,true,true
+38,Silverline Multispeciality Hospital,Mumbai,Maharashtra,400036,true,true,true
+39,Orchid Multispeciality Hospital,Mumbai,Maharashtra,400073,true,true,true
+40,Sunrise General Hospital,Mumbai,Maharashtra,400047,true,false,true
+41,CityCare Heart and Ortho Institute,Mumbai,Maharashtra,400028,false,false,true
+42,Pinnacle Medical Centre,Mumbai,Maharashtra,400104,true,true,true
+43,Apex Care Hospital,Mumbai,Maharashtra,400068,false,true,true
+44,Silverline Superspeciality Hospital,Mumbai,Maharashtra,400060,true,true,true
+45,Green Valley Care Hospital,Mumbai,Maharashtra,400080,false,true,true
+46,Crescent Superspeciality Hospital,Mumbai,Maharashtra,400023,true,false,true
+47,Harmony Health City,Mumbai,Maharashtra,400036,false,false,true
+48,Northstar Medical Centre,Mumbai,Maharashtra,400078,false,true,true
+49,Green Valley Medical Centre,Mumbai,Maharashtra,400064,true,true,true
+50,Northstar General Hospital,Mumbai,Maharashtra,400053,true,true,true
+51,Sunrise Heart and Ortho Institute,Mumbai,Maharashtra,400044,true,true,false
+52,Medilink Heart and Ortho Institute,Mumbai,Maharashtra,400101,true,true,true
+53,Unity Care Hospital,Mumbai,Maharashtra,400047,true,true,true
+54,Aarogya Medical Centre,Mumbai,Maharashtra,400044,false,true,false
+55,Crescent Nursing Home,Mumbai,Maharashtra,400022,true,false,false
+56,Harmony General Hospital,Mumbai,Maharashtra,400009,false,true,true
+57,Evergreen Health City,Delhi,Delhi,110047,false,true,true
+58,Green Valley Nursing Home,Delhi,Delhi,110065,true,true,true
+59,Lotus Heart and Ortho Institute,Delhi,Delhi,110088,true,true,true
+60,Lotus Superspeciality Hospital,Delhi,Delhi,110022,true,true,true
+61,Northstar General Hospital,Delhi,Delhi,110031,false,true,false
+62,Lotus Care Hospital,Delhi,Delhi,110095,false,true,true
+63,Northstar Heart and Ortho Institute,Delhi,Delhi,110019,true,true,true
+64,Orchid General Hospital,Delhi,Delhi,110040,true,true,true
+65,Starlight General Hospital,Delhi,Delhi,110092,true,true,true
+66,Crescent Superspeciality Hospital,Delhi,Delhi,110092,false,false,true
+67,Sanjeevani Care Hospital,Delhi,Delhi,110017,true,false,true
+68,Silverline Medical Centre,Delhi,Delhi,110042,false,true,true
+69,Orchid Heart and Ortho Institute,Delhi,Delhi,110083,true,false,true
+70,Crescent Medical Centre,Delhi,Delhi,110004,true,true,true
+71,Shanti Multispeciality Hospital,Delhi,Delhi,110074,true,true,true
+72,Unity Health City,Delhi,Delhi,110086,true,true,true
+73,Sunrise Heart and Ortho Institute,Delhi,Delhi,110017,false,false,true
+74,Evergreen Care Hospital,Delhi,Delhi,110083,true,false,true
+75,Medilink Health City,Delhi,Delhi,110044,true,true,true
+76,Crescent Health City,Delhi,Delhi,110003,true,true,true
+77,Crescent Heart and Ortho Institute,Delhi,Delhi,110007,false,true,true
+78,Shanti Heart and Ortho Institute,Delhi,Delhi,110065,false,true,true
+79,Unity Care Hospital,Delhi,Delhi,110029,true,false,true
+80,Lotus Medical Centre,Delhi,Delhi,110023,true,true,true
+81,Apex Superspeciality Hospital,Bengaluru,Karnataka,560062,true,false,true
+82,Lifeline Care Hospital,Bengaluru,Karnataka,560103,true,false,true
+83,Sunrise Nursing Home,Bengaluru,Karnataka,560058,false,false,true
+84,Harmony Superspeciality Hospital,Bengaluru,Karnataka,560087,true,true,true
+85,Shanti Multispeciality Hospital,Bengaluru,Karnataka,560061,false,true,true
+86,Silverline Nursing Home,Bengaluru,Karnataka,560041,true,false,true
+87,Green Valley Medical Centre,Bengaluru,Karnataka,560053,true,true,true
+88,Medilink Nursing Home,Bengaluru,Karnataka,560015,true,true,true
+89,Northstar Nursing Home,Bengaluru,Karnataka,560055,false,true,true
+90,Shanti General Hospital,Bengaluru,Karnataka,560036,true,true,true
+91,Unity Nursing Home,Bengaluru,Karnataka,560053,true,true,true
+92,Silverline Medical Centre,Bengaluru,Karnataka,560057,false,false,true
+93,Unity Superspeciality Hospital,Bengaluru,Karnataka,560068,false,true,true
+94,Crescent Care Hospital,Bengaluru,Karnataka,560013,true,true,true
+95,Pinnacle General Hospital,Bengaluru,Karnataka,560011,true,true,true
+96,Medilink General Hospital,Bengaluru,Karnataka,560075,true,false,true
+97,Aarogya Nursing Home,Bengaluru,Karnataka,560078,false,true,false
+98,Orchid General Hospital,Bengaluru,Karnataka,560033,false,true,true
+99,Orchid Superspeciality Hospital,Bengaluru,Karnataka,560052,false,true,true
+100,Pinnacle Nursing Home,Bengaluru,Karnataka,560024,true,true,false
+101,Apex Heart and Ortho Institute,Bengaluru,Karnataka,560059,false,false,true
+102,Medilink Multispeciality Hospital,Bengaluru,Karnataka,560036,false,false,false
+103,Sanjeevani General Hospital,Bengaluru,Karnataka,560026,true,true,true
+104,Evergreen Care Hospital,Bengaluru,Karnataka,560089,true,true,true
+105,Medilink Health City,Chennai,Tamil Nadu,600070,true,true,true
+106,Harmony Nursing Home,Chennai,Tamil Nadu,600101,false,false,true
+107,Crescent General Hospital,Chennai,Tamil Nadu,600038,false,true,true
+108,CityCare Nursing Home,Chennai,Tamil Nadu,600086,true,true,true
+109,Crescent Care Hospital,Chennai,Tamil Nadu,600108,false,true,true
+110,Lotus Medical Centre,Chennai,Tamil Nadu,600105,true,true,true
+111,Silverline Heart and Ortho Institute,Chennai,Tamil Nadu,600098,true,false,false
+112,Riverbend Care Hospital,Chennai,Tamil Nadu,600093,true,true,true
+113,Riverbend General Hospital,Chennai,Tamil Nadu,600065,true,true,true
+114,Evergreen Nursing Home,Chennai,Tamil Nadu,600020,false,true,true
+115,Evergreen Care Hospital,Chennai,Tamil Nadu,600086,false,true,true
+116,Riverbend Heart and Ortho Institute,Chennai,Tamil Nadu,600010,false,true,true
+117,Sanjeevani Superspeciality Hospital,Chennai,Tamil Nadu,600030,false,true,true
+118,Orchid Care Hospital,Chennai,Tamil Nadu,600055,true,true,true
+119,Pinnacle Superspeciality Hospital,Chennai,Tamil Nadu,600114,false,true,true
+120,Lifeline Medical Centre,Chennai,Tamil Nadu,600067,true,true,true
+121,Riverbend General Hospital,Hyderabad,Telangana,500066,true,true,true
+122,Riverbend Health City,Hyderabad,Telangana,500049,true,true,true
+123,Crescent Nursing Home,Hyderabad,Telangana,500026,false,true,true
+124,Sanjeevani General Hospital,Hyderabad,Telangana,500088,true,true,true
+125,Silverline Multispeciality Hospital,Hyderabad,Telangana,500009,true,false,true
+126,Sunrise Care Hospital,Hyderabad,Telangana,500002,true,true,true
+127,Silverline Nursing Home,Hyderabad,Telangana,500083,true,true,true
+128,Starlight Care Hospital,Hyderabad,Telangana,500053,true,true,true
+129,Silverline Medical Centre,Hyderabad,Telangana,500022,false,true,true
+130,Pinnacle Care Hospital,Hyderabad,Telangana,500034,true,true,true
+131,Sanjeevani Heart and Ortho Institute,Hyderabad,Telangana,500005,true,false,true
+132,Medilink Medical Centre,Hyderabad,Telangana,500012,true,false,true
+133,Starlight Multispeciality Hospital,Hyderabad,Telangana,500034,false,true,true
+134,Orchid Multispeciality Hospital,Hyderabad,Telangana,500020,true,false,true
+135,Unity Multispeciality Hospital,Hyderabad,Telangana,500015,true,true,true
+136,Starlight Nursing Home,Hyderabad,Telangana,500062,true,true,true
+137,Sunrise Heart and Ortho Institute,Kolkata,West Bengal,700043,false,true,true
+138,Aarogya General Hospital,Kolkata,West Bengal,700085,true,false,true
+139,Sanjeevani Superspeciality Hospital,Kolkata,West Bengal,700002,false,false,false
+140,Medilink Superspeciality Hospital,Kolkata,West Bengal,700017,false,true,true
+141,Green Valley Superspeciality Hospital,Kolkata,West Bengal,700052,true,true,true
+142,Lifeline Care Hospital,Kolkata,West Bengal,700040,true,true,true
+143,Pinnacle Medical Centre,Kolkata,West Bengal,700086,true,true,true
+144,Orchid Multispeciality Hospital,Kolkata,West Bengal,700023,true,true,true
+145,Lifeline General Hospital,Kolkata,West Bengal,700067,true,false,true
+146,Unity Health City,Kolkata,West Bengal,700151,true,true,false
+147,Orchid General Hospital,Kolkata,West Bengal,700132,true,true,false
+148,Green Valley Care Hospital,Kolkata,West Bengal,700044,true,true,false
+149,Green Valley Nursing Home,Ahmedabad,Gujarat,380005,true,true,true
+150,Aarogya Multispeciality Hospital,Ahmedabad,Gujarat,380053,true,true,true
+151,Medilink Superspeciality Hospital,Ahmedabad,Gujarat,380050,false,true,false
+152,Green Valley General Hospital,Ahmedabad,Gujarat,380023,true,true,true
+153,Aarogya Heart and Ortho Institute,Ahmedabad,Gujarat,380028,false,true,true
+154,Starlight Multispeciality Hospital,Ahmedabad,Gujarat,380057,true,false,true
+155,Lifeline Health City,Ahmedabad,Gujarat,380058,false,true,true
+156,Silverline Superspeciality Hospital,Ahmedabad,Gujarat,380011,true,true,true
+157,Harmony Multispeciality Hospital,Ahmedabad,Gujarat,380028,false,true,true
+158,Sunrise Medical Centre,Ahmedabad,Gujarat,380022,true,true,true
+159,CityCare Multispeciality Hospital,Jaipur,Rajasthan,302016,true,true,true
+160,Sanjeevani Heart and Ortho Institute,Jaipur,Rajasthan,302014,false,false,true
+161,Silverline Multispeciality Hospital,Jaipur,Rajasthan,302016,true,true,true
+162,Aarogya Nursing Home,Jaipur,Rajasthan,302020,true,true,true
+163,CityCare Nursing Home,Jaipur,Rajasthan,302011,true,true,true
+164,Harmony Heart and Ortho Institute,Jaipur,Rajasthan,302016,false,true,true
+165,Silverline Superspeciality Hospital,Jaipur,Rajasthan,302022,true,true,true
+166,Sunrise Health City,Jaipur,Rajasthan,302037,true,true,true
+167,Apex Superspeciality Hospital,Jodhpur,Rajasthan,342036,false,true,true
+168,Pinnacle Heart and Ortho Institute,Jodhpur,Rajasthan,342011,true,false,true
+169,Crescent Nursing Home,Jodhpur,Rajasthan,342007,false,true,true
+170,Green Valley General Hospital,Jodhpur,Rajasthan,342034,true,true,true
+171,Unity General Hospital,Jodhpur,Rajasthan,342017,false,true,true
+172,Aarogya Medical Centre,Jodhpur,Rajasthan,342007,true,false,true
+173,Orchid Care Hospital,Lucknow,Uttar Pradesh,226025,false,true,true
+174,CityCare Nursing Home,Lucknow,Uttar Pradesh,226031,true,true,true
+175,Pinnacle Superspeciality Hospital,Lucknow,Uttar Pradesh,226008,true,false,true
+176,Silverline Superspeciality Hospital,Lucknow,Uttar Pradesh,226004,false,false,true
+177,Starlight Health City,Lucknow,Uttar Pradesh,226020,true,true,true
+178,Riverbend Medical Centre,Lucknow,Uttar Pradesh,226019,true,true,true
+179,Orchid Medical Centre,Kochi,Kerala,682004,true,false,true
+180,Lotus Medical Centre,Kochi,Kerala,682038,false,true,true
+181,Northstar Care Hospital,Kochi,Kerala,682022,false,true,true
+182,Medilink Nursing Home,Kochi,Kerala,682037,true,true,true
+183,Sunrise Health City,Kochi,Kerala,682003,true,true,true
+184,Shanti Superspeciality Hospital,Kochi,Kerala,682033,true,true,true
+185,Pinnacle Heart and Ortho Institute,Chandigarh,Chandigarh,160008,true,true,true
+186,Unity Nursing Home,Chandigarh,Chandigarh,160030,false,false,true
+187,Apex Nursing Home,Chandigarh,Chandigarh,160034,true,true,true
+188,Green Valley Health City,Chandigarh,Chandigarh,160025,false,true,true
+189,Apex Multispeciality Hospital,Chandigarh,Chandigarh,160019,false,false,true
+190,Pinnacle General Hospital,Chandigarh,Chandigarh,160036,false,false,false
+191,Sunrise Superspeciality Hospital,Indore,Madhya Pradesh,452011,false,true,true
+192,Orchid General Hospital,Indore,Madhya Pradesh,452012,true,true,true
+193,Medilink Superspeciality Hospital,Indore,Madhya Pradesh,452006,true,true,true
+194,Sunrise Health City,Indore,Madhya Pradesh,452004,false,false,true
+195,CityCare Superspeciality Hospital,Indore,Madhya Pradesh,452009,false,true,true
+196,Sunrise Multispeciality Hospital,Indore,Madhya Pradesh,452002,false,true,true
+197,Crescent Medical Centre,Nagpur,Maharashtra,440035,true,true,false
+198,Lifeline Care Hospital,Nagpur,Maharashtra,440017,true,true,true
+199,Silverline Medical Centre,Nagpur,Maharashtra,440008,false,true,true
+200,Lotus Heart and Ortho Institute,Nagpur,Maharashtra,440002,true,true,true
+201,Sunrise Health City,Nagpur,Maharashtra,440007,true,true,true
+202,Aarogya General Hospital,Nagpur,Maharashtra,440010,true,true,true
+203,Shanti Superspeciality Hospital,Bhubaneswar,Odisha,751028,true,true,true
+204,Green Valley Heart and Ortho Institute,Bhubaneswar,Odisha,751011,false,false,true
+205,Unity Nursing Home,Bhubaneswar,Odisha,751015,true,true,true
+206,CityCare Nursing Home,Bhubaneswar,Odisha,751013,true,false,true
+207,Starlight Superspeciality Hospital,Bhubaneswar,Odisha,751004,true,false,true
+208,Pinnacle Superspeciality Hospital,Bhubaneswar,Odisha,751026,false,true,false
+209,Sunrise Superspeciality Hospital,Guwahati,Assam,781027,false,true,true
+210,Shanti Care Hospital,Guwahati,Assam,781028,true,true,true
+211,Silverline Health City,Guwahati,Assam,781009,false,false,true
+212,Sunrise Care Hospital,Guwahati,Assam,781020,true,true,true
+213,Harmony Medical Centre,Guwahati,Assam,781032,false,true,true
+214,Unity Heart and Ortho Institute,Guwahati,Assam,781040,false,true,true
+215,Starlight Medical Centre,Coimbatore,Tamil Nadu,641014,true,true,true
+216,Starlight Heart and Ortho Institute,Coimbatore,Tamil Nadu,641014,false,true,true
+217,Pinnacle Health City,Coimbatore,Tamil Nadu,641040,false,true,true
+218,Green Valley General Hospital,Coimbatore,Tamil Nadu,641027,false,false,true
+219,Sunrise Superspeciality Hospital,Coimbatore,Tamil Nadu,641038,true,true,true
+220,Sunrise Medical Centre,Coimbatore,Tamil Nadu,641020,false,true,true
+221,CityCare Medical Centre,Surat,Gujarat,395008,false,true,true
+222,Harmony Heart and Ortho Institute,Surat,Gujarat,395021,true,true,true
+223,Evergreen Heart and Ortho Institute,Surat,Gujarat,395016,false,true,true
+224,Orchid Nursing Home,Surat,Gujarat,395005,false,true,true
+225,Unity Care Hospital,Surat,Gujarat,395016,true,true,true
+226,Lotus Health City,Surat,Gujarat,395006,false,true,true
+227,Crescent General Hospital,Dehradun,Uttarakhand,248016,false,true,true
+228,Green Valley Health City,Dehradun,Uttarakhand,248004,true,true,true
+229,Shanti Medical Centre,Dehradun,Uttarakhand,248009,false,true,true
+230,Apex Superspeciality Hospital,Dehradun,Uttarakhand,248002,true,false,true
+231,Sunrise Multispeciality Hospital,Dehradun,Uttarakhand,248002,true,true,false
+232,CityCare Care Hospital,Dehradun,Uttarakhand,248006,true,true,true
+233,Sunrise Care Hospital,Pune,Maharashtra,411013,true,true,true
+234,Lakeshore Ortho Hospital,Kochi,Kerala,682013,true,true,true
+235,Deccan Lifeline Hospital,Pune,Maharashtra,411013,true,true,true
+236,Banjara Hills Medical Centre,Hyderabad,Telangana,500013,true,true,true
+237,Kalyani Nagar Surgical Hospital,Pune,Maharashtra,411013,true,true,true

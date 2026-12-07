@@ -1,0 +1,52 @@
+# Local stack: Postgres + pgvector, the FastAPI api and the Vite web app.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-secureshield}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secureshield}
+      POSTGRES_DB: ${POSTGRES_DB:-secureshield}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-secureshield}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-secureshield}:${POSTGRES_PASSWORD:-secureshield}@db:5432/${POSTGRES_DB:-secureshield}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./data:/app/data
+      - ./db:/app/db
+      - fastembed_cache:/tmp/fastembed_cache
+
+  web:
+    build: ./frontend
+    environment:
+      API_PROXY_TARGET: http://api:8000
+    depends_on:
+      - api
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - web_node_modules:/app/node_modules
+
+volumes:
+  pgdata:
+  fastembed_cache:
+  web_node_modules:

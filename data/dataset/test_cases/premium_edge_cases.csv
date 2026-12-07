@@ -1,0 +1,87 @@
+case_id,category,plan_id,cover_lakh,adult_ages,child_ages,addons,expected_status,expected_error,unrounded_plan_premium,plan_premium,online_discount,addons_total,total_payable,monthly_equivalent,notes
+PRE-0001,GOLDEN,OI-CB,10,"[35, 33]",[6],[],OK,,14883.00,14883,744,0,14139,1178,Acceptance #4 Kulkarni quote
+PRE-0002,GOLDEN,OI-CP,10,"[35, 33]",[6],[],OK,,19239.00,19239,962,0,18277,1523,Acceptance #4 Kulkarni quote
+PRE-0003,GOLDEN,BG-FS,10,"[35, 33]",[6],[],OK,,21417.00,21417,1071,0,20346,1696,Acceptance #4 Kulkarni quote
+PRE-0004,GOLDEN,HL-PH,10,"[35, 33]",[6],[],OK,,27951.00,27951,1398,0,26553,2213,Acceptance #4 Kulkarni quote
+PRE-0005,GOLDEN,BG-FS,20,"[35, 33]",[6],[],OK,,29947.50,29948,1497,0,28451,2371,"Acceptance #5: 29,947.50 rounds half up to 29,948"
+PRE-0006,GOLDEN,BG-FS,10,"[35, 33]",[6],"[""CRITICAL_ILLNESS"", ""PERSONAL_ACCIDENT""]",OK,,21417.00,21417,1071,2950,23296,1941,"Acceptance #7: total 23,296, monthly 1,941"
+PRE-0007,HALF_UP,OI-CB,10,"[36, 35]",[],[],OK,,15887.50,15888,794,0,15094,1258,unrounded 15887.5000 -> half up
+PRE-0008,HALF_UP,OI-CB,10,"[41, 40]",[],[],OK,,18429.50,18430,922,0,17508,1459,unrounded 18429.5000 -> half up
+PRE-0009,HALF_UP,OI-CB,10,"[46, 45]",[],[],OK,,22242.50,22243,1112,0,21131,1761,unrounded 22242.5000 -> half up
+PRE-0010,HALF_UP,OI-CB,10,"[36, 35]",[3],[],OK,,16912.50,16913,846,0,16067,1339,unrounded 16912.5000 -> half up
+PRE-0011,HALF_UP,OI-CB,10,"[41, 40]",[3],[],OK,,19618.50,19619,981,0,18638,1553,unrounded 19618.5000 -> half up
+PRE-0012,HALF_UP,OI-CB,10,"[46, 45]",[3],[],OK,,23677.50,23678,1184,0,22494,1875,unrounded 23677.5000 -> half up
+PRE-0013,HALF_UP,OI-CB,10,"[36, 35]","[3, 1]",[],OK,,17937.50,17938,897,0,17041,1420,unrounded 17937.5000 -> half up
+PRE-0014,HALF_UP,OI-CB,10,"[41, 40]","[3, 1]",[],OK,,20807.50,20808,1040,0,19768,1647,unrounded 20807.5000 -> half up
+PRE-0015,HALF_UP,OI-CB,10,"[46, 45]","[3, 1]",[],OK,,25112.50,25113,1256,0,23857,1988,unrounded 25112.5000 -> half up
+PRE-0016,HALF_UP,OI-CB,20,"[36, 35]",[],[],OK,,22087.50,22088,1104,0,20984,1749,unrounded 22087.5000 -> half up
+PRE-0017,HALF_UP,OI-CB,20,"[41, 40]",[],[],OK,,25621.50,25622,1281,0,24341,2028,unrounded 25621.5000 -> half up
+PRE-0018,HALF_UP,OI-CB,20,"[46, 45]",[],[],OK,,30922.50,30923,1546,0,29377,2448,unrounded 30922.5000 -> half up
+PRE-0019,HALF_UP,OI-CB,20,"[36, 35]",[3],[],OK,,23512.50,23513,1176,0,22337,1861,unrounded 23512.5000 -> half up
+PRE-0020,HALF_UP,OI-CB,20,"[41, 40]",[3],[],OK,,27274.50,27275,1364,0,25911,2159,unrounded 27274.5000 -> half up
+PRE-0021,HALF_UP,OI-CB,20,"[46, 45]",[3],[],OK,,32917.50,32918,1646,0,31272,2606,unrounded 32917.5000 -> half up
+PRE-0022,HALF_UP,OI-CB,20,"[36, 35]","[3, 1]",[],OK,,24937.50,24938,1247,0,23691,1974,unrounded 24937.5000 -> half up
+PRE-0023,HALF_UP,OI-CB,20,"[41, 40]","[3, 1]",[],OK,,28927.50,28928,1446,0,27482,2290,unrounded 28927.5000 -> half up
+PRE-0024,HALF_UP,OI-CB,20,"[46, 45]","[3, 1]",[],OK,,34912.50,34913,1746,0,33167,2764,unrounded 34912.5000 -> half up
+PRE-0025,HALF_UP,OI-CP,5,"[36, 35]",[],[],OK,,14337.50,14338,717,0,13621,1135,unrounded 14337.5000 -> half up
+PRE-0026,HALF_UP,OI-CP,5,"[41, 40]",[],[],OK,,16631.50,16632,832,0,15800,1317,unrounded 16631.5000 -> half up
+PRE-0027,HALF_UP,OI-CP,5,"[46, 45]",[],[],OK,,20072.50,20073,1004,0,19069,1589,unrounded 20072.5000 -> half up
+PRE-0028,HALF_UP,OI-CP,5,"[36, 35]",[3],[],OK,,15262.50,15263,763,0,14500,1208,unrounded 15262.5000 -> half up
+PRE-0029,HALF_UP,OI-CP,5,"[41, 40]",[3],[],OK,,17704.50,17705,885,0,16820,1402,unrounded 17704.5000 -> half up
+PRE-0030,HALF_UP,OI-CP,5,"[46, 45]",[3],[],OK,,21367.50,21368,1068,0,20300,1692,unrounded 21367.5000 -> half up
+PRE-0031,HALF_UP,OI-CP,5,"[36, 35]","[3, 1]",[],OK,,16187.50,16188,809,0,15379,1282,unrounded 16187.5000 -> half up
+PRE-0032,HALF_UP,OI-CP,5,"[41, 40]","[3, 1]",[],OK,,18777.50,18778,939,0,17839,1487,unrounded 18777.5000 -> half up
+PRE-0033,HALF_UP,OI-CP,5,"[46, 45]","[3, 1]",[],OK,,22662.50,22663,1133,0,21530,1794,unrounded 22662.5000 -> half up
+PRE-0034,HALF_UP,OI-CP,10,"[36, 35]",[],[],OK,,20537.50,20538,1027,0,19511,1626,unrounded 20537.5000 -> half up
+PRE-0035,HALF_UP,OI-CP,10,"[41, 40]",[],[],OK,,23823.50,23824,1191,0,22633,1886,unrounded 23823.5000 -> half up
+PRE-0036,HALF_UP,OI-CP,10,"[46, 45]",[],[],OK,,28752.50,28753,1438,0,27315,2276,unrounded 28752.5000 -> half up
+PRE-0037,HALF_UP,OI-CP,10,"[36, 35]",[3],[],OK,,21862.50,21863,1093,0,20770,1731,unrounded 21862.5000 -> half up
+PRE-0038,HALF_UP,OI-CP,10,"[41, 40]",[3],[],OK,,25360.50,25361,1268,0,24093,2008,unrounded 25360.5000 -> half up
+PRE-0039,HALF_UP,OI-CP,10,"[46, 45]",[3],[],OK,,30607.50,30608,1530,0,29078,2423,unrounded 30607.5000 -> half up
+PRE-0040,HALF_UP,OI-CP,10,"[36, 35]","[3, 1]",[],OK,,23187.50,23188,1159,0,22029,1836,unrounded 23187.5000 -> half up
+PRE-0041,HALF_UP,OI-CP,10,"[41, 40]","[3, 1]",[],OK,,26897.50,26898,1345,0,25553,2129,unrounded 26897.5000 -> half up
+PRE-0042,HALF_UP,OI-CP,10,"[46, 45]","[3, 1]",[],OK,,32462.50,32463,1623,0,30840,2570,unrounded 32462.5000 -> half up
+PRE-0043,HALF_UP,BG-FS,5,"[31, 30]",[],[],OK,,14151.50,14152,708,0,13444,1120,unrounded 14151.5000 -> half up
+PRE-0044,HALF_UP,BG-FS,5,"[31, 30]",[3],[],OK,,15064.50,15065,753,0,14312,1193,unrounded 15064.5000 -> half up
+PRE-0045,HALF_UP,BG-FS,5,"[31, 30]","[3, 1]",[],OK,,15977.50,15978,799,0,15179,1265,unrounded 15977.5000 -> half up
+PRE-0046,HALF_UP,BG-FS,10,"[36, 35]",[],[],OK,,22862.50,22863,1143,0,21720,1810,unrounded 22862.5000 -> half up
+PRE-0047,HALF_UP,BG-FS,10,"[41, 40]",[],[],OK,,26520.50,26521,1326,0,25195,2100,unrounded 26520.5000 -> half up
+PRE-0048,HALF_UP,BG-FS,10,"[46, 45]",[],[],OK,,32007.50,32008,1600,0,30408,2534,unrounded 32007.5000 -> half up
+PRE-0049,HALF_UP,BG-FS,10,"[36, 35]",[3],[],OK,,24337.50,24338,1217,0,23121,1927,unrounded 24337.5000 -> half up
+PRE-0050,HALF_UP,BG-FS,10,"[41, 40]",[3],[],OK,,28231.50,28232,1412,0,26820,2235,unrounded 28231.5000 -> half up
+PRE-0051,HALF_UP,BG-FS,10,"[46, 45]",[3],[],OK,,34072.50,34073,1704,0,32369,2697,unrounded 34072.5000 -> half up
+PRE-0052,HALF_UP,BG-FS,10,"[36, 35]","[3, 1]",[],OK,,25812.50,25813,1291,0,24522,2044,unrounded 25812.5000 -> half up
+PRE-0053,HALF_UP,BG-FS,10,"[41, 40]","[3, 1]",[],OK,,29942.50,29943,1497,0,28446,2371,unrounded 29942.5000 -> half up
+PRE-0054,HALF_UP,BG-FS,10,"[46, 45]","[3, 1]",[],OK,,36137.50,36138,1807,0,34331,2861,unrounded 36137.5000 -> half up
+PRE-0055,HALF_UP,BG-FS,20,"[31, 30]",[],[],OK,,28132.50,28133,1407,0,26726,2227,unrounded 28132.5000 -> half up
+PRE-0056,HALF_UP,BG-FS,20,"[31, 30]",[3],[],OK,,29947.50,29948,1497,0,28451,2371,unrounded 29947.5000 -> half up
+PRE-0057,HALF_UP,BG-FS,20,"[31, 30]","[3, 1]",[],OK,,31762.50,31763,1588,0,30175,2515,unrounded 31762.5000 -> half up
+PRE-0058,HALF_UP,HL-PH,10,"[36, 35]",[],[],OK,,29837.50,29838,1492,0,28346,2362,unrounded 29837.5000 -> half up
+PRE-0059,HALF_UP,HL-PH,10,"[41, 40]",[],[],OK,,34611.50,34612,1731,0,32881,2740,unrounded 34611.5000 -> half up
+PRE-0060,HALF_UP,HL-PH,10,"[46, 45]",[],[],OK,,41772.50,41773,2089,0,39684,3307,unrounded 41772.5000 -> half up
+PRE-0061,HALF_UP,HL-PH,10,"[36, 35]",[3],[],OK,,31762.50,31763,1588,0,30175,2515,unrounded 31762.5000 -> half up
+PRE-0062,HALF_UP,HL-PH,10,"[41, 40]",[3],[],OK,,36844.50,36845,1842,0,35003,2917,unrounded 36844.5000 -> half up
+PRE-0063,HALF_UP,HL-PH,10,"[46, 45]",[3],[],OK,,44467.50,44468,2223,0,42245,3520,unrounded 44467.5000 -> half up
+PRE-0064,HALF_UP,HL-PH,10,"[36, 35]","[3, 1]",[],OK,,33687.50,33688,1684,0,32004,2667,unrounded 33687.5000 -> half up
+PRE-0065,HALF_UP,HL-PH,10,"[41, 40]","[3, 1]",[],OK,,39077.50,39078,1954,0,37124,3094,unrounded 39077.5000 -> half up
+PRE-0066,HALF_UP,HL-PH,10,"[46, 45]","[3, 1]",[],OK,,47162.50,47163,2358,0,44805,3734,unrounded 47162.5000 -> half up
+PRE-0067,AGE_BAND_BOUNDARY,BG-FS,10,[30],[],[],OK,,11800.00,11800,590,0,11210,934,eldest exactly 30
+PRE-0068,AGE_BAND_BOUNDARY,BG-FS,10,[31],[],[],OK,,12980.00,12980,649,0,12331,1028,eldest exactly 31
+PRE-0069,AGE_BAND_BOUNDARY,BG-FS,10,[35],[],[],OK,,12980.00,12980,649,0,12331,1028,eldest exactly 35
+PRE-0070,AGE_BAND_BOUNDARY,BG-FS,10,[36],[],[],OK,,14750.00,14750,738,0,14012,1168,eldest exactly 36
+PRE-0071,AGE_BAND_BOUNDARY,BG-FS,10,[40],[],[],OK,,14750.00,14750,738,0,14012,1168,eldest exactly 40
+PRE-0072,AGE_BAND_BOUNDARY,BG-FS,10,[41],[],[],OK,,17110.00,17110,856,0,16254,1355,eldest exactly 41
+PRE-0073,AGE_BAND_BOUNDARY,BG-FS,10,[45],[],[],OK,,17110.00,17110,856,0,16254,1355,eldest exactly 45
+PRE-0074,AGE_BAND_BOUNDARY,BG-FS,10,[46],[],[],OK,,20650.00,20650,1033,0,19617,1635,eldest exactly 46
+PRE-0075,AGE_BAND_BOUNDARY,BG-FS,10,[50],[],[],OK,,20650.00,20650,1033,0,19617,1635,eldest exactly 50
+PRE-0076,AGE_BAND_BOUNDARY,BG-FS,10,[51],[],[],AGE_BAND_NOT_RATED,Eldest age 51 has no age band in the doc rating table (bands stop at 50),,,,,,,eldest exactly 51
+PRE-0077,CHILD_IS_ELDEST,OI-CP,10,"[22, 20]",[25],[],OK,,17490.00,17490,875,0,16615,1385,child 25 older than both adults: age band uses the eldest member (child)
+PRE-0078,INVALID,BG-FS,10,[],[8],[],INVALID_MEMBERS,At least one adult is required,,,,,,,no adult
+PRE-0079,INVALID,BG-FS,10,"[40, 38, 70]",[],[],INVALID_MEMBERS,At most two adults (self and spouse),,,,,,,three adults (parents not supported)
+PRE-0080,INVALID,BG-FS,10,"[40, 38]","[10, 8, 5]",[],INVALID_MEMBERS,At most two children can be covered,,,,,,,three children
+PRE-0081,NOT_OFFERED,HL-PH,5,[35],[],[],PLAN_COVER_NOT_OFFERED,Premier Health is not offered at INR 5 lakh,,,,,,,Premier Health has no 5 lakh option
+PRE-0082,NOT_RATED,BG-FS,25,[35],[],[],COVER_NOT_RATED,"Only 5, 10 or 20 lakh are rated; above 20 lakh goes to underwriting",,,,,,,cover above 20 lakh is not rated; triggers underwriting referral
+PRE-0083,NOT_RATED,BG-FS,3,[35],[],[],COVER_NOT_RATED,"Only 5, 10 or 20 lakh are rated; above 20 lakh goes to underwriting",,,,,,,cover below 5 lakh not offered
+PRE-0084,NOT_RATED,BG-FS,10,[38],[7],[],FAMILY_TYPE_NOT_RATED,Family type 1 adult and 1 child (EXT) has no factor in the doc rating table,,,,,,,single adult with a child: family type not in doc table
+PRE-0085,NOT_RATED,OI-CB,10,"[55, 52]",[],[],AGE_BAND_NOT_RATED,Eldest age 55 has no age band in the doc rating table (bands stop at 50),,,,,,,eldest 55: age band not in doc table
+PRE-0086,ADDONS,OI-CB,5,[25],[],"[""CRITICAL_ILLNESS"", ""PERSONAL_ACCIDENT"", ""OPD""]",OK,,5600.00,5600,280,4350,9670,806,all three add-ons on the cheapest quote

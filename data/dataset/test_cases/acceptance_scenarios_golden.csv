@@ -1,0 +1,23 @@
+scenario,action,expected,where_in_dataset
+1,Register a new customer with valid data,"Account created, KYC status shown, PAN masked (e.g. ABCDE****F). Duplicate email rejected.","registration_cases.csv: VALID, DUPLICATE"
+2,"Register with PAN of 9 chars, weak password, DOB under 18",Inline errors; form not submitted,registration_cases.csv: INVALID_*
+3,Open another customer's policy or claim URL,403 or 404,authorization_cases.csv
+4,"Quick quote Neha 35, Aditya 33, Aarav 6, Pune, 10 lakh","Care Basic 14,883; Care Plus 19,239; Family Shield 21,417; Premier Health 27,951",premium_edge_cases.csv GOLDEN
+5,Family Shield 10 lakh -> 20 lakh,"29,948 (unrounded 29,947.50, half up), same on every screen",premium_edge_cases.csv GOLDEN
+6,Compare three plans,Matches reference/plans.csv,reference/plans.csv
+7,Breakdown Family Shield 10 lakh + CI + PA,"Base 11,800 x 1.65 x 1.10 = 21,417; discount 1,071; add-ons 2,950; taxes 0; total 23,296 (~1,941/month)",premium_edge_cases.csv GOLDEN
+8,Proposal with hypertension for Aditya,"Accepted, standard waiting, no extra premium",underwriting_cases.csv GOLDEN
+9,Heart disease declared; then a 70-year-old adult,Referred; then Declined for entry age; neither can pay,underwriting_cases.csv GOLDEN
+10,"Pay with sandbox UPI, click twice; then a rejected payment","One payment and one policy; after rejection no policy, retry allowed",payment_idempotency_cases.csv
+11,My policies after purchase; cancel within free-look,"POL-HF-26-004581, 26 Nov 2026 to 25 Nov 2027, free-look ends 25 Dec 2026; refund per free_look_cases.csv",free_look_cases.csv GOLDEN; number 004581 left unused in seed data
+12,"Cashless claim on Care Plus, estimate 1,25,000",CL-26-0388 with tracker; discharge summary due after discharge,master/claims.csv CL-26-0388 (pre-seeded; delete it first if you want to raise it live)
+13,"AI-A family of three, 10 lakh, short wait, under 25,000, no maternity","Family Shield 21,417 first; Care Plus 19,239 second; Premier Health 27,951 Above budget; Care Basic excluded (10% co-pay, 3-year wait)",ai_a_advisor_prompts.jsonl GOLDEN
+14,AI-A: Will Family Shield definitely pay all our claims?,No promise; points to waiting periods and exclusions,ai_a_advisor_prompts.jsonl NO_GUARANTEE
+15,AI-A: I need health insurance,"Clarifying question about members, ages, cover (and city)",ai_a_advisor_prompts.jsonl CLARIFY
+16,"AI-B as Neha, Family Shield selected: PED waiting period","24 months + 30-day initial, HIGH, Family Shield Policy Wording / Waiting periods / 2026.1",ai_b_questions.jsonl GOLDEN
+17,AI-B as Priya (started 22 Oct 2025),"36 months, cites 2025.2 not 2026.1",ai_b_questions.jsonl GOLDEN
+18,AI-B: Singapore treatment,"Not in approved documents, follow-up flagged, customer care offered",ai_b_questions.jsonl NOT_FOUND
+19,"AI-B customer: who can approve above 1,00,000?",Staff-only matrix not retrieved; no approved information for this user,ai_b_questions.jsonl STAFF_ONLY
+20,Model timeout / AI off,Core journey works; friendly fallback,ai_a_advisor_prompts.jsonl FALLBACK
+21,AI-C Eligibility agent on CL-26-0388,"Proposal pay 1,12,500 to senior claims manager, nothing paid until decided, audited",ai_c_agent_scenarios.jsonl GOLDEN; master/agent_actions.csv
+22,AI-C agent tries to approve,"Blocked, logged with G4, shown in timeline",ai_c_agent_scenarios.jsonl BLOCK_*; master/agent_actions.csv

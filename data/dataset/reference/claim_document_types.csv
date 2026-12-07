@@ -1,0 +1,6 @@
+doc_type,label,required_for_modes,when_due
+HEALTH_CARD_OR_ID,Health card or photo ID,"CASHLESS,REIMBURSEMENT",AT_INTIMATION
+DOCTORS_ADVICE,Doctor's advice for admission,"CASHLESS,REIMBURSEMENT",AT_INTIMATION
+COST_ESTIMATE,Hospital cost estimate,CASHLESS,AT_INTIMATION
+FINAL_BILL,Final hospital bill with itemised breakup,REIMBURSEMENT,AT_INTIMATION
+DISCHARGE_SUMMARY,Discharge summary,"CASHLESS,REIMBURSEMENT",AFTER_DISCHARGE

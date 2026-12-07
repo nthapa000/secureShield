@@ -1,0 +1,13 @@
+condition_code,label,serious_refer_if_within_5y
+HYPERTENSION,Hypertension (high blood pressure),false
+DIABETES_TYPE2,Type 2 diabetes,false
+THYROID_DISORDER,Thyroid disorder,false
+ASTHMA,Asthma,false
+OSTEOARTHRITIS_KNEE,Knee osteoarthritis,false
+HIGH_CHOLESTEROL,High cholesterol,false
+PCOS,Polycystic ovary syndrome,false
+MIGRAINE,Migraine,false
+CANCER,Cancer,true
+HEART_DISEASE,Heart disease,true
+KIDNEY_DISEASE,Kidney disease,true
+HIV,HIV,true

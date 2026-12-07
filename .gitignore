@@ -1,0 +1,82 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node and frontend
+node_modules/
+.next/
+.vite/
+coverage/
+*.log
+npm-debug.log*
+
+# Java (if used)
+target/
+*.class
+.gradle/
+
+# Data, dumps and outputs (keep only small, intended fixtures)
+*.sqlite
+*.db
+*.dump
+data/raw/
+data/out/
+reports/out/
+
+# AI / LLM artefacts (never commit weights, caches, vector stores or raw prompt logs)
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+models/
+.cache/
+.huggingface/
+vectorstore/
+*.faiss
+chroma/
+llm_logs/
+evals/out/
+
+# IDE and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# SecureShield stack additions
+# Uploaded claim documents (local disk instead of an object store, MAIN_PLAN §4)
+data/uploads/
+# fastembed model cache (embedding and rerank models download here)
+.fastembed_cache/
+fastembed_cache/
+# Eval output under the backend folder
+backend/evals/out/
+# Postgres volume if mounted locally
+pgdata/
+# Playwright and test reports
+playwright-report/
+test-results/
+
+# Raw dataset archive; the needed subset is unpacked in data/dataset
+SecureShield_Dataset.zip

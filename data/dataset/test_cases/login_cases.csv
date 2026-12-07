@@ -1,0 +1,952 @@
+case_id,identifier,password,account_status,role,scenario,expected_result,expected_message,expected_home,notes
+LOG-00001,rashmi.dubey@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00002,RASHMI.DUBEY@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00003,  rashmi.dubey@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00004,8471535020,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00005,rashmi.dubey@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00006,rashmi.dubey@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00007,harleen.kamath11606@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00008,HARLEEN.KAMATH11606@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00009,  harleen.kamath11606@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00010,8290119763,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00011,harleen.kamath11606@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00012,harleen.kamath11606@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00013,tushar.dsouza@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00014,TUSHAR.DSOUZA@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00015,  tushar.dsouza@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00016,9288875619,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00017,tushar.dsouza@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00018,tushar.dsouza@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00019,srinivas.verma1375@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00020,SRINIVAS.VERMA1375@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00021,  srinivas.verma1375@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00022,7735902278,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00023,srinivas.verma1375@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00024,srinivas.verma1375@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00025,arjun.khan@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00026,ARJUN.KHAN@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00027,  arjun.khan@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00028,7109409761,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00029,arjun.khan@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00030,arjun.khan@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00031,pari.ghosh@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00032,PARI.GHOSH@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00033,  pari.ghosh@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00034,9906703291,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00035,pari.ghosh@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00036,pari.ghosh@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00037,kunal.rao10738@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00038,KUNAL.RAO10738@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00039,  kunal.rao10738@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00040,6400851908,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00041,kunal.rao10738@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00042,kunal.rao10738@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00043,vandana.tiwari@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00044,VANDANA.TIWARI@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00045,  vandana.tiwari@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00046,8907134587,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00047,vandana.tiwari@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00048,vandana.tiwari@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00049,fatima.chopra18980@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00050,FATIMA.CHOPRA18980@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00051,  fatima.chopra18980@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00052,9661763659,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00053,fatima.chopra18980@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00054,fatima.chopra18980@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00055,aadhya.gaikwad@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00056,AADHYA.GAIKWAD@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00057,  aadhya.gaikwad@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00058,6339190632,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00059,aadhya.gaikwad@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00060,aadhya.gaikwad@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00061,sneha.bhat16164@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00062,SNEHA.BHAT16164@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00063,  sneha.bhat16164@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00064,6762046659,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00065,sneha.bhat16164@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00066,sneha.bhat16164@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00067,rohan.sharma17627@example.com,Demo@1234,LOCKED,CUSTOMER,email+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00068,ROHAN.SHARMA17627@EXAMPLE.COM,Demo@1234,LOCKED,CUSTOMER,email upper-case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00069,  rohan.sharma17627@example.com ,Demo@1234,LOCKED,CUSTOMER,email with spaces,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00070,7296992896,Demo@1234,LOCKED,CUSTOMER,mobile+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00071,rohan.sharma17627@example.com,Demo@12345,LOCKED,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00072,rohan.sharma17627@example.com,demo@1234,LOCKED,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00073,rahul.reddy@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00074,RAHUL.REDDY@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00075,  rahul.reddy@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00076,8599858531,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00077,rahul.reddy@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00078,rahul.reddy@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00079,divya.hegde15282@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00080,DIVYA.HEGDE15282@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00081,  divya.hegde15282@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00082,9390616837,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00083,divya.hegde15282@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00084,divya.hegde15282@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00085,saanvi.raman@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00086,SAANVI.RAMAN@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00087,  saanvi.raman@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00088,9688179105,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00089,saanvi.raman@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00090,saanvi.raman@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00091,rahul.rathore16056@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00092,RAHUL.RATHORE16056@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00093,  rahul.rathore16056@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00094,9478606169,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00095,rahul.rathore16056@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00096,rahul.rathore16056@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00097,arnav.mukherjee@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00098,ARNAV.MUKHERJEE@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00099,  arnav.mukherjee@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00100,9163468248,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00101,arnav.mukherjee@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00102,arnav.mukherjee@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00103,ishaan.agarwal16996@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00104,ISHAAN.AGARWAL16996@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00105,  ishaan.agarwal16996@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00106,9613946212,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00107,ishaan.agarwal16996@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00108,ishaan.agarwal16996@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00109,rohan.pandey13658@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00110,ROHAN.PANDEY13658@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00111,  rohan.pandey13658@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00112,7651240194,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00113,rohan.pandey13658@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00114,rohan.pandey13658@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00115,gurpreet.choudhary@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00116,GURPREET.CHOUDHARY@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00117,  gurpreet.choudhary@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00118,8295297935,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00119,gurpreet.choudhary@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00120,gurpreet.choudhary@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00121,omkar.pandey8234@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00122,OMKAR.PANDEY8234@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00123,  omkar.pandey8234@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00124,9308524326,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00125,omkar.pandey8234@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00126,omkar.pandey8234@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00127,ananya.yadav4719@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00128,ANANYA.YADAV4719@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00129,  ananya.yadav4719@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00130,8406204378,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00131,ananya.yadav4719@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00132,ananya.yadav4719@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00133,nandini.kurup@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00134,NANDINI.KURUP@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00135,  nandini.kurup@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00136,7091757190,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00137,nandini.kurup@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00138,nandini.kurup@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00139,nandini.mukherjee20102@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00140,NANDINI.MUKHERJEE20102@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00141,  nandini.mukherjee20102@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00142,7797299489,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00143,nandini.mukherjee20102@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00144,nandini.mukherjee20102@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00145,yash.raman15142@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00146,YASH.RAMAN15142@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00147,  yash.raman15142@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00148,9279916256,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00149,yash.raman15142@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00150,yash.raman15142@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00151,payal.chauhan15349@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00152,PAYAL.CHAUHAN15349@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00153,  payal.chauhan15349@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00154,9175072043,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00155,payal.chauhan15349@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00156,payal.chauhan15349@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00157,ira.mishra20075@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00158,IRA.MISHRA20075@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00159,  ira.mishra20075@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00160,7206675242,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00161,ira.mishra20075@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00162,ira.mishra20075@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00163,sameer.rao24695@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00164,SAMEER.RAO24695@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00165,  sameer.rao24695@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00166,6942778321,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00167,sameer.rao24695@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00168,sameer.rao24695@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00169,karthik.sandhu8010@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00170,KARTHIK.SANDHU8010@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00171,  karthik.sandhu8010@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00172,7349685388,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00173,karthik.sandhu8010@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00174,karthik.sandhu8010@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00175,asha.krishnan@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00176,ASHA.KRISHNAN@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00177,  asha.krishnan@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00178,7038453506,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00179,asha.krishnan@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00180,asha.krishnan@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00181,uma.krishnan@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00182,UMA.KRISHNAN@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00183,  uma.krishnan@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00184,8543463811,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00185,uma.krishnan@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00186,uma.krishnan@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00187,abhishek.srivastava8020@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00188,ABHISHEK.SRIVASTAVA8020@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00189,  abhishek.srivastava8020@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00190,7269295734,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00191,abhishek.srivastava8020@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00192,abhishek.srivastava8020@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00193,gayatri.sandhu23421@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00194,GAYATRI.SANDHU23421@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00195,  gayatri.sandhu23421@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00196,6335679935,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00197,gayatri.sandhu23421@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00198,gayatri.sandhu23421@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00199,isha.mishra@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00200,ISHA.MISHRA@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00201,  isha.mishra@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00202,6607377090,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00203,isha.mishra@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00204,isha.mishra@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00205,riya.krishnan20824@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00206,RIYA.KRISHNAN20824@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00207,  riya.krishnan20824@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00208,7552472874,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00209,riya.krishnan20824@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00210,riya.krishnan20824@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00211,joseph.tiwari@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00212,JOSEPH.TIWARI@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00213,  joseph.tiwari@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00214,8653440810,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00215,joseph.tiwari@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00216,joseph.tiwari@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00217,gayatri.hegde4372@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00218,GAYATRI.HEGDE4372@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00219,  gayatri.hegde4372@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00220,7536901001,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00221,gayatri.hegde4372@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00222,gayatri.hegde4372@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00223,vivek.raman3434@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00224,VIVEK.RAMAN3434@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00225,  vivek.raman3434@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00226,7572653890,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00227,vivek.raman3434@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00228,vivek.raman3434@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00229,priya.naidu23755@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00230,PRIYA.NAIDU23755@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00231,  priya.naidu23755@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00232,7081453790,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00233,priya.naidu23755@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00234,priya.naidu23755@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00235,karthik.gaikwad@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00236,KARTHIK.GAIKWAD@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00237,  karthik.gaikwad@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00238,9661835469,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00239,karthik.gaikwad@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00240,karthik.gaikwad@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00241,myra.krishnan24843@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00242,MYRA.KRISHNAN24843@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00243,  myra.krishnan24843@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00244,8228101201,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00245,myra.krishnan24843@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00246,myra.krishnan24843@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00247,yash.dubey22517@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00248,YASH.DUBEY22517@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00249,  yash.dubey22517@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00250,6764374684,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00251,yash.dubey22517@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00252,yash.dubey22517@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00253,faisal.rathore23710@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00254,FAISAL.RATHORE23710@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00255,  faisal.rathore23710@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00256,9023274148,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00257,faisal.rathore23710@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00258,faisal.rathore23710@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00259,varun.ghosh3858@example.com,Demo@1234,DEACTIVATED,CUSTOMER,email+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00260,VARUN.GHOSH3858@EXAMPLE.COM,Demo@1234,DEACTIVATED,CUSTOMER,email upper-case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00261,  varun.ghosh3858@example.com ,Demo@1234,DEACTIVATED,CUSTOMER,email with spaces,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00262,9239915753,Demo@1234,DEACTIVATED,CUSTOMER,mobile+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00263,varun.ghosh3858@example.com,Demo@12345,DEACTIVATED,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00264,varun.ghosh3858@example.com,demo@1234,DEACTIVATED,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00265,pranav.shetty13103@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00266,PRANAV.SHETTY13103@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00267,  pranav.shetty13103@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00268,7279944197,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00269,pranav.shetty13103@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00270,pranav.shetty13103@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00271,rahul.deshpande@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00272,RAHUL.DESHPANDE@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00273,  rahul.deshpande@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00274,7060450189,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00275,rahul.deshpande@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00276,rahul.deshpande@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00277,neha.pillai@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00278,NEHA.PILLAI@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00279,  neha.pillai@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00280,8966604233,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00281,neha.pillai@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00282,neha.pillai@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00283,rohan.menon19872@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00284,ROHAN.MENON19872@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00285,  rohan.menon19872@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00286,6411427075,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00287,rohan.menon19872@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00288,rohan.menon19872@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00289,keerthi.dsouza20879@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00290,KEERTHI.DSOUZA20879@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00291,  keerthi.dsouza20879@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00292,9843151371,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00293,keerthi.dsouza20879@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00294,keerthi.dsouza20879@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00295,suresh.ghosh@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00296,SURESH.GHOSH@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00297,  suresh.ghosh@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00298,9845077501,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00299,suresh.ghosh@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00300,suresh.ghosh@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00301,varun.chopra24775@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00302,VARUN.CHOPRA24775@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00303,  varun.chopra24775@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00304,9890802315,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00305,varun.chopra24775@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00306,varun.chopra24775@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00307,shaurya.jadhav16502@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00308,SHAURYA.JADHAV16502@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00309,  shaurya.jadhav16502@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00310,7127981800,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00311,shaurya.jadhav16502@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00312,shaurya.jadhav16502@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00313,tanvi.patil9889@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00314,TANVI.PATIL9889@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00315,  tanvi.patil9889@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00316,8107245276,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00317,tanvi.patil9889@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00318,tanvi.patil9889@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00319,ritu.thakur@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00320,RITU.THAKUR@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00321,  ritu.thakur@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00322,7230780577,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00323,ritu.thakur@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00324,ritu.thakur@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00325,yash.pawar3526@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00326,YASH.PAWAR3526@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00327,  yash.pawar3526@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00328,9297324169,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00329,yash.pawar3526@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00330,yash.pawar3526@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00331,deepak.bhatt17614@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00332,DEEPAK.BHATT17614@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00333,  deepak.bhatt17614@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00334,6284490834,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00335,deepak.bhatt17614@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00336,deepak.bhatt17614@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00337,vihaan.bhatt6773@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00338,VIHAAN.BHATT6773@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00339,  vihaan.bhatt6773@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00340,9542967315,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00341,vihaan.bhatt6773@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00342,vihaan.bhatt6773@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00343,manish.ghosh@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00344,MANISH.GHOSH@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00345,  manish.ghosh@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00346,9592702730,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00347,manish.ghosh@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00348,manish.ghosh@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00349,madhuri.deshpande3272@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00350,MADHURI.DESHPANDE3272@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00351,  madhuri.deshpande3272@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00352,7106686429,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00353,madhuri.deshpande3272@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00354,madhuri.deshpande3272@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00355,nisha.subramanian@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00356,NISHA.SUBRAMANIAN@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00357,  nisha.subramanian@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00358,8839647630,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00359,nisha.subramanian@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00360,nisha.subramanian@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00361,arnav.saxena21958@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00362,ARNAV.SAXENA21958@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00363,  arnav.saxena21958@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00364,9178173260,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00365,arnav.saxena21958@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00366,arnav.saxena21958@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00367,pari.banerjee10937@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00368,PARI.BANERJEE10937@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00369,  pari.banerjee10937@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00370,6759806959,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00371,pari.banerjee10937@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00372,pari.banerjee10937@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00373,gayatri.gaikwad23281@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00374,GAYATRI.GAIKWAD23281@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00375,  gayatri.gaikwad23281@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00376,9397387808,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00377,gayatri.gaikwad23281@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00378,gayatri.gaikwad23281@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00379,naveen.varghese@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00380,NAVEEN.VARGHESE@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00381,  naveen.varghese@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00382,7152635420,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00383,naveen.varghese@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00384,naveen.varghese@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00385,tushar.khan@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00386,TUSHAR.KHAN@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00387,  tushar.khan@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00388,8238659329,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00389,tushar.khan@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00390,tushar.khan@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00391,omkar.saxena@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00392,OMKAR.SAXENA@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00393,  omkar.saxena@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00394,8361112325,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00395,omkar.saxena@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00396,omkar.saxena@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00397,megha.verma@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00398,MEGHA.VERMA@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00399,  megha.verma@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00400,7442038478,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00401,megha.verma@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00402,megha.verma@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00403,diya.shah20352@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00404,DIYA.SHAH20352@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00405,  diya.shah20352@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00406,7752870062,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00407,diya.shah20352@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00408,diya.shah20352@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00409,madhuri.bhat@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00410,MADHURI.BHAT@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00411,  madhuri.bhat@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00412,9091634515,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00413,madhuri.bhat@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00414,madhuri.bhat@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00415,manish.nair@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00416,MANISH.NAIR@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00417,  manish.nair@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00418,7932248537,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00419,manish.nair@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00420,manish.nair@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00421,reyansh.agarwal4058@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00422,REYANSH.AGARWAL4058@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00423,  reyansh.agarwal4058@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00424,7478821518,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00425,reyansh.agarwal4058@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00426,reyansh.agarwal4058@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00427,kavya.srivastava@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00428,KAVYA.SRIVASTAVA@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00429,  kavya.srivastava@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00430,6226267214,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00431,kavya.srivastava@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00432,kavya.srivastava@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00433,aditi.sandhu15136@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00434,ADITI.SANDHU15136@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00435,  aditi.sandhu15136@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00436,9630451558,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00437,aditi.sandhu15136@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00438,aditi.sandhu15136@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00439,jyoti.varghese@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00440,JYOTI.VARGHESE@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00441,  jyoti.varghese@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00442,6801967092,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00443,jyoti.varghese@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00444,jyoti.varghese@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00445,prakash.verma@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00446,PRAKASH.VERMA@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00447,  prakash.verma@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00448,6686774637,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00449,prakash.verma@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00450,prakash.verma@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00451,kabir.jadhav18901@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00452,KABIR.JADHAV18901@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00453,  kabir.jadhav18901@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00454,7387894138,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00455,kabir.jadhav18901@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00456,kabir.jadhav18901@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00457,kiara.varghese10058@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00458,KIARA.VARGHESE10058@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00459,  kiara.varghese10058@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00460,7084902907,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00461,kiara.varghese10058@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00462,kiara.varghese10058@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00463,vihaan.iyer18642@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00464,VIHAAN.IYER18642@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00465,  vihaan.iyer18642@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00466,8660806300,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00467,vihaan.iyer18642@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00468,vihaan.iyer18642@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00469,harleen.bose@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00470,HARLEEN.BOSE@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00471,  harleen.bose@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00472,8486128451,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00473,harleen.bose@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00474,harleen.bose@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00475,siddharth.gaikwad11628@example.com,Demo@1234,LOCKED,CUSTOMER,email+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00476,SIDDHARTH.GAIKWAD11628@EXAMPLE.COM,Demo@1234,LOCKED,CUSTOMER,email upper-case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00477,  siddharth.gaikwad11628@example.com ,Demo@1234,LOCKED,CUSTOMER,email with spaces,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00478,6584275786,Demo@1234,LOCKED,CUSTOMER,mobile+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00479,siddharth.gaikwad11628@example.com,Demo@12345,LOCKED,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00480,siddharth.gaikwad11628@example.com,demo@1234,LOCKED,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00481,radha.nair@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00482,RADHA.NAIR@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00483,  radha.nair@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00484,6171998418,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00485,radha.nair@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00486,radha.nair@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00487,rajesh.shinde11625@example.com,Demo@1234,DEACTIVATED,CUSTOMER,email+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00488,RAJESH.SHINDE11625@EXAMPLE.COM,Demo@1234,DEACTIVATED,CUSTOMER,email upper-case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00489,  rajesh.shinde11625@example.com ,Demo@1234,DEACTIVATED,CUSTOMER,email with spaces,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00490,7956906739,Demo@1234,DEACTIVATED,CUSTOMER,mobile+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00491,rajesh.shinde11625@example.com,Demo@12345,DEACTIVATED,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00492,rajesh.shinde11625@example.com,demo@1234,DEACTIVATED,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00493,saurabh.varghese8056@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00494,SAURABH.VARGHESE8056@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00495,  saurabh.varghese8056@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00496,7392870257,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00497,saurabh.varghese8056@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00498,saurabh.varghese8056@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00499,navya.rao@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00500,NAVYA.RAO@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00501,  navya.rao@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00502,6968631035,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00503,navya.rao@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00504,navya.rao@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00505,saanvi.pawar5750@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00506,SAANVI.PAWAR5750@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00507,  saanvi.pawar5750@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00508,9942022045,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00509,saanvi.pawar5750@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00510,saanvi.pawar5750@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00511,divya.tiwari@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00512,DIVYA.TIWARI@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00513,  divya.tiwari@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00514,8921049665,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00515,divya.tiwari@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00516,divya.tiwari@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00517,aanya.das21243@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00518,AANYA.DAS21243@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00519,  aanya.das21243@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00520,8098469346,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00521,aanya.das21243@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00522,aanya.das21243@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00523,manish.shetty@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00524,MANISH.SHETTY@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00525,  manish.shetty@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00526,8835054712,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00527,manish.shetty@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00528,manish.shetty@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00529,harsh.sharma@example.com,Demo@1234,LOCKED,CUSTOMER,email+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00530,HARSH.SHARMA@EXAMPLE.COM,Demo@1234,LOCKED,CUSTOMER,email upper-case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00531,  harsh.sharma@example.com ,Demo@1234,LOCKED,CUSTOMER,email with spaces,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00532,6703120737,Demo@1234,LOCKED,CUSTOMER,mobile+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00533,harsh.sharma@example.com,Demo@12345,LOCKED,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00534,harsh.sharma@example.com,demo@1234,LOCKED,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00535,hemant.banerjee@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00536,HEMANT.BANERJEE@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00537,  hemant.banerjee@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00538,8664080682,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00539,hemant.banerjee@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00540,hemant.banerjee@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00541,sunita.thakur15515@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00542,SUNITA.THAKUR15515@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00543,  sunita.thakur15515@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00544,6525583531,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00545,sunita.thakur15515@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00546,sunita.thakur15515@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00547,lokesh.chopra2361@example.com,Demo@1234,LOCKED,CUSTOMER,email+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00548,LOKESH.CHOPRA2361@EXAMPLE.COM,Demo@1234,LOCKED,CUSTOMER,email upper-case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00549,  lokesh.chopra2361@example.com ,Demo@1234,LOCKED,CUSTOMER,email with spaces,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00550,7069813848,Demo@1234,LOCKED,CUSTOMER,mobile+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00551,lokesh.chopra2361@example.com,Demo@12345,LOCKED,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00552,lokesh.chopra2361@example.com,demo@1234,LOCKED,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00553,simran.bhat@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00554,SIMRAN.BHAT@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00555,  simran.bhat@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00556,6701634531,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00557,simran.bhat@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00558,simran.bhat@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00559,joseph.chauhan23246@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00560,JOSEPH.CHAUHAN23246@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00561,  joseph.chauhan23246@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00562,6863163103,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00563,joseph.chauhan23246@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00564,joseph.chauhan23246@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00565,imran.choudhary18924@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00566,IMRAN.CHOUDHARY18924@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00567,  imran.choudhary18924@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00568,7033194988,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00569,imran.choudhary18924@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00570,imran.choudhary18924@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00571,yash.joshi19839@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00572,YASH.JOSHI19839@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00573,  yash.joshi19839@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00574,6899280538,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00575,yash.joshi19839@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00576,yash.joshi19839@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00577,arjun.shinde16766@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00578,ARJUN.SHINDE16766@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00579,  arjun.shinde16766@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00580,6435229164,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00581,arjun.shinde16766@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00582,arjun.shinde16766@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00583,megha.mukherjee12956@example.com,Demo@1234,LOCKED,CUSTOMER,email+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00584,MEGHA.MUKHERJEE12956@EXAMPLE.COM,Demo@1234,LOCKED,CUSTOMER,email upper-case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00585,  megha.mukherjee12956@example.com ,Demo@1234,LOCKED,CUSTOMER,email with spaces,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00586,9397881866,Demo@1234,LOCKED,CUSTOMER,mobile+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00587,megha.mukherjee12956@example.com,Demo@12345,LOCKED,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00588,megha.mukherjee12956@example.com,demo@1234,LOCKED,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00589,sakshi.kurup@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00590,SAKSHI.KURUP@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00591,  sakshi.kurup@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00592,9858779780,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00593,sakshi.kurup@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00594,sakshi.kurup@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00595,nikhil.gill24598@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00596,NIKHIL.GILL24598@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00597,  nikhil.gill24598@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00598,7819151809,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00599,nikhil.gill24598@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00600,nikhil.gill24598@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00601,rohan.thomas10500@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00602,ROHAN.THOMAS10500@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00603,  rohan.thomas10500@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00604,9760247291,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00605,rohan.thomas10500@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00606,rohan.thomas10500@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00607,sunil.pillai@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00608,SUNIL.PILLAI@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00609,  sunil.pillai@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00610,6276856660,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00611,sunil.pillai@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00612,sunil.pillai@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00613,kavita.shah17645@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00614,KAVITA.SHAH17645@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00615,  kavita.shah17645@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00616,8807782487,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00617,kavita.shah17645@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00618,kavita.shah17645@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00619,rohan.krishnan@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00620,ROHAN.KRISHNAN@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00621,  rohan.krishnan@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00622,9170501815,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00623,rohan.krishnan@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00624,rohan.krishnan@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00625,meera.kulkarni@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00626,MEERA.KULKARNI@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00627,  meera.kulkarni@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00628,7147677611,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00629,meera.kulkarni@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00630,meera.kulkarni@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00631,riya.naidu@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00632,RIYA.NAIDU@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00633,  riya.naidu@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00634,7655608329,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00635,riya.naidu@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00636,riya.naidu@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00637,manish.chatterjee19762@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00638,MANISH.CHATTERJEE19762@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00639,  manish.chatterjee19762@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00640,7699795502,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00641,manish.chatterjee19762@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00642,manish.chatterjee19762@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00643,faisal.joshi22232@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00644,FAISAL.JOSHI22232@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00645,  faisal.joshi22232@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00646,6208565616,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00647,faisal.joshi22232@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00648,faisal.joshi22232@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00649,avni.rathore@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00650,AVNI.RATHORE@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00651,  avni.rathore@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00652,6922535297,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00653,avni.rathore@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00654,avni.rathore@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00655,archana.rathore23319@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00656,ARCHANA.RATHORE23319@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00657,  archana.rathore23319@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00658,7312425680,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00659,archana.rathore23319@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00660,archana.rathore23319@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00661,neha.hegde@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00662,NEHA.HEGDE@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00663,  neha.hegde@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00664,7875991801,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00665,neha.hegde@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00666,neha.hegde@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00667,kavya.bose@example.com,Demo@1234,LOCKED,CUSTOMER,email+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00668,KAVYA.BOSE@EXAMPLE.COM,Demo@1234,LOCKED,CUSTOMER,email upper-case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00669,  kavya.bose@example.com ,Demo@1234,LOCKED,CUSTOMER,email with spaces,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00670,6804657419,Demo@1234,LOCKED,CUSTOMER,mobile+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00671,kavya.bose@example.com,Demo@12345,LOCKED,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00672,kavya.bose@example.com,demo@1234,LOCKED,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00673,aanya.kapoor@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00674,AANYA.KAPOOR@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00675,  aanya.kapoor@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00676,7699658645,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00677,aanya.kapoor@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00678,aanya.kapoor@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00679,madhuri.pandey24095@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00680,MADHURI.PANDEY24095@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00681,  madhuri.pandey24095@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00682,9520835403,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00683,madhuri.pandey24095@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00684,madhuri.pandey24095@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00685,aadhya.mishra18920@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00686,AADHYA.MISHRA18920@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00687,  aadhya.mishra18920@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00688,6102753857,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00689,aadhya.mishra18920@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00690,aadhya.mishra18920@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00691,sowmya.dsouza@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00692,SOWMYA.DSOUZA@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00693,  sowmya.dsouza@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00694,8134827115,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00695,sowmya.dsouza@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00696,sowmya.dsouza@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00697,shreya.thomas24114@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00698,SHREYA.THOMAS24114@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00699,  shreya.thomas24114@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00700,9305795094,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00701,shreya.thomas24114@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00702,shreya.thomas24114@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00703,atharv.chauhan@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00704,ATHARV.CHAUHAN@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00705,  atharv.chauhan@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00706,9436054376,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00707,atharv.chauhan@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00708,atharv.chauhan@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00709,rajesh.mishra6373@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00710,RAJESH.MISHRA6373@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00711,  rajesh.mishra6373@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00712,6231055491,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00713,rajesh.mishra6373@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00714,rajesh.mishra6373@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00715,isha.reddy19105@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00716,ISHA.REDDY19105@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00717,  isha.reddy19105@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00718,6454124534,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00719,isha.reddy19105@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00720,isha.reddy19105@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00721,nandini.dsouza21196@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00722,NANDINI.DSOUZA21196@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00723,  nandini.dsouza21196@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00724,9640803945,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00725,nandini.dsouza21196@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00726,nandini.dsouza21196@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00727,priya.srivastava22403@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00728,PRIYA.SRIVASTAVA22403@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00729,  priya.srivastava22403@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00730,8137873245,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00731,priya.srivastava22403@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00732,priya.srivastava22403@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00733,reyansh.deshpande@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00734,REYANSH.DESHPANDE@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00735,  reyansh.deshpande@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00736,6957176338,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00737,reyansh.deshpande@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00738,reyansh.deshpande@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00739,ananya.singh@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00740,ANANYA.SINGH@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00741,  ananya.singh@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00742,8292332383,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00743,ananya.singh@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00744,ananya.singh@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00745,neha.thakur11603@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00746,NEHA.THAKUR11603@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00747,  neha.thakur11603@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00748,7874748063,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00749,neha.thakur11603@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00750,neha.thakur11603@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00751,geeta.thomas10175@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00752,GEETA.THOMAS10175@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00753,  geeta.thomas10175@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00754,8866333576,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00755,geeta.thomas10175@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00756,geeta.thomas10175@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00757,meera.iyer13477@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00758,MEERA.IYER13477@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00759,  meera.iyer13477@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00760,7355415118,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00761,meera.iyer13477@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00762,meera.iyer13477@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00763,vikram.mukherjee@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00764,VIKRAM.MUKHERJEE@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00765,  vikram.mukherjee@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00766,9891947870,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00767,vikram.mukherjee@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00768,vikram.mukherjee@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00769,srinivas.ghosh24989@example.com,Demo@1234,LOCKED,CUSTOMER,email+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00770,SRINIVAS.GHOSH24989@EXAMPLE.COM,Demo@1234,LOCKED,CUSTOMER,email upper-case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00771,  srinivas.ghosh24989@example.com ,Demo@1234,LOCKED,CUSTOMER,email with spaces,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00772,9930892233,Demo@1234,LOCKED,CUSTOMER,mobile+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00773,srinivas.ghosh24989@example.com,Demo@12345,LOCKED,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00774,srinivas.ghosh24989@example.com,demo@1234,LOCKED,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00775,abhishek.pandey18510@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00776,ABHISHEK.PANDEY18510@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00777,  abhishek.pandey18510@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00778,9905049946,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00779,abhishek.pandey18510@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00780,abhishek.pandey18510@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00781,kavita.gill7102@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00782,KAVITA.GILL7102@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00783,  kavita.gill7102@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00784,7051570926,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00785,kavita.gill7102@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00786,kavita.gill7102@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00787,harleen.deshpande16963@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00788,HARLEEN.DESHPANDE16963@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00789,  harleen.deshpande16963@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00790,7996640905,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00791,harleen.deshpande16963@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00792,harleen.deshpande16963@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00793,radha.ghosh5044@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00794,RADHA.GHOSH5044@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00795,  radha.ghosh5044@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00796,7811060146,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00797,radha.ghosh5044@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00798,radha.ghosh5044@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00799,divya.fernandes@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00800,DIVYA.FERNANDES@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00801,  divya.fernandes@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00802,7199136215,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00803,divya.fernandes@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00804,divya.fernandes@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00805,vivek.agarwal11736@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00806,VIVEK.AGARWAL11736@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00807,  vivek.agarwal11736@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00808,6049131660,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00809,vivek.agarwal11736@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00810,vivek.agarwal11736@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00811,joseph.shah17210@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00812,JOSEPH.SHAH17210@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00813,  joseph.shah17210@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00814,7361126393,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00815,joseph.shah17210@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00816,joseph.shah17210@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00817,priya.singh23681@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00818,PRIYA.SINGH23681@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00819,  priya.singh23681@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00820,8389912133,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00821,priya.singh23681@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00822,priya.singh23681@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00823,madhuri.kulkarni6603@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00824,MADHURI.KULKARNI6603@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00825,  madhuri.kulkarni6603@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00826,8594646578,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00827,madhuri.kulkarni6603@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00828,madhuri.kulkarni6603@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00829,harsh.chatterjee17179@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00830,HARSH.CHATTERJEE17179@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00831,  harsh.chatterjee17179@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00832,6641511964,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00833,harsh.chatterjee17179@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00834,harsh.chatterjee17179@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00835,hemant.chopra@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00836,HEMANT.CHOPRA@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00837,  hemant.chopra@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00838,9532087227,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00839,hemant.chopra@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00840,hemant.chopra@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00841,simran.hegde22717@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00842,SIMRAN.HEGDE22717@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00843,  simran.hegde22717@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00844,8878838272,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00845,simran.hegde22717@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00846,simran.hegde22717@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00847,diya.dubey19284@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00848,DIYA.DUBEY19284@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00849,  diya.dubey19284@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00850,9957348445,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00851,diya.dubey19284@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00852,diya.dubey19284@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00853,shaurya.gupta19699@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00854,SHAURYA.GUPTA19699@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00855,  shaurya.gupta19699@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00856,6230169873,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00857,shaurya.gupta19699@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00858,shaurya.gupta19699@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00859,ritesh.chopra5223@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00860,RITESH.CHOPRA5223@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00861,  ritesh.chopra5223@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00862,8786492768,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00863,ritesh.chopra5223@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00864,ritesh.chopra5223@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00865,ritesh.kapoor@example.com,Demo@1234,DEACTIVATED,CUSTOMER,email+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00866,RITESH.KAPOOR@EXAMPLE.COM,Demo@1234,DEACTIVATED,CUSTOMER,email upper-case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00867,  ritesh.kapoor@example.com ,Demo@1234,DEACTIVATED,CUSTOMER,email with spaces,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00868,9229862997,Demo@1234,DEACTIVATED,CUSTOMER,mobile+correct,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00869,ritesh.kapoor@example.com,Demo@12345,DEACTIVATED,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00870,ritesh.kapoor@example.com,demo@1234,DEACTIVATED,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00871,isha.shinde18755@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00872,ISHA.SHINDE18755@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00873,  isha.shinde18755@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00874,6814950390,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00875,isha.shinde18755@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00876,isha.shinde18755@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00877,saanvi.bhat5062@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00878,SAANVI.BHAT5062@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00879,  saanvi.bhat5062@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00880,7688695294,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00881,saanvi.bhat5062@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00882,saanvi.bhat5062@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00883,yash.shetty@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00884,YASH.SHETTY@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00885,  yash.shetty@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00886,6902911722,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00887,yash.shetty@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00888,yash.shetty@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00889,rohan.pillai@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00890,ROHAN.PILLAI@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00891,  rohan.pillai@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00892,8715850758,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00893,rohan.pillai@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00894,rohan.pillai@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00895,tarun.mishra9539@example.com,Demo@1234,ACTIVE,CUSTOMER,email+correct,SUCCESS,,/my-policies,
+LOG-00896,TARUN.MISHRA9539@EXAMPLE.COM,Demo@1234,ACTIVE,CUSTOMER,email upper-case,SUCCESS,,/my-policies,
+LOG-00897,  tarun.mishra9539@example.com ,Demo@1234,ACTIVE,CUSTOMER,email with spaces,SUCCESS,,/my-policies,
+LOG-00898,8763380003,Demo@1234,ACTIVE,CUSTOMER,mobile+correct,SUCCESS,,/my-policies,
+LOG-00899,tarun.mishra9539@example.com,Demo@12345,ACTIVE,CUSTOMER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00900,tarun.mishra9539@example.com,demo@1234,ACTIVE,CUSTOMER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00901,sunil.pawar@secureshield.example,Demo@1234,ACTIVE,CLAIMS_OFFICER,email+correct,SUCCESS,,/claims-queue,
+LOG-00902,SUNIL.PAWAR@SECURESHIELD.EXAMPLE,Demo@1234,ACTIVE,CLAIMS_OFFICER,email upper-case,SUCCESS,,/claims-queue,
+LOG-00903,  sunil.pawar@secureshield.example ,Demo@1234,ACTIVE,CLAIMS_OFFICER,email with spaces,SUCCESS,,/claims-queue,
+LOG-00904,sunil.pawar@secureshield.example,Demo@12345,ACTIVE,CLAIMS_OFFICER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00905,sunil.pawar@secureshield.example,demo@1234,ACTIVE,CLAIMS_OFFICER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00906,rahul.verma@secureshield.example,Demo@1234,ACTIVE,SENIOR_CLAIMS_MANAGER,email+correct,SUCCESS,,/claims-queue,
+LOG-00907,RAHUL.VERMA@SECURESHIELD.EXAMPLE,Demo@1234,ACTIVE,SENIOR_CLAIMS_MANAGER,email upper-case,SUCCESS,,/claims-queue,
+LOG-00908,  rahul.verma@secureshield.example ,Demo@1234,ACTIVE,SENIOR_CLAIMS_MANAGER,email with spaces,SUCCESS,,/claims-queue,
+LOG-00909,rahul.verma@secureshield.example,Demo@12345,ACTIVE,SENIOR_CLAIMS_MANAGER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00910,rahul.verma@secureshield.example,demo@1234,ACTIVE,SENIOR_CLAIMS_MANAGER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00911,meena.iyer@secureshield.example,Demo@1234,ACTIVE,UNDERWRITER,email+correct,SUCCESS,,/referred-proposals,
+LOG-00912,MEENA.IYER@SECURESHIELD.EXAMPLE,Demo@1234,ACTIVE,UNDERWRITER,email upper-case,SUCCESS,,/referred-proposals,
+LOG-00913,  meena.iyer@secureshield.example ,Demo@1234,ACTIVE,UNDERWRITER,email with spaces,SUCCESS,,/referred-proposals,
+LOG-00914,meena.iyer@secureshield.example,Demo@12345,ACTIVE,UNDERWRITER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00915,meena.iyer@secureshield.example,demo@1234,ACTIVE,UNDERWRITER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00916,admin@secureshield.example,Demo@1234,ACTIVE,ADMIN,email+correct,SUCCESS,,/admin,
+LOG-00917,ADMIN@SECURESHIELD.EXAMPLE,Demo@1234,ACTIVE,ADMIN,email upper-case,SUCCESS,,/admin,
+LOG-00918,  admin@secureshield.example ,Demo@1234,ACTIVE,ADMIN,email with spaces,SUCCESS,,/admin,
+LOG-00919,admin@secureshield.example,Demo@12345,ACTIVE,ADMIN,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00920,admin@secureshield.example,demo@1234,ACTIVE,ADMIN,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00921,farah.khan@secureshield.example,Demo@1234,ACTIVE,CLAIMS_OFFICER,email+correct,SUCCESS,,/claims-queue,
+LOG-00922,FARAH.KHAN@SECURESHIELD.EXAMPLE,Demo@1234,ACTIVE,CLAIMS_OFFICER,email upper-case,SUCCESS,,/claims-queue,
+LOG-00923,  farah.khan@secureshield.example ,Demo@1234,ACTIVE,CLAIMS_OFFICER,email with spaces,SUCCESS,,/claims-queue,
+LOG-00924,farah.khan@secureshield.example,Demo@12345,ACTIVE,CLAIMS_OFFICER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00925,farah.khan@secureshield.example,demo@1234,ACTIVE,CLAIMS_OFFICER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00926,vinod.rao@secureshield.example,Demo@1234,ACTIVE,CLAIMS_OFFICER,email+correct,SUCCESS,,/claims-queue,
+LOG-00927,VINOD.RAO@SECURESHIELD.EXAMPLE,Demo@1234,ACTIVE,CLAIMS_OFFICER,email upper-case,SUCCESS,,/claims-queue,
+LOG-00928,  vinod.rao@secureshield.example ,Demo@1234,ACTIVE,CLAIMS_OFFICER,email with spaces,SUCCESS,,/claims-queue,
+LOG-00929,vinod.rao@secureshield.example,Demo@12345,ACTIVE,CLAIMS_OFFICER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00930,vinod.rao@secureshield.example,demo@1234,ACTIVE,CLAIMS_OFFICER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00931,lata.menon@secureshield.example,Demo@1234,ACTIVE,CLAIMS_OFFICER,email+correct,SUCCESS,,/claims-queue,
+LOG-00932,LATA.MENON@SECURESHIELD.EXAMPLE,Demo@1234,ACTIVE,CLAIMS_OFFICER,email upper-case,SUCCESS,,/claims-queue,
+LOG-00933,  lata.menon@secureshield.example ,Demo@1234,ACTIVE,CLAIMS_OFFICER,email with spaces,SUCCESS,,/claims-queue,
+LOG-00934,lata.menon@secureshield.example,Demo@12345,ACTIVE,CLAIMS_OFFICER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00935,lata.menon@secureshield.example,demo@1234,ACTIVE,CLAIMS_OFFICER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00936,arvind.shetty@secureshield.example,Demo@1234,ACTIVE,SENIOR_CLAIMS_MANAGER,email+correct,SUCCESS,,/claims-queue,
+LOG-00937,ARVIND.SHETTY@SECURESHIELD.EXAMPLE,Demo@1234,ACTIVE,SENIOR_CLAIMS_MANAGER,email upper-case,SUCCESS,,/claims-queue,
+LOG-00938,  arvind.shetty@secureshield.example ,Demo@1234,ACTIVE,SENIOR_CLAIMS_MANAGER,email with spaces,SUCCESS,,/claims-queue,
+LOG-00939,arvind.shetty@secureshield.example,Demo@12345,ACTIVE,SENIOR_CLAIMS_MANAGER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00940,arvind.shetty@secureshield.example,demo@1234,ACTIVE,SENIOR_CLAIMS_MANAGER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00941,gopal.krishnan@secureshield.example,Demo@1234,ACTIVE,UNDERWRITER,email+correct,SUCCESS,,/referred-proposals,
+LOG-00942,GOPAL.KRISHNAN@SECURESHIELD.EXAMPLE,Demo@1234,ACTIVE,UNDERWRITER,email upper-case,SUCCESS,,/referred-proposals,
+LOG-00943,  gopal.krishnan@secureshield.example ,Demo@1234,ACTIVE,UNDERWRITER,email with spaces,SUCCESS,,/referred-proposals,
+LOG-00944,gopal.krishnan@secureshield.example,Demo@12345,ACTIVE,UNDERWRITER,wrong password,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00945,gopal.krishnan@secureshield.example,demo@1234,ACTIVE,UNDERWRITER,password wrong case,FAIL,Invalid login details,,Message must not reveal which field was wrong
+LOG-00946,nobody@example.com,Demo@1234,,,unknown or malicious identifier,FAIL,Invalid login details,,Same generic message as a wrong password; parameterised queries
+LOG-00947,9999999999,Demo@1234,,,unknown or malicious identifier,FAIL,Invalid login details,,Same generic message as a wrong password; parameterised queries
+LOG-00948,' OR '1'='1,Demo@1234,,,unknown or malicious identifier,FAIL,Invalid login details,,Same generic message as a wrong password; parameterised queries
+LOG-00949,admin@secureshield.example' --,Demo@1234,,,unknown or malicious identifier,FAIL,Invalid login details,,Same generic message as a wrong password; parameterised queries
+LOG-00950,,Demo@1234,,,unknown or malicious identifier,FAIL,Invalid login details,,Same generic message as a wrong password; parameterised queries
+LOG-00951,neha.kulkarni@example.com ,Demo@1234,,,unknown or malicious identifier,FAIL,Invalid login details,,Same generic message as a wrong password; parameterised queries

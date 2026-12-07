@@ -1,0 +1,6 @@
+plan_id,version,effective_from,superseded_on,ped_waiting_months,initial_waiting_days,source
+BG-FS,2025.2,2025-01-01,2026-03-31,36,30,DOC
+BG-FS,2026.1,2026-04-01,,24,30,DOC
+OI-CP,2025.1,2025-01-01,,36,30,DOC
+OI-CB,2025.1,2025-01-01,,36,30,EXT
+HL-PH,2025.1,2025-01-01,,12,30,EXT
